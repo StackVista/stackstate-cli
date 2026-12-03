@@ -1,5 +1,5 @@
 # Pinned to the multi-arch index digest, not a per-arch one, so the amd64 and
 # arm64v8 GoReleaser builds can both resolve it via --platform.
-FROM registry.suse.com/bci/bci-nano:16.1@sha256:9256d0d79bed7e64a42fd68f64d75af848dc2dc32ca90480ddb78e7ee0989e53
+FROM registry.suse.com/bci/bci-nano:16.1@sha256:d96316f69420707f2e3d4d249dccb58b859d86f3ed6cdc2bb625a86a9d3dc69e
 ENTRYPOINT ["/usr/bin/sts"]
 COPY sts /usr/bin/sts
