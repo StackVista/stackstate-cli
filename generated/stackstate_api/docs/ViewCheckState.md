@@ -10,12 +10,15 @@ Name | Type | Description | Notes
 **ComponentIdentifier** | **string** |  | 
 **ComponentType** | Pointer to **string** |  | [optional] 
 **LastUpdateTimestamp** | **int64** |  | 
+**Silenced** | [**[]SyncedSilencing**](SyncedSilencing.md) |  | 
+**SilencingRules** | [**[]MonitorCheckStatusSilencingRule**](MonitorCheckStatusSilencingRule.md) |  | 
+**Identifier** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
 ### NewViewCheckState
 
-`func NewViewCheckState(checkStateId string, healthState HealthStateValue, componentIdentifier string, lastUpdateTimestamp int64, ) *ViewCheckState`
+`func NewViewCheckState(checkStateId string, healthState HealthStateValue, componentIdentifier string, lastUpdateTimestamp int64, silenced []SyncedSilencing, silencingRules []MonitorCheckStatusSilencingRule, ) *ViewCheckState`
 
 NewViewCheckState instantiates a new ViewCheckState object
 This constructor will assign default values to properties that have it defined,
@@ -159,6 +162,71 @@ and a boolean to check if the value has been set.
 
 SetLastUpdateTimestamp sets LastUpdateTimestamp field to given value.
 
+
+### GetSilenced
+
+`func (o *ViewCheckState) GetSilenced() []SyncedSilencing`
+
+GetSilenced returns the Silenced field if non-nil, zero value otherwise.
+
+### GetSilencedOk
+
+`func (o *ViewCheckState) GetSilencedOk() (*[]SyncedSilencing, bool)`
+
+GetSilencedOk returns a tuple with the Silenced field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSilenced
+
+`func (o *ViewCheckState) SetSilenced(v []SyncedSilencing)`
+
+SetSilenced sets Silenced field to given value.
+
+
+### GetSilencingRules
+
+`func (o *ViewCheckState) GetSilencingRules() []MonitorCheckStatusSilencingRule`
+
+GetSilencingRules returns the SilencingRules field if non-nil, zero value otherwise.
+
+### GetSilencingRulesOk
+
+`func (o *ViewCheckState) GetSilencingRulesOk() (*[]MonitorCheckStatusSilencingRule, bool)`
+
+GetSilencingRulesOk returns a tuple with the SilencingRules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSilencingRules
+
+`func (o *ViewCheckState) SetSilencingRules(v []MonitorCheckStatusSilencingRule)`
+
+SetSilencingRules sets SilencingRules field to given value.
+
+
+### GetIdentifier
+
+`func (o *ViewCheckState) GetIdentifier() string`
+
+GetIdentifier returns the Identifier field if non-nil, zero value otherwise.
+
+### GetIdentifierOk
+
+`func (o *ViewCheckState) GetIdentifierOk() (*string, bool)`
+
+GetIdentifierOk returns a tuple with the Identifier field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdentifier
+
+`func (o *ViewCheckState) SetIdentifier(v string)`
+
+SetIdentifier sets Identifier field to given value.
+
+### HasIdentifier
+
+`func (o *ViewCheckState) HasIdentifier() bool`
+
+HasIdentifier returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

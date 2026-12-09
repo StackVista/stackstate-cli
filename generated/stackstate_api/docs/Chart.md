@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **Thresholds** | Pointer to [**ChartStatThresholds**](ChartStatThresholds.md) |  | [optional] 
 **Calculation** | Pointer to [**ChartCalculation**](ChartCalculation.md) |  | [optional] 
 **Sparkline** | Pointer to **bool** |  | [optional] 
+**Sort** | Pointer to **string** |  | [optional] 
+**DisplayType** | Pointer to **string** | Display as a pie or donut chart. Defaults to pie when omitted. | [optional] 
 
 ## Methods
 
@@ -252,6 +254,56 @@ SetSparkline sets Sparkline field to given value.
 `func (o *Chart) HasSparkline() bool`
 
 HasSparkline returns a boolean if a field has been set.
+
+### GetSort
+
+`func (o *Chart) GetSort() string`
+
+GetSort returns the Sort field if non-nil, zero value otherwise.
+
+### GetSortOk
+
+`func (o *Chart) GetSortOk() (*string, bool)`
+
+GetSortOk returns a tuple with the Sort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSort
+
+`func (o *Chart) SetSort(v string)`
+
+SetSort sets Sort field to given value.
+
+### HasSort
+
+`func (o *Chart) HasSort() bool`
+
+HasSort returns a boolean if a field has been set.
+
+### GetDisplayType
+
+`func (o *Chart) GetDisplayType() string`
+
+GetDisplayType returns the DisplayType field if non-nil, zero value otherwise.
+
+### GetDisplayTypeOk
+
+`func (o *Chart) GetDisplayTypeOk() (*string, bool)`
+
+GetDisplayTypeOk returns a tuple with the DisplayType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisplayType
+
+`func (o *Chart) SetDisplayType(v string)`
+
+SetDisplayType sets DisplayType field to given value.
+
+### HasDisplayType
+
+`func (o *Chart) HasDisplayType() bool`
+
+HasDisplayType returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

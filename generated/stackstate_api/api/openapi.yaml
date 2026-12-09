@@ -4,19 +4,16 @@ info:
     email: info@stackstate.com
     name: StackState
     url: https://stackstate.com
-  description: "This API documentation page describes the StackState server API. The\
-    \ StackState UI and CLI use the StackState server API to configure and query StackState.\
-    \ \nYou can use the API for similar purposes.\n\nEach request sent to the StackState\
-    \ server API must be authenticated using one of the available authentication methods.\
-    \ \n\n*Note that the StackState receiver API, used to send topology, telemetry\
-    \ and traces to StackState, is not described on this page and requires a different\
-    \ authentication method.*\n\nFor more information on StackState, refer to the\
-    \ [StackState documentation](https://docs.stackstate.com).\n"
+  description: "**Internal API: not supported and subject to change without notice.**\
+    \ The SUSE Observability UI and CLI use this API; it is not a contract for integrations.\
+    \ Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html)\
+    \ are supported.\n\nThis page describes the SUSE Observability server API. Each\
+    \ request must be authenticated using one of the available authentication methods.\n"
   license:
     name: Apache 2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
   title: StackState API
-  version: 5.2.0
+  version: 5.2.0-internal
   x-logo:
     url: https://raw.githubusercontent.com/StackVista/stackstate-docs/master/resources/logo/StackState-Color-padding.png
     href: '#top'
@@ -91,6 +88,7 @@ paths:
       summary: Import settings
       tags:
       - import
+      x-stability: internal
   /export:
     post:
       description: Export setting nodes as StackState Templated YAML (STY).
@@ -111,6 +109,7 @@ paths:
       summary: Export settings
       tags:
       - export
+      x-stability: internal
   /node:
     get:
       description: list all node types
@@ -131,6 +130,7 @@ paths:
       summary: Node API
       tags:
       - node
+      x-stability: internal
   /node/{nodeType}:
     get:
       description: list all nodes of that type
@@ -167,6 +167,7 @@ paths:
       summary: Node type API
       tags:
       - node
+      x-stability: internal
   /node/{nodeType}/{nodeId}:
     delete:
       description: Delete a locked node
@@ -206,6 +207,7 @@ paths:
       summary: Node deletion API
       tags:
       - node
+      x-stability: internal
   /node/{nodeType}/{nodeIdOrUrn}/clone:
     post:
       description: Clone a node with a new name
@@ -240,6 +242,7 @@ paths:
       summary: Clone a node with a new name
       tags:
       - node
+      x-stability: internal
   /node/{nodeType}/{nodeId}/islocked:
     get:
       description: Retrieve if a node is locked
@@ -272,6 +275,7 @@ paths:
       summary: Retrieve if a node is locked
       tags:
       - node
+      x-stability: internal
   /node/{nodeType}/{nodeId}/unlock:
     post:
       description: Unlock a locked node
@@ -304,6 +308,7 @@ paths:
       summary: Node unlock API
       tags:
       - node
+      x-stability: internal
   /stackpack:
     get:
       description: list of stackpack
@@ -332,6 +337,7 @@ paths:
       summary: StackPack API
       tags:
       - stackpack
+      x-stability: internal
     post:
       description: upload a StackPack
       operationId: stackPackUpload
@@ -364,6 +370,7 @@ paths:
       summary: StackPack API
       tags:
       - stackpack
+      x-stability: internal
   /stackpack/validate:
     post:
       description: Validate a stackpack's setting declarations
@@ -397,6 +404,7 @@ paths:
       summary: Validate API
       tags:
       - stackpack
+      x-stability: internal
   /stackpack/{stackPackName}/provision:
     post:
       description: Provision details
@@ -444,6 +452,7 @@ paths:
       summary: Provision API
       tags:
       - stackpack
+      x-stability: internal
   /stackpack/{stackPackName}/deprovision/{stackPackInstanceId}:
     post:
       description: Provision details
@@ -460,6 +469,14 @@ paths:
         schema:
           format: int64
           type: integer
+      - allowReserved: true
+        description: Strategy for handling unlocked resources during uninstallation.
+        in: query
+        name: unlocked
+        required: false
+        schema:
+          default: fail
+          type: string
       responses:
         "200":
           content:
@@ -484,6 +501,7 @@ paths:
       summary: Provision API
       tags:
       - stackpack
+      x-stability: internal
   /stackpack/{stackPackName}/upgrade:
     post:
       description: Upgrade stackpack
@@ -516,6 +534,7 @@ paths:
       summary: Upgrade API
       tags:
       - stackpack
+      x-stability: internal
   /stackpack/{stackPackName}/downgrade:
     post:
       description: Downgrade a StackPack to an older version. Only supported for StackPacks
@@ -550,6 +569,7 @@ paths:
       summary: Downgrade API
       tags:
       - stackpack
+      x-stability: internal
   /stackpack/{stackPackName}/versions:
     delete:
       description: "Delete versions of a StackPack. Versions currently in use are\
@@ -631,6 +651,7 @@ paths:
       summary: Delete StackPack versions
       tags:
       - stackpack
+      x-stability: internal
     get:
       description: List all available versions of a StackPack
       operationId: stackPackListVersions
@@ -666,6 +687,7 @@ paths:
       summary: List StackPack versions
       tags:
       - stackpack
+      x-stability: internal
   /stackpack/{stackPackName}/versions/{version}:
     delete:
       description: Delete a specific version of a StackPack. Fails if the version
@@ -711,6 +733,7 @@ paths:
       summary: Delete a StackPack version
       tags:
       - stackpack
+      x-stability: internal
   /stackpack/{stackPackName}/confirm-manual-steps/{stackPackInstanceId}:
     post:
       description: Confirm manual steps of the stackpack
@@ -743,6 +766,7 @@ paths:
       summary: Confirm manual steps
       tags:
       - stackpack
+      x-stability: internal
   /monitors:
     get:
       description: List all available monitor in the system
@@ -763,6 +787,7 @@ paths:
       summary: List monitors
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorIdOrUrn}:
     delete:
       description: Deletes existing monitor
@@ -798,6 +823,7 @@ paths:
       summary: Delete a monitor
       tags:
       - monitor
+      x-stability: internal
     get:
       description: Returns a monitor full representation
       operationId: getMonitor
@@ -836,6 +862,7 @@ paths:
       summary: Get a monitor
       tags:
       - monitor
+      x-stability: internal
     patch:
       description: Performs a patch on the monitor base properties.
       operationId: patchMonitor
@@ -876,6 +903,7 @@ paths:
       summary: Update some monitor properties
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorIdOrUrn}/preview:
     post:
       description: Performs a run of a monitor allowing to test it with new arguments
@@ -918,6 +946,7 @@ paths:
       summary: Preview a monitor
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorIdOrUrn}/preview/checkStates:
     post:
       description: Performs a run of a monitor allowing to test it with new arguments
@@ -969,6 +998,7 @@ paths:
       summary: Preview a monitor
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorIdOrUrn}/run:
     post:
       description: "Performs a run of a monitor. If 'dryRun' is set, topology state\
@@ -1014,6 +1044,7 @@ paths:
       summary: Run a monitor
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorIdOrUrn}/status:
     get:
       description: Returns a monitor full representation with the stream status information
@@ -1058,6 +1089,7 @@ paths:
       summary: Get a monitor with stream information
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorIdOrUrn}/checkStates:
     get:
       description: Returns the checkstates that a monitor generated
@@ -1111,6 +1143,7 @@ paths:
       summary: Get the check states for a monitor
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorIdOrUrn}/publish:
     post:
       description: Publish health states for monitor
@@ -1148,6 +1181,7 @@ paths:
       summary: Post monitor health states
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorFunctionIdOrUrn}/test:
     post:
       description: Performs a run of a monitor function to test arguments and delivers
@@ -1190,6 +1224,7 @@ paths:
       summary: Test a monitor
       tags:
       - monitor
+      x-stability: internal
   /monitors/{monitorFunctionIdOrUrn}/test/checkStates:
     post:
       description: Performs a run of a monitor function to test arguments and returns
@@ -1241,6 +1276,7 @@ paths:
       summary: Test a monitor
       tags:
       - monitor
+      x-stability: internal
   /monitors/identifierLookup:
     post:
       description: Find identifier templates using a component type and a metrics
@@ -1270,6 +1306,7 @@ paths:
       summary: Multiple component identifier lookup
       tags:
       - monitor
+      x-stability: internal
   /monitors/overview:
     get:
       description: List all available monitor in the system with their function and
@@ -1292,6 +1329,7 @@ paths:
       summary: List monitors overview
       tags:
       - monitor
+      x-stability: internal
   /monitor/checkStatus/{identifier}:
     get:
       description: Get a monitor check status by check state id
@@ -1339,6 +1377,7 @@ paths:
       summary: Get a monitor check status
       tags:
       - monitorCheckStatus
+      x-stability: internal
   /monitor/checkStatus/{identifier}/relatedFailures:
     get:
       description: Get a monitor check status related failures by the check state
@@ -1387,6 +1426,7 @@ paths:
       summary: Get a monitor check related failures
       tags:
       - monitorCheckStatus
+      x-stability: internal
   /monitor/checkStatus/{identifier}/healthHistory:
     get:
       description: Get a monitor check status health history for a defined period
@@ -1436,6 +1476,100 @@ paths:
       summary: Get a monitor check health history
       tags:
       - monitorCheckStatus
+      x-stability: internal
+  /silencing-rules:
+    get:
+      description: List all active silencing rules
+      operationId: getAllSilencingRules
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRuleList'
+          description: List of silencing rules
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRuleApiError'
+          description: Error response
+      summary: List silencing rules
+      tags:
+      - silencing-rule
+      x-stability: internal
+    post:
+      description: Create a new silencing rule. Only one silencing rule may be active
+        per monitor check state.
+      operationId: createSilencingRule
+      requestBody:
+        $ref: '#/components/requestBodies/createSilencingRule'
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRule'
+          description: A silencing rule
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRuleApiError'
+          description: Error response
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRuleConflictError'
+          description: A silencing rule already exists for the given monitor check
+            state
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRuleApiError'
+          description: Error response
+      summary: Create a silencing rule
+      tags:
+      - silencing-rule
+      x-stability: internal
+  /silencing-rules/{identifier}:
+    delete:
+      description: Remove a silencing rule by its identifier.
+      operationId: deleteSilencingRule
+      parameters:
+      - description: The unique identifier (URN) of the silencing rule
+        in: path
+        name: identifier
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: Silencing rule removed
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRuleApiError'
+          description: Error response
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRuleNotFoundError'
+          description: Silencing rule not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SilencingRuleApiError'
+          description: Error response
+      summary: Delete a silencing rule
+      tags:
+      - silencing-rule
+      x-stability: internal
   /notifications/channels/slack/oauth-redirect:
     get:
       description: Redirects to Slack to start an OAuth2 flow.
@@ -1458,6 +1592,7 @@ paths:
       summary: Starts Slack OAuth2 flow
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/slack/oauth-callback:
     get:
       description: "The OAuth callback for Slack, which is used to obtain the access\
@@ -1493,6 +1628,7 @@ paths:
       summary: The OAuth callback for Slack
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/slack/{channelId}:
     delete:
       description: Delete the slack notification channel by id
@@ -1528,6 +1664,7 @@ paths:
       summary: Delete the Slack Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     get:
       description: Get the slack notification channel by id
       operationId: getSlackNotificationChannel
@@ -1566,6 +1703,7 @@ paths:
       summary: Get the Slack Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/slack/{channelId}/listSlackChannels:
     get:
       description: "List all public Slack channels, used for selecting a channel for\
@@ -1613,6 +1751,7 @@ paths:
       summary: List all public Slack channels
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/slack/{channelId}/slackChannelDetails/{slackChannelId}:
     get:
       description: "Get Slack channel details, used for validating a channel for the\
@@ -1659,6 +1798,7 @@ paths:
       summary: Get Slack channel details
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/slack/{channelId}/joinSlackChannel:
     post:
       description: Join the specified Slack channel and configure this notifiation
@@ -1701,6 +1841,7 @@ paths:
       summary: Join the specified Slack channel to send notifications
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/slack/{channelId}/test:
     post:
       description: Test the Notification channel by sending a test message to the
@@ -1737,6 +1878,7 @@ paths:
       summary: Test the Notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/webhook:
     post:
       description: Create a Webhook Notification channel
@@ -1765,6 +1907,7 @@ paths:
       summary: Create a Webhook Notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/webhook/{channelId}:
     delete:
       description: Delete the webhook notification channel by id
@@ -1800,6 +1943,7 @@ paths:
       summary: Delete the Webhook Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     get:
       description: Get the webhook notification channel by id
       operationId: getWebhookNotificationChannel
@@ -1838,6 +1982,7 @@ paths:
       summary: Get the Webhook Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     put:
       description: Update the webhook notification channel by id
       operationId: updateWebhookNotificationChannel
@@ -1878,6 +2023,7 @@ paths:
       summary: Update the Webhook Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/webhook/{channelId}/test:
     post:
       description: Test the webhook notification channel by sending a test message
@@ -1914,6 +2060,7 @@ paths:
       summary: Test the Webhook notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/opsgenie:
     post:
       description: Create a Opsgenie Notification channel
@@ -1942,6 +2089,7 @@ paths:
       summary: Create a Opsgenie Notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/opsgenie/responders:
     get:
       description: List Opsgenie responders
@@ -1981,6 +2129,7 @@ paths:
       summary: List Opsgenie responders
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/opsgenie/{channelId}:
     delete:
       description: Delete the opsgenie notification channel by id
@@ -2016,6 +2165,7 @@ paths:
       summary: Delete the Opsgenie Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     get:
       description: Get the opsgenie notification channel by id
       operationId: getOpsgenieNotificationChannel
@@ -2054,6 +2204,7 @@ paths:
       summary: Get the Opsgenie Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     put:
       description: Update the opsgenie notification channel by id
       operationId: updateOpsgenieNotificationChannel
@@ -2094,6 +2245,7 @@ paths:
       summary: Update the Opsgenie Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/opsgenie/{channelId}/test:
     post:
       description: Test the opsgenie notification channel by sending a test message
@@ -2130,6 +2282,7 @@ paths:
       summary: Test the Opsgenie notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/teams:
     post:
       description: Create a Teams Notification channel
@@ -2158,6 +2311,7 @@ paths:
       summary: Create a Teams Notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/teams/{channelId}:
     delete:
       description: Delete the teams notification channel by id
@@ -2193,6 +2347,7 @@ paths:
       summary: Delete the Teams Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     get:
       description: Get the teams notification channel by id
       operationId: getTeamsNotificationChannel
@@ -2231,6 +2386,7 @@ paths:
       summary: Get the Teams Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     put:
       description: Update the teams notification channel by id
       operationId: updateTeamsNotificationChannel
@@ -2271,6 +2427,7 @@ paths:
       summary: Update the Teams Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/teams/{channelId}/test:
     post:
       description: Test the teams notification channel by sending a test message to
@@ -2307,6 +2464,7 @@ paths:
       summary: Test the Teams notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/email:
     post:
       description: Create Email Notification channel
@@ -2335,6 +2493,7 @@ paths:
       summary: Create a Email Notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/email/status:
     get:
       description: "Email Notification channel status, test whether it can be used"
@@ -2361,6 +2520,7 @@ paths:
       summary: Email Notification channel status
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/email/{channelId}:
     delete:
       description: Delete the email notification channel by id
@@ -2396,6 +2556,7 @@ paths:
       summary: Delete the Email Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     get:
       description: Get the email notification channel by id
       operationId: getEmailNotificationChannel
@@ -2434,6 +2595,7 @@ paths:
       summary: Get the Email Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
     put:
       description: Update the email notification channel by id
       operationId: updateEmailNotificationChannel
@@ -2474,6 +2636,7 @@ paths:
       summary: Update the Email Notification channel by id
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/channels/email/{channelId}/test:
     post:
       description: Test the email notification channel by sending a test message to
@@ -2510,6 +2673,7 @@ paths:
       summary: Test the Email notification channel
       tags:
       - notification_channels
+      x-stability: internal
   /notifications/configurations:
     get:
       description: Get all notification configurations
@@ -2536,6 +2700,7 @@ paths:
       summary: Get all notification configurations
       tags:
       - notification_configurations
+      x-stability: internal
     post:
       description: Create a new notification configuration
       operationId: createNotificationConfiguration
@@ -2563,6 +2728,7 @@ paths:
       summary: Create a new notification configuration
       tags:
       - notification_configurations
+      x-stability: internal
   /notifications/configurations/{notificationConfigurationIdOrUrn}:
     delete:
       description: Delete the notification configuration
@@ -2598,6 +2764,7 @@ paths:
       summary: Delete the notification configuration
       tags:
       - notification_configurations
+      x-stability: internal
     get:
       description: Get the notification configuration
       operationId: getNotificationConfiguration
@@ -2636,6 +2803,7 @@ paths:
       summary: Get the notification configuration
       tags:
       - notification_configurations
+      x-stability: internal
     put:
       description: Update the notification configuration
       operationId: updateNotificationConfiguration
@@ -2676,6 +2844,7 @@ paths:
       summary: Update the notification configuration
       tags:
       - notification_configurations
+      x-stability: internal
   /notifications/configurations/{notificationConfigurationIdOrUrn}/channels:
     get:
       description: Get the channels for the notification configuration
@@ -2715,6 +2884,7 @@ paths:
       summary: Get the channels for the notification configuration
       tags:
       - notification_configurations
+      x-stability: internal
   /user/profile:
     get:
       description: Get current user profile.
@@ -2741,6 +2911,7 @@ paths:
       summary: Get current user profile
       tags:
       - userProfile
+      x-stability: internal
     put:
       description: Save current user profile.
       operationId: saveCurrentUserProfile
@@ -2772,6 +2943,7 @@ paths:
       summary: Save current user profile
       tags:
       - userProfile
+      x-stability: internal
   /user/profile/tokens:
     get:
       description: Get all API token of the logged-in user.
@@ -2800,6 +2972,7 @@ paths:
       summary: Get current user's API tokens
       tags:
       - apiToken
+      x-stability: internal
   /user/session/assumedRole:
     get:
       description: Get the assumed a role for the current session.
@@ -2820,6 +2993,7 @@ paths:
       summary: Get the assumed a role for the current session
       tags:
       - userSession
+      x-stability: internal
     put:
       description: Set the assumed role for the current session.
       operationId: saveUserSessionAssumedRole
@@ -2851,6 +3025,7 @@ paths:
       summary: Set the assumed role for the current session
       tags:
       - userSession
+      x-stability: internal
   /user/session/availableRoles:
     get:
       description: Get a list of available roles for this session.
@@ -2871,6 +3046,7 @@ paths:
       summary: Get a list of available roles for this session
       tags:
       - userSession
+      x-stability: internal
   /user/authorization/for:
     get:
       description: Is the current user authorized for the provided permission and
@@ -2905,10 +3081,35 @@ paths:
       summary: Is the current user authorized for the provided permission and resource
       tags:
       - userAuthorization
+      x-stability: internal
   /events:
     post:
       description: Gets you a list of events that exist for topology and time selections.
       operationId: getEvents
+      parameters:
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
+          format: int64
+          type: integer
       requestBody:
         $ref: '#/components/requestBodies/EventListBody'
       responses:
@@ -2934,11 +3135,35 @@ paths:
       summary: Get events
       tags:
       - event
+      x-stability: internal
   /events/{eventId}:
     get:
       description: Retrieves a specific event by its identifier.
       operationId: getEvent
       parameters:
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
+          format: int64
+          type: integer
       - description: The Identifier of an event.
         in: path
         name: eventId
@@ -2990,11 +3215,36 @@ paths:
       summary: Get single event
       tags:
       - event
+      x-stability: internal
   /eventsHistogram:
     post:
       description: Gets you a histogram of events that exist for topology and time
         selections.
       operationId: getEventsHistogram
+      parameters:
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
+          format: int64
+          type: integer
       requestBody:
         $ref: '#/components/requestBodies/EventsHistogramBody'
       responses:
@@ -3020,11 +3270,35 @@ paths:
       summary: Get events histogram
       tags:
       - event
+      x-stability: internal
   /eventTypes:
     get:
       description: Get a list of event types for a certain STQL query.
       operationId: getEventTypes
       parameters:
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
+          format: int64
+          type: integer
       - in: query
         name: startTimestampMs
         required: true
@@ -3114,11 +3388,35 @@ paths:
       summary: Get event types
       tags:
       - event
+      x-stability: internal
   /eventSources:
     get:
       description: Get a list of event sources.
       operationId: getEventSources
       parameters:
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
+          format: int64
+          type: integer
       - in: query
         name: startTimestampMs
         required: true
@@ -3208,11 +3506,35 @@ paths:
       summary: Get event sources
       tags:
       - event
+      x-stability: internal
   /eventTags:
     get:
       description: Gets a list of tags that exist in a list of events.
       operationId: getEventTags
       parameters:
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
+          format: int64
+          type: integer
       - in: query
         name: startTimestampMs
         required: true
@@ -3301,6 +3623,7 @@ paths:
       summary: Get event tags
       tags:
       - event
+      x-stability: internal
   /synchronization/health/streams:
     get:
       description: Status overview of the health synchronization streams.
@@ -3315,6 +3638,7 @@ paths:
       summary: List health sync streams
       tags:
       - healthSynchronization
+      x-stability: internal
   /synchronization/health/streams/{healthStreamUrn}/status:
     get:
       description: Status overview of a single health synchronization stream
@@ -3348,6 +3672,7 @@ paths:
       summary: Get health sync stream status
       tags:
       - healthSynchronization
+      x-stability: internal
     parameters:
     - description: Urn of the health stream.
       in: path
@@ -3391,6 +3716,7 @@ paths:
       summary: Clear health sync stream errors
       tags:
       - healthSynchronization
+      x-stability: internal
   /synchronization/health/streams/{healthStreamUrn}:
     delete:
       description: Delete a health synchronization stream. Deletion will not be immediate.
@@ -3420,6 +3746,7 @@ paths:
       summary: Delete health sync stream
       tags:
       - healthSynchronization
+      x-stability: internal
     parameters:
     - description: Urn of the health stream.
       in: path
@@ -3460,6 +3787,7 @@ paths:
       summary: List health sync sub-streams
       tags:
       - healthSynchronization
+      x-stability: internal
     parameters:
     - description: Urn of the health stream.
       in: path
@@ -3500,6 +3828,7 @@ paths:
       summary: List health sync stream check-states
       tags:
       - healthSynchronization
+      x-stability: internal
     parameters:
     - description: Urn of the health stream.
       in: path
@@ -3546,6 +3875,7 @@ paths:
       summary: Get health sync sub-stream status
       tags:
       - healthSynchronization
+      x-stability: internal
     parameters:
     - description: Urn of the health stream.
       in: path
@@ -3598,6 +3928,7 @@ paths:
       summary: List health sync sub-stream check-states
       tags:
       - healthSynchronization
+      x-stability: internal
     parameters:
     - description: Urn of the health stream.
       in: path
@@ -3625,6 +3956,7 @@ paths:
       summary: Overview of the topology synchronization streams
       tags:
       - topologySynchronization
+      x-stability: internal
   /synchronization/topology/streams/sync:
     get:
       description: "Overview of a specific Topology Stream, queried by node id or\
@@ -3666,6 +3998,7 @@ paths:
         \ identifier"
       tags:
       - topologySynchronization
+      x-stability: internal
     parameters:
     - allowReserved: true
       in: query
@@ -3727,6 +4060,7 @@ paths:
       summary: Clear all the errors related to a specific sync
       tags:
       - topologySynchronization
+      x-stability: internal
   /script/execute:
     post:
       description: Execute a StackState Scripting Language or Template Language script
@@ -3766,6 +4100,7 @@ paths:
       summary: Execute script
       tags:
       - scripting
+      x-stability: internal
   /server/info:
     get:
       description: "Get information of the StackState information, such as version,\
@@ -3793,6 +4128,7 @@ paths:
       summary: Get server info
       tags:
       - server
+      x-stability: internal
   /security/tokens:
     get:
       description: Get service tokens.
@@ -3815,6 +4151,7 @@ paths:
       summary: Get service tokens
       tags:
       - serviceToken
+      x-stability: internal
     post:
       description: Create new service token.
       operationId: createNewServiceToken
@@ -3846,6 +4183,7 @@ paths:
       summary: Create new service token
       tags:
       - serviceToken
+      x-stability: internal
   /security/tokens/{serviceTokenId}:
     delete:
       description: Delete service token.
@@ -3869,6 +4207,7 @@ paths:
       summary: Delete service token
       tags:
       - serviceToken
+      x-stability: internal
   /security/permissions/list:
     get:
       description: Get a list of available permissions
@@ -3889,6 +4228,7 @@ paths:
       summary: List permissions
       tags:
       - permissions
+      x-stability: internal
   /security/permissions/{subject}:
     delete:
       description: Revoke permissions of a subject
@@ -3931,6 +4271,7 @@ paths:
       summary: Revoke permissions
       tags:
       - permissions
+      x-stability: internal
     get:
       description: Describe permissions granted to a subject
       operationId: describePermissions
@@ -3974,6 +4315,7 @@ paths:
       summary: Describe permissions
       tags:
       - permissions
+      x-stability: internal
     post:
       description: Grant permissions to a subject
       operationId: grantPermissions
@@ -4013,6 +4355,7 @@ paths:
       summary: Grant permissions
       tags:
       - permissions
+      x-stability: internal
   /security/subjects:
     get:
       description: List all subjects and their scopes
@@ -4033,6 +4376,7 @@ paths:
       summary: List subjects
       tags:
       - subject
+      x-stability: internal
   /security/subjects/{subject}:
     delete:
       description: Remove a security subject
@@ -4061,6 +4405,7 @@ paths:
       summary: Delete a subject
       tags:
       - subject
+      x-stability: internal
     get:
       description: Describe a subject
       operationId: getSubject
@@ -4092,6 +4437,7 @@ paths:
       summary: Get subject
       tags:
       - subject
+      x-stability: internal
     put:
       description: Create a new security subject
       operationId: createSubject
@@ -4130,6 +4476,7 @@ paths:
       summary: Create a subject
       tags:
       - subject
+      x-stability: internal
   /subscription:
     get:
       description: Get the state of the StackState license
@@ -4150,6 +4497,7 @@ paths:
       summary: Get subscription info
       tags:
       - subscription
+      x-stability: internal
     post:
       description: Update the StackState license
       operationId: postSubscription
@@ -4176,6 +4524,7 @@ paths:
       summary: Submit a new license to update the subscription
       tags:
       - subscription
+      x-stability: internal
   /problems/{problemId}/causing-events:
     get:
       description: Resulting events are ordered by likeness to be an actual problem
@@ -4238,6 +4587,7 @@ paths:
       summary: List possible events which led to the problem
       tags:
       - problem
+      x-stability: internal
   /metrics/query:
     get:
       description: The endpoint evaluates an instant query at a single point in time
@@ -4312,6 +4662,7 @@ paths:
       summary: Instant query at a single point in time
       tags:
       - metric
+      x-stability: internal
     post:
       description: The endpoint evaluates an instant query at a single point in time
       operationId: postInstantQuery
@@ -4358,6 +4709,7 @@ paths:
       summary: Instant query at a single point in time
       tags:
       - metric
+      x-stability: internal
   /metrics/query_range:
     get:
       description: The endpoint evaluates an expression query over a range of time
@@ -4452,6 +4804,7 @@ paths:
       summary: Query over a range of time
       tags:
       - metric
+      x-stability: internal
     post:
       description: The endpoint evaluates an expression query over a range of time
       operationId: postRangeQuery
@@ -4498,6 +4851,7 @@ paths:
       summary: Query over a range of time
       tags:
       - metric
+      x-stability: internal
   /metrics/query_batch:
     post:
       description: "Executes multiple PromQL queries in a single request to reduce\
@@ -4539,6 +4893,7 @@ paths:
       summary: Batch execution of multiple PromQL queries
       tags:
       - metric
+      x-stability: internal
   /metrics/query_exemplars:
     get:
       description: "Experimental: The returns a list of exemplars for a valid PromQL\
@@ -4599,6 +4954,7 @@ paths:
       summary: "Experimental: Exemplars for a specific time range"
       tags:
       - metric
+      x-stability: internal
     post:
       description: "Experimental: The returns a list of exemplars for a valid PromQL\
         \ query for a specific time range"
@@ -4642,6 +4998,7 @@ paths:
       summary: "Experimental: Exemplars for a specific time range"
       tags:
       - metric
+      x-stability: internal
   /metrics/labels:
     get:
       description: The endpoint returns a list of label names
@@ -4704,6 +5061,7 @@ paths:
       summary: List of label names
       tags:
       - metric
+      x-stability: internal
     post:
       description: The endpoint returns a list of label names
       operationId: postLabels
@@ -4750,6 +5108,7 @@ paths:
       summary: List of label names
       tags:
       - metric
+      x-stability: internal
   /metrics/label/{label}/values:
     get:
       description: The endpoint returns a list of label values for a provided label
@@ -4819,6 +5178,7 @@ paths:
       summary: List of label values for a provided label name
       tags:
       - metric
+      x-stability: internal
     post:
       description: The endpoint returns a list of label values for a provided label
         name
@@ -4873,6 +5233,7 @@ paths:
       summary: List of label values for a provided label name
       tags:
       - metric
+      x-stability: internal
   /metrics/series:
     get:
       description: The endpoint returns the list of time series that match a certain
@@ -4936,6 +5297,7 @@ paths:
       summary: List of time series that match a certain label set
       tags:
       - metric
+      x-stability: internal
     post:
       description: The endpoint returns the list of time series that match a certain
         label set
@@ -4983,6 +5345,7 @@ paths:
       summary: List of time series that match a certain label set
       tags:
       - metric
+      x-stability: internal
   /metrics/metadata:
     get:
       description: "The endpoint returns metadata about metrics currently scraped\
@@ -5039,6 +5402,7 @@ paths:
       summary: Metadata about metrics currently scraped from targets
       tags:
       - metric
+      x-stability: internal
     post:
       description: "The endpoint returns metadata about metrics currently scraped\
         \ from targets. However, it does not provide any target information. This\
@@ -5083,6 +5447,7 @@ paths:
       summary: Metadata about metrics currently scraped from targets
       tags:
       - metric
+      x-stability: internal
   /topic:
     get:
       description: List all Kafka topics available in StackState
@@ -5103,6 +5468,7 @@ paths:
       summary: List topics
       tags:
       - topic
+      x-stability: internal
   /topic/{topic}:
     get:
       description: List Kafka messages on the topic of choice
@@ -5154,6 +5520,7 @@ paths:
       summary: Describe a topic
       tags:
       - topic
+      x-stability: internal
   /k8s/logs:
     get:
       operationId: getKubernetesLogs
@@ -5260,6 +5627,7 @@ paths:
       summary: Get Kubernetes logs
       tags:
       - kubernetes_logs
+      x-stability: internal
   /k8s/logs/histogram:
     get:
       operationId: getKubernetesLogsHistogram
@@ -5348,6 +5716,7 @@ paths:
       summary: Get Kubernetes logs histogram
       tags:
       - kubernetes_logs
+      x-stability: internal
   /k8s/logs/autocomplete:
     get:
       operationId: getKubernetesLogsAutocomplete
@@ -5407,6 +5776,7 @@ paths:
       summary: Get Kubernetes logs autocomplete values
       tags:
       - kubernetes_logs
+      x-stability: internal
   /traces/query:
     post:
       description: Query for traces using filters. Filters that accept an array of
@@ -5473,6 +5843,7 @@ paths:
       summary: Query for traces
       tags:
       - traces
+      x-stability: internal
   /traces/duration/histogram:
     post:
       description: Query for durations using filters.  Filters that accept an array
@@ -5524,6 +5895,7 @@ paths:
       summary: Query duration distribution
       tags:
       - traces
+      x-stability: internal
   /traces/{traceId}:
     get:
       description: Get a full trace by id only
@@ -5557,6 +5929,7 @@ paths:
       summary: Fetch a trace
       tags:
       - traces
+      x-stability: internal
   /traces/{traceId}/spans/{spanId}:
     get:
       description: Get a single span for a trace
@@ -5596,6 +5969,7 @@ paths:
       summary: Get a span
       tags:
       - traces
+      x-stability: internal
   /traces/spans/fields/attributes:
     get:
       description: "Suggestions for attribute names, both resource and span attributes.\
@@ -5627,6 +6001,7 @@ paths:
       summary: Suggestions for attribute names
       tags:
       - traces
+      x-stability: internal
   /traces/spans/fields/attributes/{attributeName}/values:
     get:
       description: "Suggestions for attribute values, both resource and span attributes.\
@@ -5664,6 +6039,7 @@ paths:
       summary: Suggestions for attribute values
       tags:
       - traces
+      x-stability: internal
   /traces/spans/fields/{field}/values:
     get:
       description: "Suggestions for values of of the span fields that can be filtered\
@@ -5701,6 +6077,7 @@ paths:
       summary: Suggestions for span fields
       tags:
       - traces
+      x-stability: internal
   /traces/components:
     post:
       description: "Based on the resource attributes on a span, retrieve components\
@@ -5724,6 +6101,235 @@ paths:
       summary: Fetch components based on resource attributes
       tags:
       - traces
+      x-stability: internal
+  /logs/samples:
+    post:
+      description: Returns example logs for a selected aggregate group over an input
+        interval or at one series evaluation point. The caller's current log access
+        applies.
+      operationId: sampleLogs
+      requestBody:
+        content:
+          application/json:
+            examples:
+              table:
+                summary: Logs contributing to a table count
+                value:
+                  query: '* | stats count() as n by(log.severity_text) | n as total'
+                  languageVersion: "1"
+                  input:
+                    _type: OtelQueryInterval
+                    start: 1795428000000
+                    end: 1795428300000
+                  target:
+                    measure: "n"
+                    group:
+                    - field: log.severity_text
+                      value:
+                        _type: OtelTextValue
+                        value: ERROR
+                  maxRecords: 5
+              series:
+                summary: Logs contributing to one range point
+                value:
+                  query: "* | stats_over_time[5m] count() as errors by(log.severity_text)"
+                  languageVersion: "1"
+                  input:
+                    _type: OtelQueryRange
+                    start: 1795428000000
+                    end: 1795428900000
+                    stepNanos: "300000000000"
+                  target:
+                    measure: errors
+                    group:
+                    - field: log.severity_text
+                      value:
+                        _type: OtelTextValue
+                        value: ERROR
+                    at:
+                      timestamp: 1795428300000
+                      offsetNanos: 0
+                  maxRecords: 5
+            schema:
+              $ref: '#/components/schemas/OtelSamplesRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelSamplesResponse'
+          description: Contributing logs available during this request; empty if the
+            group no longer qualifies or no contributors remain.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryBadRequest'
+          description: "The request or the query is invalid, unsupported, or exceeds\
+            \ the request budget"
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryWithheld'
+          description: "The stored data cannot answer the query reliably, so no values\
+            \ are returned"
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryError'
+          description: Server error response
+      summary: Retrieve contributing log samples
+      tags:
+      - otelQuery
+      x-stability: internal
+  /logs/query:
+    post:
+      description: Evaluates a log query over an input interval or at one evaluation
+        time. The caller's log access applies; queries that access spans also apply
+        the caller's span access.
+      operationId: queryLogs
+      requestBody:
+        $ref: '#/components/requestBodies/otelQuery'
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                linkedSpan:
+                  summary: One authorized span; duration is 2000000 nanoseconds.
+                  value:
+                    result:
+                      _type: OtelQueryRecords
+                      columns:
+                      - name: body
+                        valueType: string
+                      - name: linked_span
+                        valueType: structured
+                      rows:
+                      - - _type: OtelTextValue
+                          value: checkout failed
+                        - _type: OtelStructuredValue
+                          json: "{\"kvlistValue\":{\"values\":[{\"key\":\"records\"\
+                            ,\"value\":{\"arrayValue\":{\"values\":[{\"kvlistValue\"\
+                            :{\"values\":[{\"key\":\"span.trace_id\",\"value\":{\"\
+                            stringValue\":\"00000000000000000000000000000001\"}},{\"\
+                            key\":\"span.span_id\",\"value\":{\"stringValue\":\"0000000000000002\"\
+                            }},{\"key\":\"span.start_time\",\"value\":{\"stringValue\"\
+                            :\"2026-11-19T10:00:00Z\"}},{\"key\":\"span.name\",\"\
+                            value\":{\"stringValue\":\"checkout\"}},{\"key\":\"span.kind\"\
+                            ,\"value\":{\"stringValue\":\"server\"}},{\"key\":\"span.status\"\
+                            ,\"value\":{\"stringValue\":\"error\"}},{\"key\":\"span.duration\"\
+                            ,\"value\":{\"stringValue\":\"2000000\"}}]}}]}}},{\"key\"\
+                            :\"truncated\",\"value\":{\"boolValue\":false}}]}}"
+                    diagnostics: []
+                    cost:
+                      readRows: 2
+                      readBytes: 512
+                      elapsedNanos: 1000000
+                    linkedSpanResolution: resolved
+              schema:
+                $ref: '#/components/schemas/OtelQueryResponse'
+          description: "The query result, with diagnostics and the cost of evaluating\
+            \ it"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryBadRequest'
+          description: "The request or the query is invalid, unsupported, or exceeds\
+            \ the request budget"
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryWithheld'
+          description: "The stored data cannot answer the query reliably, so no values\
+            \ are returned"
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryError'
+          description: Server error response
+      summary: Query logs
+      tags:
+      - otelQuery
+      x-stability: internal
+  /logs/query_range:
+    post:
+      description: Evaluates a log series query at each time on the requested grid.
+        Each point uses its full lookback window. The caller's log access applies.
+      operationId: queryLogsRange
+      requestBody:
+        $ref: '#/components/requestBodies/otelQuery'
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                linkedSpan:
+                  summary: One authorized span; duration is 2000000 nanoseconds.
+                  value:
+                    result:
+                      _type: OtelQueryRecords
+                      columns:
+                      - name: body
+                        valueType: string
+                      - name: linked_span
+                        valueType: structured
+                      rows:
+                      - - _type: OtelTextValue
+                          value: checkout failed
+                        - _type: OtelStructuredValue
+                          json: "{\"kvlistValue\":{\"values\":[{\"key\":\"records\"\
+                            ,\"value\":{\"arrayValue\":{\"values\":[{\"kvlistValue\"\
+                            :{\"values\":[{\"key\":\"span.trace_id\",\"value\":{\"\
+                            stringValue\":\"00000000000000000000000000000001\"}},{\"\
+                            key\":\"span.span_id\",\"value\":{\"stringValue\":\"0000000000000002\"\
+                            }},{\"key\":\"span.start_time\",\"value\":{\"stringValue\"\
+                            :\"2026-11-19T10:00:00Z\"}},{\"key\":\"span.name\",\"\
+                            value\":{\"stringValue\":\"checkout\"}},{\"key\":\"span.kind\"\
+                            ,\"value\":{\"stringValue\":\"server\"}},{\"key\":\"span.status\"\
+                            ,\"value\":{\"stringValue\":\"error\"}},{\"key\":\"span.duration\"\
+                            ,\"value\":{\"stringValue\":\"2000000\"}}]}}]}}},{\"key\"\
+                            :\"truncated\",\"value\":{\"boolValue\":false}}]}}"
+                    diagnostics: []
+                    cost:
+                      readRows: 2
+                      readBytes: 512
+                      elapsedNanos: 1000000
+                    linkedSpanResolution: resolved
+              schema:
+                $ref: '#/components/schemas/OtelQueryResponse'
+          description: "The query result, with diagnostics and the cost of evaluating\
+            \ it"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryBadRequest'
+          description: "The request or the query is invalid, unsupported, or exceeds\
+            \ the request budget"
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryWithheld'
+          description: "The stored data cannot answer the query reliably, so no values\
+            \ are returned"
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtelQueryError'
+          description: Server error response
+      summary: Query log series over a range
+      tags:
+      - otelQuery
+      x-stability: internal
   /components/{componentIdOrIdentifier}:
     get:
       description: Get full component details
@@ -5759,6 +6365,7 @@ paths:
       summary: Get full component
       tags:
       - component
+      x-stability: internal
   /components/{componentIdOrIdentifier}/healthHistory:
     get:
       description: Get a component health history for a defined period of time by
@@ -5802,6 +6409,7 @@ paths:
       summary: Get a component health history
       tags:
       - component
+      x-stability: internal
   /components/{componentIdOrIdentifier}/checkStates:
     get:
       description: Get a component checkstates for a defined period of time by id
@@ -5845,6 +6453,7 @@ paths:
       summary: Get a component checkstates
       tags:
       - component
+      x-stability: internal
   /components/{componentIdOrIdentifier}/bindmetric:
     post:
       description: Bind the variables in a metric binding to a component to get valid
@@ -5887,6 +6496,7 @@ paths:
       summary: Get a bound metric for a component
       tags:
       - component
+      x-stability: internal
   /components/{componentIdOrIdentifier}/metricPerspectiveData:
     get:
       description: Bound metric bindings for metrics that have data for a component
@@ -5936,6 +6546,7 @@ paths:
       summary: Bound metric bindings that have data for a component
       tags:
       - component
+      x-stability: internal
   /relations/{relationId}:
     get:
       description: Get full relation details
@@ -5978,6 +6589,7 @@ paths:
       summary: Get full relation
       tags:
       - relation
+      x-stability: internal
   /agents/{agentId}/checkLease:
     post:
       description: Checks the lease of an agent and might register it if it does not
@@ -6020,6 +6632,7 @@ paths:
       summary: Check the lease of an agent.
       tags:
       - agentLeases
+      x-stability: internal
   /agents:
     get:
       description: Give an overview of all registered agents
@@ -6042,6 +6655,7 @@ paths:
       summary: Overview of registered agents
       tags:
       - agentRegistrations
+      x-stability: internal
   /system/notifications:
     get:
       description: All active system notifications
@@ -6064,11 +6678,36 @@ paths:
       summary: Overview of system notifications
       tags:
       - systemNotifications
+      x-stability: internal
   /timeline/summary:
     post:
       description: Event summary and aggregated health changes for a topology over
         a range of time
       operationId: getTimelineSummary
+      parameters:
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
+          format: int64
+          type: integer
       requestBody:
         $ref: '#/components/requestBodies/timelineSummaryRequest'
       responses:
@@ -6079,6 +6718,12 @@ paths:
                 $ref: '#/components/schemas/TimelineSummary'
           description: Event summary and aggregated health changes over a range of
             time
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimelineSummaryError'
+          description: The time mode is invalid
         "413":
           content:
             application/json:
@@ -6094,6 +6739,7 @@ paths:
       summary: Timeline summary
       tags:
       - timeline
+      x-stability: internal
   /dashboards:
     get:
       description: "Get a list of dashboards, optionally filtered by name."
@@ -6124,6 +6770,7 @@ paths:
       summary: Get a list of dashboards
       tags:
       - dashboards
+      x-stability: internal
     post:
       description: Create a new dashboard. The dashboard can be private or public
         based on the scope parameter.
@@ -6152,6 +6799,7 @@ paths:
       summary: Create a new dashboard
       tags:
       - dashboards
+      x-stability: internal
   /dashboards/{dashboardIdOrUrn}:
     delete:
       description: Delete a dashboard by its identifier. Only user-owned dashboards
@@ -6194,6 +6842,7 @@ paths:
       summary: Delete a dashboard
       tags:
       - dashboards
+      x-stability: internal
     get:
       description: Get a dashboard by its identifier.
       operationId: getDashboard
@@ -6241,6 +6890,7 @@ paths:
       summary: Get a single dashboard
       tags:
       - dashboards
+      x-stability: internal
     patch:
       description: Patch an existing dashboard by its identifier. Only user-owned
         dashboard can be patched.
@@ -6288,6 +6938,7 @@ paths:
       summary: Patch a dashboard
       tags:
       - dashboards
+      x-stability: internal
   /dashboards/{dashboardIdOrUrn}/clone:
     post:
       description: Clone a dashboard by its identifier.
@@ -6335,6 +6986,7 @@ paths:
       summary: Clone a dashboard
       tags:
       - dashboards
+      x-stability: internal
   /otel-component-mappings:
     get:
       operationId: getOtelComponentMappings
@@ -6360,6 +7012,7 @@ paths:
       summary: Get all otel component mappings.
       tags:
       - otelMapping
+      x-stability: internal
     put:
       operationId: upsertOtelComponentMappings
       requestBody:
@@ -6390,6 +7043,7 @@ paths:
       summary: Upserts (creates/updates) an OTel Component Mappings.
       tags:
       - otelMapping
+      x-stability: internal
   /otel-component-mappings/{identifier}:
     delete:
       operationId: deleteOtelComponentMapping
@@ -6421,6 +7075,7 @@ paths:
       summary: Deletes an OTel Component Mapping.
       tags:
       - otelMapping
+      x-stability: internal
     get:
       operationId: getOtelComponentMapping
       parameters:
@@ -6455,6 +7110,7 @@ paths:
       summary: Get an OTel Component Mapping.
       tags:
       - otelMapping
+      x-stability: internal
     parameters:
     - in: path
       name: identifier
@@ -6496,6 +7152,7 @@ paths:
       summary: Get the status of an otel component mapping synchronization.
       tags:
       - otelMapping
+      x-stability: internal
     parameters:
     - in: path
       name: identifier
@@ -6527,6 +7184,7 @@ paths:
       summary: Get all otel relation mappings.
       tags:
       - otelMapping
+      x-stability: internal
     put:
       operationId: upsertOtelRelationMappings
       requestBody:
@@ -6557,6 +7215,7 @@ paths:
       summary: Upserts (creates/updates) an OTel Relation Mappings.
       tags:
       - otelMapping
+      x-stability: internal
   /otel-relation-mappings/{identifier}:
     delete:
       operationId: deleteOtelRelationMapping
@@ -6588,6 +7247,7 @@ paths:
       summary: Deletes an OTel Relation Mapping.
       tags:
       - otelMapping
+      x-stability: internal
     get:
       operationId: getOtelRelationMapping
       parameters:
@@ -6622,6 +7282,7 @@ paths:
       summary: Get an OTel Relation Mapping.
       tags:
       - otelMapping
+      x-stability: internal
     parameters:
     - in: path
       name: identifier
@@ -6663,6 +7324,7 @@ paths:
       summary: Get the status of an otel relation mapping synchronization.
       tags:
       - otelMapping
+      x-stability: internal
     parameters:
     - in: path
       name: identifier
@@ -6694,6 +7356,7 @@ paths:
       summary: List all component presentations
       tags:
       - componentPresentation
+      x-stability: internal
     put:
       operationId: upsertComponentPresentations
       requestBody:
@@ -6728,6 +7391,7 @@ paths:
       summary: Upserts (creates/updates) a component presentation
       tags:
       - componentPresentation
+      x-stability: internal
   /presentations/{identifier}:
     delete:
       operationId: deleteComponentPresentationByIdentifier
@@ -6759,6 +7423,7 @@ paths:
       summary: Delete a component presentation by Identifier
       tags:
       - componentPresentation
+      x-stability: internal
     get:
       operationId: getComponentPresentationByIdentifier
       parameters:
@@ -6793,6 +7458,7 @@ paths:
       summary: Get a component presentation by Identifier
       tags:
       - componentPresentation
+      x-stability: internal
     parameters:
     - in: path
       name: identifier
@@ -6819,6 +7485,7 @@ paths:
       summary: Get a list of views
       tags:
       - view
+      x-stability: internal
   /views/{viewIdOrIdentifier}:
     get:
       description: Get a QueryView by its ID or identifier.
@@ -6852,6 +7519,7 @@ paths:
       summary: Get a single view
       tags:
       - view
+      x-stability: internal
   /main-menu:
     get:
       description: Get Main Menu
@@ -6873,6 +7541,7 @@ paths:
       summary: Get Main Menu
       tags:
       - MainMenu
+      x-stability: internal
   /snapshot:
     post:
       operationId: querySnapshot
@@ -6883,6 +7552,29 @@ paths:
         required: false
         schema:
           default: 30000
+          format: int64
+          type: integer
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
           format: int64
           type: integer
       requestBody:
@@ -6899,7 +7591,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/QueryParsingFailure'
-          description: Query parsing failed
+          description: "Query parsing failed, or the time mode is invalid"
         "401":
           description: User is not authorized
         "403":
@@ -6913,6 +7605,7 @@ paths:
       summary: Query topology snapshot
       tags:
       - snapshot
+      x-stability: internal
   /overview/{presentationOrViewUrn}:
     post:
       operationId: getOverview
@@ -6924,6 +7617,29 @@ paths:
         required: true
         schema:
           $ref: '#/components/schemas/PresentationOrViewIdentifier'
+      - description: "The UI's timeframe mode. `live` answers with the latest topology\
+          \ the server has, and ignores the topology time in the request.\n`past`\
+          \ reads the topology exactly at the requested time, which is then required.\
+          \ Without the header the request is handled as before:\nan exact read when\
+          \ it has a topology time, the latest topology when it doesn't. Any other\
+          \ value is rejected with a 400.\n"
+        in: header
+        name: X-Sts-Time-Mode
+        required: false
+        schema:
+          enum:
+          - live
+          - past
+          type: string
+      - description: "The client's clock in milliseconds since epoch when it sent\
+          \ the request. The server only uses it to report clock skew,\nand ignores\
+          \ it when it is not an integer.\n"
+        in: header
+        name: X-Sts-Client-Time
+        required: false
+        schema:
+          format: int64
+          type: integer
       requestBody:
         content:
           application/json:
@@ -6953,6 +7669,7 @@ paths:
       summary: Get overview data for components
       tags:
       - overview
+      x-stability: internal
   /presentations/{presentationOrViewUrn}/filters:
     get:
       description: |
@@ -7000,6 +7717,7 @@ paths:
       summary: Get resolved filters for a presentation
       tags:
       - componentPresentation
+      x-stability: internal
     parameters:
     - description: "A Component Presentation Identifier, legacy View (QueryView, ViewType)\
         \ URNs are supported for backward compatibility"
@@ -7049,6 +7767,7 @@ paths:
       summary: Get the perspectives for a view
       tags:
       - perspectives
+      x-stability: internal
     parameters:
     - description: "A Component Presentation Identifier, legacy View (QueryView, ViewType)\
         \ URNs are supported for backward compatibility"
@@ -7072,6 +7791,7 @@ paths:
         included.
       tags:
       - dummy
+      x-stability: internal
 components:
   requestBodies:
     nodeClone:
@@ -7115,6 +7835,12 @@ components:
           schema:
             $ref: '#/components/schemas/MonitorIdentifierLookup'
       description: Component type and metric query for identifier lookup
+      required: true
+    createSilencingRule:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateSilencingRule'
       required: true
     joinSlackChannel:
       content:
@@ -7190,6 +7916,13 @@ components:
           schema:
             $ref: '#/components/schemas/ComponentQuery'
       description: Span properties to find matching components
+      required: true
+    otelQuery:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/OtelQueryRequest'
+      description: The query and how to evaluate it
       required: true
     timelineSummaryRequest:
       content:
@@ -7353,6 +8086,36 @@ components:
           schema:
             $ref: '#/components/schemas/MonitorCheckStatusHealthHistory'
       description: Monitor check status health history
+    silencingRules:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SilencingRuleList'
+      description: List of silencing rules
+    silencingRuleApiError:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SilencingRuleApiError'
+      description: Error response
+    silencingRule:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SilencingRule'
+      description: A silencing rule
+    silencingRuleConflictError:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SilencingRuleConflictError'
+      description: A silencing rule already exists for the given monitor check state
+    silencingRuleNotFoundError:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SilencingRuleNotFoundError'
+      description: Silencing rule not found
     slackNotificationChannel:
       content:
         application/json:
@@ -7790,6 +8553,66 @@ components:
           schema:
             $ref: '#/components/schemas/SpanComponents'
       description: Components
+    otelQueryBadRequest:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/OtelQueryBadRequest'
+      description: "The request or the query is invalid, unsupported, or exceeds the\
+        \ request budget"
+    otelQueryWithheld:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/OtelQueryWithheld'
+      description: "The stored data cannot answer the query reliably, so no values\
+        \ are returned"
+    otelQueryError:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/OtelQueryError'
+      description: Server error response
+    otelQueryResponse:
+      content:
+        application/json:
+          examples:
+            linkedSpan:
+              summary: One authorized span; duration is 2000000 nanoseconds.
+              value:
+                result:
+                  _type: OtelQueryRecords
+                  columns:
+                  - name: body
+                    valueType: string
+                  - name: linked_span
+                    valueType: structured
+                  rows:
+                  - - _type: OtelTextValue
+                      value: checkout failed
+                    - _type: OtelStructuredValue
+                      json: "{\"kvlistValue\":{\"values\":[{\"key\":\"records\",\"\
+                        value\":{\"arrayValue\":{\"values\":[{\"kvlistValue\":{\"\
+                        values\":[{\"key\":\"span.trace_id\",\"value\":{\"stringValue\"\
+                        :\"00000000000000000000000000000001\"}},{\"key\":\"span.span_id\"\
+                        ,\"value\":{\"stringValue\":\"0000000000000002\"}},{\"key\"\
+                        :\"span.start_time\",\"value\":{\"stringValue\":\"2026-11-19T10:00:00Z\"\
+                        }},{\"key\":\"span.name\",\"value\":{\"stringValue\":\"checkout\"\
+                        }},{\"key\":\"span.kind\",\"value\":{\"stringValue\":\"server\"\
+                        }},{\"key\":\"span.status\",\"value\":{\"stringValue\":\"\
+                        error\"}},{\"key\":\"span.duration\",\"value\":{\"stringValue\"\
+                        :\"2000000\"}}]}}]}}},{\"key\":\"truncated\",\"value\":{\"\
+                        boolValue\":false}}]}}"
+                diagnostics: []
+                cost:
+                  readRows: 2
+                  readBytes: 512
+                  elapsedNanos: 1000000
+                linkedSpanResolution: resolved
+          schema:
+            $ref: '#/components/schemas/OtelQueryResponse'
+      description: "The query result, with diagnostics and the cost of evaluating\
+        \ it"
     fullComponent:
       content:
         application/json:
@@ -7838,6 +8661,12 @@ components:
           schema:
             $ref: '#/components/schemas/TimelineSummary'
       description: Event summary and aggregated health changes over a range of time
+    timelineSummaryBadRequestResponse:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/TimelineSummaryError'
+      description: The time mode is invalid
     timelineSummaryOverflowResponse:
       content:
         application/json:
@@ -7947,7 +8776,7 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/QueryParsingFailure'
-      description: Query parsing failed
+      description: "Query parsing failed, or the time mode is invalid"
     PerspectivesNotFound:
       content:
         application/json:
@@ -8872,18 +9701,36 @@ components:
     MonitorCheckStates:
       example:
         states:
-        - componentType: componentType
+        - silenced:
+          - note: note
+            startTimeEpochMs: 6
+          - note: note
+            startTimeEpochMs: 6
+          componentType: componentType
+          identifier: identifier
           lastUpdateTimestamp: 0
           healthState: null
           checkStateId: checkStateId
           componentName: componentName
           componentIdentifier: componentIdentifier
-        - componentType: componentType
+          silencingRules:
+          - null
+          - null
+        - silenced:
+          - note: note
+            startTimeEpochMs: 6
+          - note: note
+            startTimeEpochMs: 6
+          componentType: componentType
+          identifier: identifier
           lastUpdateTimestamp: 0
           healthState: null
           checkStateId: checkStateId
           componentName: componentName
           componentIdentifier: componentIdentifier
+          silencingRules:
+          - null
+          - null
       properties:
         states:
           items:
@@ -9569,12 +10416,22 @@ components:
     MonitorCheckStatus:
       example:
         topologyTime: 5
+        silenced:
+        - note: note
+          startTimeEpochMs: 6
+        - note: note
+          startTimeEpochMs: 6
         identifier: identifier
         reason: reason
         monitorId: null
+        subStream: subStream
         monitorName: monitorName
         health: null
+        checkStateId: checkStateId
         message: message
+        silencingRules:
+        - null
+        - null
         dummy: true
         component:
           identifier: identifier
@@ -9634,6 +10491,12 @@ components:
           $ref: '#/components/schemas/MonitorCheckStatusComponent'
         monitorId:
           $ref: '#/components/schemas/MonitorReferenceId'
+        checkStateId:
+          description: The check state id within the monitor's output.
+          type: string
+        subStream:
+          description: The sub-stream identifier (present for ExternalMonitors only).
+          type: string
         monitorName:
           type: string
         monitorDescription:
@@ -9645,7 +10508,16 @@ components:
           type: integer
         dummy:
           type: boolean
+        silenced:
+          items:
+            $ref: '#/components/schemas/SyncedSilencing'
+          type: array
+        silencingRules:
+          items:
+            $ref: '#/components/schemas/MonitorCheckStatusSilencingRule'
+          type: array
       required:
+      - checkStateId
       - component
       - dummy
       - health
@@ -9655,6 +10527,8 @@ components:
       - metrics
       - monitorId
       - monitorName
+      - silenced
+      - silencingRules
       - topologyTime
       - triggeredTimestamp
       type: object
@@ -9852,6 +10726,11 @@ components:
     MonitorCheckStatusHealthHistory:
       example:
         identifier: identifier
+        muteIntervals:
+        - endTimestamp: 5
+          startTimestamp: 5
+        - endTimestamp: 5
+          startTimestamp: 5
         startTime: 0
         endTime: 6
         healthStateChanges:
@@ -9873,10 +10752,16 @@ components:
           items:
             $ref: '#/components/schemas/MonitorCheckStatusHealthChange'
           type: array
+        muteIntervals:
+          description: List of mute intervals ordered from most recent to oldest.
+          items:
+            $ref: '#/components/schemas/MonitorCheckStatusMuteInterval'
+          type: array
       required:
       - endTime
       - healthStateChanges
       - identifier
+      - muteIntervals
       - startTime
     MonitorCheckStatusHealthChange:
       example:
@@ -9891,6 +10776,158 @@ components:
       required:
       - newHealth
       - timestamp
+    MonitorCheckStatusMuteInterval:
+      example:
+        endTimestamp: 5
+        startTimestamp: 5
+      properties:
+        startTimestamp:
+          format: int64
+          type: integer
+        endTimestamp:
+          format: int64
+          type: integer
+      required:
+      - endTimestamp
+      - startTimestamp
+    SilencingRuleList:
+      example:
+        silencingRules:
+        - identifier: identifier
+          note: note
+          endTimeEpochMs: 6
+          selector:
+            _type: _type
+          startTimeEpochMs: 0
+        - identifier: identifier
+          note: note
+          endTimeEpochMs: 6
+          selector:
+            _type: _type
+          startTimeEpochMs: 0
+      properties:
+        silencingRules:
+          items:
+            $ref: '#/components/schemas/SilencingRule'
+          type: array
+      required:
+      - silencingRules
+      type: object
+    SilencingRule:
+      description: A silencing rule as returned by the API
+      example:
+        identifier: identifier
+        note: note
+        endTimeEpochMs: 6
+        selector:
+          _type: _type
+        startTimeEpochMs: 0
+      properties:
+        identifier:
+          description: Unique URN for this silencing rule.
+          type: string
+        note:
+          type: string
+        startTimeEpochMs:
+          format: int64
+          type: integer
+        endTimeEpochMs:
+          format: int64
+          type: integer
+        selector:
+          $ref: '#/components/schemas/SilencingRuleSelector'
+      required:
+      - endTimeEpochMs
+      - identifier
+      - note
+      - selector
+      - startTimeEpochMs
+      type: object
+    SilencingRuleSelector:
+      description: Selects what to silence. Discriminated by `_type` to allow future
+        selector variants.
+      discriminator:
+        propertyName: _type
+      example:
+        _type: _type
+      oneOf:
+      - $ref: '#/components/schemas/MonitorCheckStateSelector'
+      properties:
+        _type:
+          type: string
+      required:
+      - _type
+      type: object
+    MonitorCheckStateSelector:
+      description: "Selects a single monitor check state, identified by its already-resolved\
+        \ SyncedCheckState identifier."
+      properties:
+        _type:
+          enum:
+          - MonitorCheckStateSelector
+          type: string
+        checkStateIdentifier:
+          description: The FullCheckStateId string identifying the targeted check
+            state (see SyncedCheckState.identifier).
+          type: string
+      required:
+      - _type
+      - checkStateIdentifier
+      type: object
+    SilencingRuleApiError:
+      properties:
+        message:
+          type: string
+      required:
+      - message
+      type: object
+    CreateSilencingRule:
+      description: Request body for creating a silencing rule
+      example:
+        note: note
+        endTimeEpochMs: 6
+        selector:
+          _type: _type
+        startTimeEpochMs: 0
+      properties:
+        startTimeEpochMs:
+          format: int64
+          type: integer
+        endTimeEpochMs:
+          format: int64
+          type: integer
+        note:
+          description: Human-readable reason for the silencing rule.
+          type: string
+        selector:
+          $ref: '#/components/schemas/SilencingRuleSelector'
+      required:
+      - note
+      - selector
+      type: object
+    SilencingRuleConflictError:
+      properties:
+        message:
+          type: string
+        existingIdentifier:
+          description: The identifier of the already-active silencing rule.
+          type: string
+      required:
+      - existingIdentifier
+      - message
+      type: object
+    SilencingRuleNotFoundError:
+      properties:
+        identifier:
+          type: string
+        _type:
+          enum:
+          - SilencingRuleNotFoundError
+          type: string
+      required:
+      - _type
+      - identifier
+      type: object
     ChannelId:
       format: int64
       type: integer
@@ -10179,6 +11216,7 @@ components:
         componentTypeNames:
         - componentTypeNames
         - componentTypeNames
+        notifyOnSilencing: true
         notifyHealthStates: null
         name: name
         description: description
@@ -10198,6 +11236,8 @@ components:
           type: string
         notifyHealthStates:
           $ref: '#/components/schemas/NotifyOnOptions'
+        notifyOnSilencing:
+          type: boolean
         monitors:
           items:
             $ref: '#/components/schemas/MonitorReferenceId'
@@ -10644,7 +11684,6 @@ components:
       - Changes
       - Deployments
       - Alerts
-      - Anomalies
       - Activities
       - Others
       type: string
@@ -10718,6 +11757,7 @@ components:
             url: url
           - title: title
             url: url
+        servedTopologyTime: 5
       properties:
         items:
           items:
@@ -10725,6 +11765,12 @@ components:
           type: array
         total:
           format: int64
+          type: integer
+        servedTopologyTime:
+          description: "The time, in milliseconds since epoch, of the topology the\
+            \ response was computed from. In live mode this can be older than the\
+            \ time in the request."
+          format: instant
           type: integer
       required:
       - items
@@ -10837,6 +11883,10 @@ components:
           type: array
         icon:
           type: string
+        health:
+          $ref: '#/components/schemas/HealthStateValue'
+        silencing:
+          $ref: '#/components/schemas/SilencingState'
       required:
       - _type
       - id
@@ -13646,27 +14696,6 @@ components:
             type: string
           type: array
       type: object
-    SpanKind:
-      enum:
-      - Client
-      - Consumer
-      - Internal
-      - Producer
-      - Server
-      - Unspecified
-      type: string
-    SpanParentType:
-      enum:
-      - External
-      - Internal
-      - Root
-      type: string
-    SpanStatusCode:
-      enum:
-      - Error
-      - Ok
-      - Unset
-      type: string
     SpanSortOption:
       example:
         field: null
@@ -14380,8 +15409,16 @@ components:
       type: string
     ComponentQuery:
       example:
+        spanKind: null
+        scopeName: scopeName
+        spanAttributes:
+          key: spanAttributes
         resourceAttributes:
           key: resourceAttributes
+        statusMessage: statusMessage
+        spanName: spanName
+        statusCode: null
+        scopeVersion: scopeVersion
         instant: 0
       properties:
         resourceAttributes:
@@ -14390,6 +15427,30 @@ components:
           description: Set of key/value pairs providing extra contextual information.
             Keys are unique.
           type: object
+        spanAttributes:
+          additionalProperties:
+            type: string
+          description: Set of key/value pairs providing extra contextual information.
+            Keys are unique.
+          type: object
+        spanName:
+          description: "A description of the span's operation. For example, the name\
+            \ can be a qualified method name or a file name and a line number where\
+            \ the operation is called"
+          type: string
+        spanKind:
+          $ref: '#/components/schemas/SpanKind'
+        statusCode:
+          $ref: '#/components/schemas/SpanStatusCode'
+        statusMessage:
+          description: Human readable message for the status
+          type: string
+        scopeName:
+          description: The name of the instrumentation scope for the span https://opentelemetry.io/docs/specs/otel/glossary/#instrumentation-scope
+          type: string
+        scopeVersion:
+          description: The version for the instrumentation scope for the span https://opentelemetry.io/docs/specs/otel/glossary/#instrumentation-scope
+          type: string
         instant:
           description: Date/time representation in milliseconds since epoch (1970-01-01
             00:00:00)
@@ -14445,6 +15506,758 @@ components:
       - name
       - type
       type: object
+    OtelSamplesResponse:
+      allOf:
+      - $ref: '#/components/schemas/OtelQueryResponseMetadata'
+      - $ref: '#/components/schemas/OtelSamplesResponse_allOf'
+      description: "Bounded contributing log records, read with the caller's current\
+        \ access. Late arrivals and retention can change the result. Records are ordered\
+        \ by effective log time descending, then trace and span IDs; equal keys have\
+        \ no guaranteed tie order. Duplicate occurrences remain separate except for\
+        \ count_distinct representatives. Selection rules are described by OtelSampleTarget.measure."
+    OtelQueryResponseMetadata:
+      properties:
+        diagnostics:
+          items:
+            $ref: '#/components/schemas/OtelQueryDiagnostic'
+          type: array
+        cost:
+          $ref: '#/components/schemas/OtelQueryCost'
+      required:
+      - cost
+      - diagnostics
+      type: object
+    OtelQueryDiagnostic:
+      properties:
+        category:
+          description: "Where the diagnostic comes from, for example `syntax`, `validation`,\
+            \ `capability`, `budget`, `guard`, `value` or `result`."
+          type: string
+        code:
+          description: "A stable identifier for the diagnostic, for example `TYPE_MISMATCH`\
+            \ or `TRUNCATED`."
+          type: string
+        message:
+          type: string
+        location:
+          $ref: '#/components/schemas/OtelQuerySourceLocation'
+      required:
+      - category
+      - code
+      - message
+      type: object
+    OtelQuerySourceLocation:
+      description: "The part of the query text a diagnostic is about, as 0-based UTF-16\
+        \ code unit offsets with an exclusive end, the units JavaScript string indexes\
+        \ use. Diagnostics about the data or the request, such as budget, guard and\
+        \ result diagnostics, have no location."
+      properties:
+        start:
+          format: int32
+          minimum: 0
+          type: integer
+        end:
+          format: int32
+          minimum: 0
+          type: integer
+      required:
+      - end
+      - start
+      type: object
+    OtelQueryCost:
+      description: "Known costs summed over completed statements. Failed or cancelled\
+        \ optional linked-span reads are excluded, so limit_exceeded can report incomplete\
+        \ cost accounting. elapsedNanos is the sum of completed statement durations,\
+        \ not the request duration."
+      properties:
+        readRows:
+          format: int64
+          type: integer
+        readBytes:
+          format: int64
+          type: integer
+        elapsedNanos:
+          format: int64
+          type: integer
+      required:
+      - elapsedNanos
+      - readBytes
+      - readRows
+      type: object
+    OtelQueryRecords:
+      description: One row per selected record.
+      properties:
+        _type:
+          enum:
+          - OtelQueryRecords
+          type: string
+        columns:
+          items:
+            $ref: '#/components/schemas/OtelQueryColumn'
+          type: array
+        rows:
+          description: "Each row has one value per column, in column order."
+          items:
+            items:
+              $ref: '#/components/schemas/OtelValue'
+            type: array
+          type: array
+      required:
+      - _type
+      - columns
+      - rows
+      type: object
+    OtelQueryColumn:
+      properties:
+        name:
+          type: string
+        valueType:
+          $ref: '#/components/schemas/OtelValueType'
+        unit:
+          description: Declared unit of the numeric values. Values retain this unit
+            without implicit rescaling.
+          enum:
+          - ns
+          - us
+          - ms
+          - s
+          - B
+          - B/s
+          - records
+          - records/s
+          type: string
+      required:
+      - name
+      - valueType
+      type: object
+    OtelValueType:
+      description: "The type of a column's values. A `dynamic` column, such as an\
+        \ attribute, holds values of varying types, each carrying its own."
+      enum:
+      - int64
+      - float64
+      - bool
+      - string
+      - bytes
+      - timestamp
+      - duration
+      - histogram
+      - structured
+      - dynamic
+      type: string
+    OtelValue:
+      description: "One result value. Every value is tagged with its type, so a column\
+        \ of type `dynamic` needs no further metadata."
+      discriminator:
+        propertyName: _type
+      oneOf:
+      - $ref: '#/components/schemas/OtelEmptyValue'
+      - $ref: '#/components/schemas/OtelInt64Value'
+      - $ref: '#/components/schemas/OtelFloat64Value'
+      - $ref: '#/components/schemas/OtelNonFiniteFloat64Value'
+      - $ref: '#/components/schemas/OtelBoolValue'
+      - $ref: '#/components/schemas/OtelTextValue'
+      - $ref: '#/components/schemas/OtelBytesValue'
+      - $ref: '#/components/schemas/OtelTimestampValue'
+      - $ref: '#/components/schemas/OtelDurationValue'
+      - $ref: '#/components/schemas/OtelHistogramValue'
+      - $ref: '#/components/schemas/OtelStructuredValue'
+      required:
+      - _type
+    OtelEmptyValue:
+      description: A missing or null-like value.
+      properties:
+        _type:
+          enum:
+          - OtelEmptyValue
+          type: string
+      required:
+      - _type
+      type: object
+    OtelInt64Value:
+      properties:
+        _type:
+          enum:
+          - OtelInt64Value
+          type: string
+        value:
+          description: A 64-bit integer in decimal. A string because JavaScript numbers
+            are exact only up to 2^53.
+          example: "9007199254740993"
+          pattern: "^-?[0-9]+$"
+          type: string
+      required:
+      - _type
+      - value
+      type: object
+    OtelFloat64Value:
+      description: A finite double. Negative zero is normalized to zero in API responses.
+      properties:
+        _type:
+          enum:
+          - OtelFloat64Value
+          type: string
+        value:
+          format: double
+          type: number
+      required:
+      - _type
+      - value
+      type: object
+    OtelNonFiniteFloat64Value:
+      description: A double that JSON numbers cannot represent.
+      properties:
+        _type:
+          enum:
+          - OtelNonFiniteFloat64Value
+          type: string
+        value:
+          enum:
+          - NaN
+          - Infinity
+          - -Infinity
+          type: string
+      required:
+      - _type
+      - value
+      type: object
+    OtelBoolValue:
+      properties:
+        _type:
+          enum:
+          - OtelBoolValue
+          type: string
+        value:
+          type: boolean
+      required:
+      - _type
+      - value
+      type: object
+    OtelTextValue:
+      properties:
+        _type:
+          enum:
+          - OtelTextValue
+          type: string
+        value:
+          type: string
+      required:
+      - _type
+      - value
+      type: object
+    OtelBytesValue:
+      properties:
+        _type:
+          enum:
+          - OtelBytesValue
+          type: string
+        value:
+          description: Base64-encoded bytes.
+          type: string
+      required:
+      - _type
+      - value
+      type: object
+    OtelTimestampValue:
+      properties:
+        _type:
+          enum:
+          - OtelTimestampValue
+          type: string
+        value:
+          $ref: '#/components/schemas/InstantNanoPrecision'
+      required:
+      - _type
+      - value
+      type: object
+    OtelDurationValue:
+      properties:
+        _type:
+          enum:
+          - OtelDurationValue
+          type: string
+        nanos:
+          description: "The duration in nanoseconds, in decimal; a string for the\
+            \ same reason as `OtelInt64Value`."
+          pattern: "^-?[0-9]+([.][0-9]+)?$"
+          type: string
+      required:
+      - _type
+      - nanos
+      type: object
+    OtelHistogramValue:
+      description: A duration distribution over authorized primary records. Bucket
+        counts are exact; bounds are lower-inclusive and upper-exclusive.
+      properties:
+        _type:
+          enum:
+          - OtelHistogramValue
+          type: string
+        unit:
+          enum:
+          - ns
+          - us
+          - ms
+          - s
+          type: string
+        totalValidCount:
+          description: "The sum of all bucket counts, as a decimal integer."
+          pattern: "^[0-9]+$"
+          type: string
+        buckets:
+          items:
+            $ref: '#/components/schemas/OtelHistogramBucket'
+          maxItems: 512
+          minItems: 3
+          type: array
+      required:
+      - _type
+      - buckets
+      - totalValidCount
+      - unit
+      type: object
+    OtelHistogramBucket:
+      properties:
+        lower:
+          description: Inclusive bound in the histogram unit. Absent for the underflow
+            bucket.
+          pattern: "^-?[0-9]+([.][0-9]+)?$"
+          type: string
+        upper:
+          description: Exclusive bound in the histogram unit. Absent for the overflow
+            bucket.
+          pattern: "^-?[0-9]+([.][0-9]+)?$"
+          type: string
+        count:
+          description: "Exact observation count, as a decimal integer."
+          pattern: "^[0-9]+$"
+          type: string
+      required:
+      - count
+      type: object
+    OtelStructuredValue:
+      description: "An array, key-value list or bytes value, kept in its original\
+        \ OpenTelemetry type."
+      properties:
+        _type:
+          enum:
+          - OtelStructuredValue
+          type: string
+        json:
+          description: "The value as OTLP JSON AnyValue, for example `{\"arrayValue\"\
+            :{\"values\":[{\"intValue\":\"1\"}]}}`."
+          type: string
+      required:
+      - _type
+      - json
+      type: object
+    OtelSamplesRequest:
+      allOf:
+      - $ref: '#/components/schemas/OtelQueryDefinition'
+      - $ref: '#/components/schemas/OtelSamplesRequest_allOf'
+    OtelQueryDefinition:
+      properties:
+        query:
+          description: The query text.
+          type: string
+        languageVersion:
+          default: "1"
+          description: "The query language version. If omitted, version 1 is used."
+          example: "1"
+          type: string
+      required:
+      - query
+      type: object
+    OtelQueryInput:
+      description: "An input interval for records and tables, or an evaluation time\
+        \ or range for series."
+      discriminator:
+        propertyName: _type
+      oneOf:
+      - $ref: '#/components/schemas/OtelQueryInterval'
+      - $ref: '#/components/schemas/OtelQueryEvaluationTime'
+      - $ref: '#/components/schemas/OtelQueryRange'
+      required:
+      - _type
+    OtelQueryInterval:
+      description: Records whose time is at or after `start` and before `end`.
+      properties:
+        _type:
+          enum:
+          - OtelQueryInterval
+          type: string
+        start:
+          description: Date/time representation in milliseconds since epoch (1970-01-01
+            00:00:00)
+          format: instant
+          type: integer
+        end:
+          description: Date/time representation in milliseconds since epoch (1970-01-01
+            00:00:00)
+          format: instant
+          type: integer
+      required:
+      - _type
+      - end
+      - start
+      type: object
+    OtelQueryEvaluationTime:
+      description: One series evaluation at `at`; each window ends at `at`.
+      properties:
+        _type:
+          enum:
+          - OtelQueryEvaluationTime
+          type: string
+        at:
+          description: Date/time representation in milliseconds since epoch (1970-01-01
+            00:00:00)
+          format: instant
+          type: integer
+      required:
+      - _type
+      - at
+      type: object
+    OtelQueryRange:
+      description: A series grid on /logs/query_range. Explicit windows evaluate first
+        at start; omitted windows equal step and evaluate first at start plus step.
+        Only full steps are returned.
+      properties:
+        _type:
+          enum:
+          - OtelQueryRange
+          type: string
+        start:
+          description: Date/time representation in milliseconds since epoch (1970-01-01
+            00:00:00)
+          format: instant
+          type: integer
+        end:
+          description: Date/time representation in milliseconds since epoch (1970-01-01
+            00:00:00)
+          format: instant
+          type: integer
+        stepNanos:
+          description: Positive Int64 decimal string giving the distance between evaluations
+            in nanoseconds; independent of an explicit query lookback window.
+          example: "300000000000"
+          pattern: "^[1-9][0-9]*$"
+          type: string
+      required:
+      - _type
+      - end
+      - start
+      - stepNanos
+      type: object
+    OtelSampleTarget:
+      description: Select a group and measure. Range inputs require at to select one
+        grid point; omit at for Interval and EvaluationTime inputs.
+      properties:
+        measure:
+          description: "Alias declared for the measure in stats, even if its output\
+            \ column is renamed. For stats count() as n followed by n as total, use\
+            \ n. The measure must remain in the query result. Min/max samples match\
+            \ the extreme value, including infinity; a NaN result selects NaN inputs.\
+            \ Quantile samples are recent valid contributing inputs, not records nearest\
+            \ the selected percentile. Distinct counts select one representative per\
+            \ distinct value, subject to count and byte limits. Histogram samples\
+            \ belong to the selected bucket."
+          type: string
+        group:
+          description: "Every field declared in by(...) and its value; empty for an\
+            \ ungrouped aggregate. Table group fields must remain in the query result,\
+            \ including through output renames. Series groups use their query field\
+            \ names; omitted by uses resource.identity."
+          items:
+            $ref: '#/components/schemas/OtelSampleGroupValue'
+          type: array
+        at:
+          $ref: '#/components/schemas/OtelSampleTarget_at'
+        bucket:
+          description: Zero-based histogram bucket index; required for histogram measures
+            and omitted otherwise.
+          format: int32
+          minimum: 0
+          type: integer
+      required:
+      - group
+      - measure
+      type: object
+    OtelSampleGroupValue:
+      description: "Values support empty, text, boolean, finite numeric, and duration\
+        \ values that represent integral Int64 nanoseconds. Timestamp, bytes, structured,\
+        \ histogram, and non-finite group values are not supported."
+      properties:
+        field:
+          description: "Field name declared in by(...), even if its output column\
+            \ is renamed."
+          type: string
+        value:
+          $ref: '#/components/schemas/OtelValue'
+      required:
+      - field
+      - value
+      type: object
+    OtelQueryBadRequest:
+      discriminator:
+        propertyName: _type
+      oneOf:
+      - $ref: '#/components/schemas/OtelQueryInvalidRequest'
+      - $ref: '#/components/schemas/OtelQueryInvalidQuery'
+      - $ref: '#/components/schemas/OtelQueryIncompatibleInput'
+      - $ref: '#/components/schemas/OtelQueryUnsupported'
+      - $ref: '#/components/schemas/OtelQueryBudgetExceeded'
+      required:
+      - _type
+    OtelQueryInvalidRequest:
+      description: "The request parameters, not the query text, are invalid."
+      properties:
+        _type:
+          enum:
+          - OtelQueryInvalidRequest
+          type: string
+        message:
+          type: string
+      required:
+      - _type
+      - message
+      type: object
+    OtelQueryInvalidQuery:
+      description: The query text is not valid in the requested language version.
+      properties:
+        _type:
+          enum:
+          - OtelQueryInvalidQuery
+          type: string
+        diagnostic:
+          $ref: '#/components/schemas/OtelQueryDiagnostic'
+      required:
+      - _type
+      - diagnostic
+      type: object
+    OtelQueryIncompatibleInput:
+      description: "The query's result shape needs another input, for example an interval\
+        \ where an evaluation time was given."
+      properties:
+        _type:
+          enum:
+          - OtelQueryIncompatibleInput
+          type: string
+        message:
+          type: string
+      required:
+      - _type
+      - message
+      type: object
+    OtelQueryUnsupported:
+      description: "The query is valid, but this server cannot evaluate it yet."
+      properties:
+        _type:
+          enum:
+          - OtelQueryUnsupported
+          type: string
+        diagnostic:
+          $ref: '#/components/schemas/OtelQueryDiagnostic'
+      required:
+      - _type
+      - diagnostic
+      type: object
+    OtelQueryBudgetExceeded:
+      description: "The query exceeds a request limit, such as data read, result size,\
+        \ execution time, input window, statement count or grouping fields."
+      properties:
+        _type:
+          enum:
+          - OtelQueryBudgetExceeded
+          type: string
+        message:
+          type: string
+      required:
+      - _type
+      - message
+      type: object
+    OtelQueryWithheld:
+      description: "A correctness check on the stored data failed, so no values are\
+        \ returned. Not a fault in the query; for example, resource metadata is missing\
+        \ for some records."
+      properties:
+        diagnostic:
+          $ref: '#/components/schemas/OtelQueryDiagnostic'
+      required:
+      - diagnostic
+      type: object
+    OtelQueryError:
+      properties:
+        message:
+          type: string
+      required:
+      - message
+      type: object
+    OtelQueryRequest:
+      allOf:
+      - $ref: '#/components/schemas/OtelQueryDefinition'
+      - $ref: '#/components/schemas/OtelQueryRequest_allOf'
+    OtelQueryOptions:
+      properties:
+        typeMismatchCounts:
+          default: false
+          description: "Adds counts of values with incompatible types for each comparison.\
+            \ For example, comparing `latency_ms > 100` counts string values such\
+            \ as `\"150\"` as type mismatches. Results are unchanged; the additional\
+            \ reads count toward the request budget."
+          type: boolean
+        includePredicateWitnesses:
+          default: false
+          description: "Adds structured correlation_witness_<clauseId> columns to\
+            \ log Records for each related_span clause occurrence. Each value contains\
+            \ clauseId, records, and truncated, encoded as OTLP JSON in an OtelStructuredValue\
+            \ string. Only returned log rows are enriched. Span reads apply the caller's\
+            \ get-traces scope and retained storage, independently of the log interval.\
+            \ Server per-row/per-clause count and added response-byte limits apply.\
+            \ The byte limit includes structured API values, column metadata, and\
+            \ separators, including JSON escaping; existing log values and the response\
+            \ envelope are excluded. Display limits do not change predicate truth.\
+            \ Inactive clauses and true negations return no display records. Witness\
+            \ reads share the query budget; failures remain errors. Table and series\
+            \ results are rejected."
+          type: boolean
+        resolveLinkedSpans:
+          default: false
+          description: "Adds a structured linked_span column to log Records, using\
+            \ exact trace and span IDs from returned rows. Reads apply the caller's\
+            \ get-traces scope and retained span storage, independently of the log\
+            \ interval. The server byte limit counts the UTF-8 JSON bytes added by\
+            \ structured API values, column metadata, and array separators, including\
+            \ JSON string escaping; existing log values and the response envelope\
+            \ are excluded. Time limits reserve time to return completed logs; cancellation\
+            \ cleanup can finish in the background. Limits do not change log selection.\
+            \ Explicit related_span predicates still enforce their own limits and\
+            \ errors."
+          type: boolean
+      type: object
+    OtelQueryResponse:
+      allOf:
+      - $ref: '#/components/schemas/OtelQueryResponseMetadata'
+      - $ref: '#/components/schemas/OtelQueryResponse_allOf'
+    OtelQueryResult:
+      discriminator:
+        propertyName: _type
+      oneOf:
+      - $ref: '#/components/schemas/OtelQueryRecords'
+      - $ref: '#/components/schemas/OtelQueryTable'
+      - $ref: '#/components/schemas/OtelQuerySeriesFrame'
+      required:
+      - _type
+    OtelQueryTable:
+      description: One row per aggregate group.
+      properties:
+        _type:
+          enum:
+          - OtelQueryTable
+          type: string
+        columns:
+          items:
+            $ref: '#/components/schemas/OtelQueryColumn'
+          type: array
+        rows:
+          description: "Each row has one value per column, in column order."
+          items:
+            items:
+              $ref: '#/components/schemas/OtelValue'
+            type: array
+          type: array
+      required:
+      - _type
+      - columns
+      - rows
+      type: object
+    OtelQuerySeriesFrame:
+      description: "One series per group and selected measure. Every retained series\
+        \ has a sample at each evaluation, including empty windows."
+      properties:
+        _type:
+          enum:
+          - OtelQuerySeriesFrame
+          type: string
+        series:
+          items:
+            $ref: '#/components/schemas/OtelQuerySeries'
+          type: array
+      required:
+      - _type
+      - series
+      type: object
+    OtelQuerySeries:
+      properties:
+        measure:
+          type: string
+        valueType:
+          $ref: '#/components/schemas/OtelValueType'
+        unit:
+          description: Declared unit of the numeric values. Values retain this unit
+            without implicit rescaling.
+          enum:
+          - ns
+          - us
+          - ms
+          - s
+          - B
+          - B/s
+          - records
+          - records/s
+          type: string
+        labels:
+          items:
+            $ref: '#/components/schemas/OtelQuerySeriesLabel'
+          type: array
+        samples:
+          items:
+            $ref: '#/components/schemas/OtelQuerySample'
+          type: array
+      required:
+      - labels
+      - measure
+      - samples
+      - valueType
+      type: object
+    OtelQuerySeriesLabel:
+      description: "Label names use public dotted field names, such as resource.identity\
+        \ or resource.attributes.service.name. Explicit query aliases retain their\
+        \ names."
+      properties:
+        name:
+          type: string
+        value:
+          $ref: '#/components/schemas/OtelValue'
+      required:
+      - name
+      - value
+      type: object
+    OtelQuerySample:
+      description: A value at an evaluation timestamp. Empty values preserve gaps;
+        counts and rates are zero for an empty window.
+      properties:
+        at:
+          $ref: '#/components/schemas/InstantNanoPrecision'
+        value:
+          $ref: '#/components/schemas/OtelValue'
+      required:
+      - at
+      - value
+      type: object
+    OtelLinkedSpanResolution:
+      description: "Present when resolveLinkedSpans is requested. resolved means the\
+        \ authorized linked-span read completed; missing spans produce empty records.\
+        \ limit_exceeded preserves logs and reports incomplete or omitted span output.\
+        \ The linked_span cell uses OTLP AnyValue JSON inside OtelStructuredValue.json,\
+        \ with records and truncated fields. Span fields are span.trace_id and span.span_id\
+        \ (lowercase hexadecimal), span.start_time (ISO 8601 UTC), span.name, span.kind,\
+        \ span.status, and span.duration (decimal nanoseconds). Output is limited\
+        \ to one span per log; duplicate versions use deterministic ordering. Storage\
+        \ failures remain errors."
+      enum:
+      - resolved
+      - limit_exceeded
+      type: string
     ComponentIdOrIdentifier:
       type: string
     FullComponent:
@@ -14506,6 +16319,7 @@ components:
           version: version
           properties:
             key: properties
+          silencing: null
           tags:
           - tags
           - tags
@@ -14944,6 +16758,7 @@ components:
         version: version
         properties:
           key: properties
+        silencing: null
         tags:
         - tags
         - tags
@@ -14975,6 +16790,8 @@ components:
           type: string
         health:
           $ref: '#/components/schemas/HealthStateValue'
+        silencing:
+          $ref: '#/components/schemas/SilencingState'
         lastUpdateTimestamp:
           format: int64
           type: integer
@@ -15225,6 +17042,11 @@ components:
       - filter
     ComponentHealthHistory:
       example:
+        muteIntervals:
+        - endTimestamp: 5
+          startTimestamp: 5
+        - endTimestamp: 5
+          startTimestamp: 5
         startTime: 0
         endTime: 6
         healthStateChanges:
@@ -15244,9 +17066,14 @@ components:
           items:
             $ref: '#/components/schemas/ComponentHealthChange'
           type: array
+        muteIntervals:
+          items:
+            $ref: '#/components/schemas/MuteInterval'
+          type: array
       required:
       - endTime
       - healthStateChanges
+      - muteIntervals
       - startTime
     ComponentHealthChange:
       example:
@@ -15634,6 +17461,7 @@ components:
             version: version
             properties:
               key: properties
+            silencing: null
             tags:
             - tags
             - tags
@@ -15822,6 +17650,7 @@ components:
             version: version
             properties:
               key: properties
+            silencing: null
             tags:
             - tags
             - tags
@@ -16387,6 +18216,12 @@ components:
           endTimeEpochMillis: 1
           startTimeEpochMillis: 6
         fromTime: 5
+        mutedIntervals:
+        - endTimestamp: 5
+          startTimestamp: 5
+        - endTimestamp: 5
+          startTimestamp: 5
+        servedTopologyTime: 2
       properties:
         buckets:
           items:
@@ -16396,13 +18231,24 @@ components:
           items:
             $ref: '#/components/schemas/TimelineSummaryHealthChange'
           type: array
+        mutedIntervals:
+          items:
+            $ref: '#/components/schemas/MuteInterval'
+          type: array
         fromTime:
           format: int64
+          type: integer
+        servedTopologyTime:
+          description: "The time, in milliseconds since epoch, of the topology the\
+            \ response was computed from. In live mode this can be older than the\
+            \ time in the request."
+          format: instant
           type: integer
       required:
       - buckets
       - fromTime
       - healthHistory
+      - mutedIntervals
       type: object
     TimelineSummaryEventBucket:
       discriminator:
@@ -16453,14 +18299,14 @@ components:
       - newHealth
       - timestamp
       type: object
-    TimelineSummaryOverflow:
+    TimelineSummaryError:
       properties:
         message:
           type: string
       required:
       - message
       type: object
-    TimelineSummaryError:
+    TimelineSummaryOverflow:
       properties:
         message:
           type: string
@@ -16971,6 +18817,7 @@ components:
       required:
       - name
       type: object
+      x-stability: internal
     OtelMappingApiError:
       properties:
         message:
@@ -16978,6 +18825,7 @@ components:
       required:
       - message
       type: object
+      x-stability: internal
     OtelInput:
       description: Combines input signals and conditional resource/scope/metric/span
         mappings.
@@ -17009,17 +18857,23 @@ components:
             $ref: '#/components/schemas/OtelInputSignal'
           minItems: 1
           type: array
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         resource:
           $ref: '#/components/schemas/OtelInputResource'
       required:
       - resource
       - signal
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelInputSignalList:
       items:
         $ref: '#/components/schemas/OtelInputSignal'
       minItems: 1
       type: array
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelInputSignal:
       description: "Signals exported by OpenTelemetry, which determine which data\
         \ models and\nattribute maps are available for expression evaluation in an\
@@ -17041,6 +18895,8 @@ components:
       - METRICS
       - LOGS
       type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelInputResource:
       description: "Defines the conditional mapping at the resource level.\nIf omitted,\
         \ `condition` defaults to `true` and `action` defaults to `CONTINUE`."
@@ -17066,22 +18922,32 @@ components:
         condition:
           description: A Cel expression that must return a boolean
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         action:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         scope:
           $ref: '#/components/schemas/OtelInputScope'
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelBooleanExpression:
       description: A Cel expression that must return a boolean
       type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelStringExpression:
       description: "An expression that must produce a string. It must be one of these\
         \ formats:\n  - A plain string, for example `\"this is a plain string\"`\n\
         \  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
       type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelInputScope:
       description: "Defines conditional mapping at the resource -> scope level.\n\
         If omitted, `condition` defaults to `true` and `action` defaults to `CONTINUE`."
@@ -17104,11 +18970,15 @@ components:
         condition:
           description: A Cel expression that must return a boolean
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         action:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         metric:
           $ref: '#/components/schemas/OtelInputMetric'
         span:
@@ -17116,6 +18986,8 @@ components:
         log:
           $ref: '#/components/schemas/OtelInputLog'
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelInputMetric:
       description: "Defines conditional mapping at the resource -> scope -> metric\
         \ level.\nIf omitted, `condition` defaults to `true` and `action` defaults\
@@ -17130,14 +19002,20 @@ components:
         condition:
           description: A Cel expression that must return a boolean
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         action:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         datapoint:
           $ref: '#/components/schemas/OtelInputDatapoint'
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelInputDatapoint:
       description: "Defines conditional mapping at the resource -> scope -> metric\
         \ -> datapoint level.\nIf omitted, `condition` defaults to `true` and `action`\
@@ -17149,12 +19027,18 @@ components:
         condition:
           description: A Cel expression that must return a boolean
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         action:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelInputSpan:
       description: "Defines conditional mapping at the resource -> scope -> span level.\n\
         If omitted, `condition` defaults to `true` and `action` defaults to `CONTINUE`."
@@ -17165,12 +19049,18 @@ components:
         condition:
           description: A Cel expression that must return a boolean
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         action:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelInputLog:
       description: "Defines conditional mapping at the resource -> scope -> log level.\n\
         If omitted, `condition` defaults to `true` and `action` defaults to `CONTINUE`."
@@ -17181,12 +19071,18 @@ components:
         condition:
           description: A Cel expression that must return a boolean
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         action:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelComponentMappingOutput:
       example:
         identifier: identifier
@@ -17198,6 +19094,13 @@ components:
           - null
           - null
           version: version
+          properties:
+          - pattern: pattern
+            source: source
+            target: target
+          - pattern: pattern
+            source: source
+            target: target
           tags:
           - pattern: pattern
             source: source
@@ -17212,6 +19115,13 @@ components:
           - null
           - null
           version: version
+          properties:
+          - pattern: pattern
+            source: source
+            target: target
+          - pattern: pattern
+            source: source
+            target: target
           tags:
           - pattern: pattern
             source: source
@@ -17226,16 +19136,22 @@ components:
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         name:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         typeName:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         required:
           $ref: '#/components/schemas/OtelComponentMappingFieldMapping'
         optional:
@@ -17245,6 +19161,8 @@ components:
       - name
       - typeName
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelComponentMappingFieldMapping:
       example:
         configuration: configuration
@@ -17252,6 +19170,13 @@ components:
         - null
         - null
         version: version
+        properties:
+        - pattern: pattern
+          source: source
+          target: target
+        - pattern: pattern
+          source: source
+          target: target
         tags:
         - pattern: pattern
           source: source
@@ -17270,9 +19195,19 @@ components:
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         tags:
           items:
             $ref: '#/components/schemas/OtelTagMapping'
+          type: array
+        properties:
+          description: "Key/value pairs stored as component properties. Unlike tags,\
+            \ properties are not indexed and cannot be used to search for components.\
+            \ Use them for derived values that are read by presentations and monitors,\
+            \ such as metric-like counts, selectors or per-component settings.\n"
+          items:
+            $ref: '#/components/schemas/OtelPropertyMapping'
           type: array
         configuration:
           description: "An expression that can produce any type. \nVariables use it\
@@ -17281,6 +19216,8 @@ components:
             \ == 'test'`. The variable can now be used directly in the conditions\
             \ like this: `vars.inTestNamespace`."
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         status:
           description: "An expression that can produce any type. \nVariables use it\
             \ to store any type of value. For example, to store a boolean in a variable\
@@ -17288,7 +19225,11 @@ components:
             \ == 'test'`. The variable can now be used directly in the conditions\
             \ like this: `vars.inTestNamespace`."
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelTagMapping:
       description: "Defines how a tag should be mapped from an input source to an\
         \ output target, optionally using a regex pattern."
@@ -17304,6 +19245,8 @@ components:
             \ == 'test'`. The variable can now be used directly in the conditions\
             \ like this: `vars.inTestNamespace`."
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         target:
           description: Name of the target tag key to which the value should be mapped.
           type: string
@@ -17315,6 +19258,8 @@ components:
       - source
       - target
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelAnyExpression:
       description: "An expression that can produce any type. \nVariables use it to\
         \ store any type of value. For example, to store a boolean in a variable named\
@@ -17322,6 +19267,39 @@ components:
         \ == 'test'`. The variable can now be used directly in the conditions like\
         \ this: `vars.inTestNamespace`."
       type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
+    OtelPropertyMapping:
+      description: "Defines how a property should be mapped from an input source to\
+        \ an output target, optionally using a regex pattern."
+      example:
+        pattern: pattern
+        source: source
+        target: target
+      properties:
+        source:
+          description: "An expression that can produce any type. \nVariables use it\
+            \ to store any type of value. For example, to store a boolean in a variable\
+            \ named  `inTestNamespace` assign\nit the expression `resource.attributes['service.namespace']\
+            \ == 'test'`. The variable can now be used directly in the conditions\
+            \ like this: `vars.inTestNamespace`."
+          type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
+        target:
+          description: Name of the target property key to which the value should be
+            mapped.
+          type: string
+        pattern:
+          description: "Optional regex pattern applied to the source value. Capturing\
+            \ groups can be referenced in the target (e.g., ${1})."
+          type: string
+      required:
+      - source
+      - target
+      type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelVariableMapping:
       example:
         name: name
@@ -17336,10 +19314,14 @@ components:
             \ == 'test'`. The variable can now be used directly in the conditions\
             \ like this: `vars.inTestNamespace`."
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
       required:
       - name
       - value
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelComponentMappingRank:
       example:
         specificity: 6.027456183070403
@@ -17356,6 +19338,8 @@ components:
       required:
       - specificity
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelComponentMapping:
       example:
         output:
@@ -17368,6 +19352,13 @@ components:
             - null
             - null
             version: version
+            properties:
+            - pattern: pattern
+              source: source
+              target: target
+            - pattern: pattern
+              source: source
+              target: target
             tags:
             - pattern: pattern
               source: source
@@ -17382,6 +19373,13 @@ components:
             - null
             - null
             version: version
+            properties:
+            - pattern: pattern
+              source: source
+              target: target
+            - pattern: pattern
+              source: source
+              target: target
             tags:
             - pattern: pattern
               source: source
@@ -17457,6 +19455,7 @@ components:
       - output
       - rank
       type: object
+      x-stability: internal
     OtelMappingStatus:
       example:
         item:
@@ -17466,8 +19465,8 @@ components:
           relationCount: 0
         metrics:
           latencySeconds:
-          - value: 5.637376656633329
-          - value: 5.637376656633329
+          - value: 5.962133916683182
+          - value: 5.962133916683182
           bucketSizeSeconds: 1
         errorDetails:
         - issueId: issueId
@@ -17483,12 +19482,14 @@ components:
           items:
             $ref: '#/components/schemas/OtelMappingError'
           type: array
+          x-stability: internal
         metrics:
           $ref: '#/components/schemas/OtelMappingMetrics'
       required:
       - errorDetails
       - item
       type: object
+      x-stability: internal
     OtelMappingStatusItem:
       example:
         identifier: identifier
@@ -17512,10 +19513,12 @@ components:
       - relationCount
       - status
       type: object
+      x-stability: internal
     OtelMappingErrors:
       items:
         $ref: '#/components/schemas/OtelMappingError'
       type: array
+      x-stability: internal
     OtelMappingError:
       example:
         issueId: issueId
@@ -17532,22 +19535,39 @@ components:
       - level
       - message
       type: object
+      x-stability: internal
     OtelMappingMetrics:
       example:
         latencySeconds:
-        - value: 5.637376656633329
-        - value: 5.637376656633329
+        - value: 5.962133916683182
+        - value: 5.962133916683182
         bucketSizeSeconds: 1
       properties:
         bucketSizeSeconds:
           type: integer
         latencySeconds:
           items:
-            $ref: '#/components/schemas/MetricBucketValue'
+            $ref: '#/components/schemas/MetricBucketValue_1'
           type: array
+          x-stability: internal
       required:
       - bucketSizeSeconds
       type: object
+      x-stability: internal
+    MetricBucketValues_1:
+      items:
+        $ref: '#/components/schemas/MetricBucketValue_1'
+      type: array
+      x-stability: internal
+    MetricBucketValue_1:
+      example:
+        value: 5.962133916683182
+      properties:
+        value:
+          format: double
+          type: number
+      type: object
+      x-stability: internal
     OtelRelationMappingOutput:
       example:
         sourceId: sourceId
@@ -17560,27 +19580,37 @@ components:
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         targetId:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         typeName:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         dependencyType:
           description: "An expression that must produce a string. It must be one of\
             \ these formats:\n  - A plain string, for example `\"this is a plain string\"\
             `\n  - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`"
           type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
       required:
       - dependencyType
       - sourceId
       - targetId
       - typeName
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelRelationMapping:
       example:
         output:
@@ -17650,6 +19680,7 @@ components:
       - name
       - output
       type: object
+      x-stability: internal
     ComponentPresentation:
       example:
         presentation:
@@ -17728,7 +19759,6 @@ components:
               title: title
               defaultExpanded: true
               order: 7.061401241503109
-            title: title
             fields:
             - description: description
               projection: null
@@ -17797,7 +19827,7 @@ components:
             groupedByLayers: true
             connectedComponents: true
             groupingEnabled: true
-            minimumGroupSize: 7
+            minimumGroupSize: 1
             groupedByDomains: true
           icon: icon
           filters:
@@ -17813,6 +19843,36 @@ components:
             displayName:
               plural: plural
               singular: singular
+          tracesPerspective:
+            showTraces: true
+            spanFilter:
+              durationFromNanos: 7
+              spanKind:
+              - null
+              - null
+              durationToNanos: 1
+              scopeName:
+              - scopeName
+              - scopeName
+              attributes:
+                key:
+                - attributes
+                - attributes
+              spanParentType:
+              - null
+              - null
+              serviceName:
+              - serviceName
+              - serviceName
+              spanName:
+              - spanName
+              - spanName
+              statusCode:
+              - null
+              - null
+              scopeVersion:
+              - scopeVersion
+              - scopeVersion
         identifier: identifier
         name: name
         description: description
@@ -18129,6 +20189,7 @@ components:
         viewId: 0
         viewSnapshotResponse: "{}"
         _type: QuerySnapshotResult
+        servedTopologyTime: 6
       properties:
         _type:
           description: Discriminator field
@@ -18150,6 +20211,12 @@ components:
             Preserved for compatibility when this API got moved to OpenAPI. Not used
             for any processing.
           format: int64
+          type: integer
+        servedTopologyTime:
+          description: "The time, in milliseconds since epoch, of the topology the\
+            \ response was computed from. In live mode this can be older than the\
+            \ time in the request."
+          format: instant
           type: integer
       required:
       - _type
@@ -18194,6 +20261,12 @@ components:
           type: array
         pagination:
           $ref: '#/components/schemas/PaginationResponse'
+        servedTopologyTime:
+          description: "The time, in milliseconds since epoch, of the topology the\
+            \ response was computed from. In live mode this can be older than the\
+            \ time in the request."
+          format: instant
+          type: integer
       required:
       - _type
       - data
@@ -18248,6 +20321,7 @@ components:
       - $ref: '#/components/schemas/MetricMetaDisplay'
       - $ref: '#/components/schemas/ComponentLinkMetaDisplay'
       - $ref: '#/components/schemas/HealthMetaDisplay'
+      - $ref: '#/components/schemas/MutedMetaDisplay'
       - $ref: '#/components/schemas/TextMetaDisplay'
       - $ref: '#/components/schemas/NumericMetaDisplay'
       - $ref: '#/components/schemas/DurationMetaDisplay'
@@ -18290,6 +20364,15 @@ components:
         _type:
           enum:
           - HealthMetaDisplay
+          type: string
+      required:
+      - _type
+      type: object
+    MutedMetaDisplay:
+      properties:
+        _type:
+          enum:
+          - MutedMetaDisplay
           type: string
       required:
       - _type
@@ -18383,6 +20466,7 @@ components:
       - $ref: '#/components/schemas/LinkCell'
       - $ref: '#/components/schemas/ComponentLinkCell'
       - $ref: '#/components/schemas/HealthCell'
+      - $ref: '#/components/schemas/MutedCell'
       - $ref: '#/components/schemas/TextCell'
       - $ref: '#/components/schemas/NumericCell'
       - $ref: '#/components/schemas/DurationCell'
@@ -18449,6 +20533,19 @@ components:
       required:
       - _type
       - state
+      type: object
+    MutedCell:
+      description: Backend-derived component silencing state. Absent silencing means
+        the state is unknown.
+      properties:
+        _type:
+          enum:
+          - MutedCell
+          type: string
+        silencing:
+          $ref: '#/components/schemas/SilencingState'
+      required:
+      - _type
       type: object
     TextCell:
       properties:
@@ -18879,6 +20976,8 @@ components:
       - $ref: '#/components/schemas/ArgumentPromQLMetricVal'
       - $ref: '#/components/schemas/ArgumentTopologyQueryVal'
       - $ref: '#/components/schemas/ArgumentTopologyPromQLMetricVal'
+      - $ref: '#/components/schemas/ArgumentCelExpressionVal'
+      - $ref: '#/components/schemas/ArgumentCelBindingsVal'
       required:
       - _type
       type: object
@@ -19327,14 +21426,70 @@ components:
       - topologyQuery
       - unit
       type: object
+    ArgumentCelExpressionVal:
+      properties:
+        _type:
+          enum:
+          - ArgumentCelExpressionVal
+          type: string
+        id:
+          format: int64
+          type: integer
+        lastUpdateTimestamp:
+          format: int64
+          type: integer
+        parameter:
+          format: int64
+          type: integer
+        expression:
+          type: string
+      required:
+      - _type
+      - expression
+      - parameter
+      type: object
+    ArgumentCelBindingsVal:
+      properties:
+        _type:
+          enum:
+          - ArgumentCelBindingsVal
+          type: string
+        id:
+          format: int64
+          type: integer
+        lastUpdateTimestamp:
+          format: int64
+          type: integer
+        parameter:
+          format: int64
+          type: integer
+        bindings:
+          additionalProperties:
+            type: string
+          description: CEL expressions by the name they are bound to.
+          type: object
+      required:
+      - _type
+      - bindings
+      - parameter
+      type: object
     ViewCheckState:
       example:
+        silenced:
+        - note: note
+          startTimeEpochMs: 6
+        - note: note
+          startTimeEpochMs: 6
         componentType: componentType
+        identifier: identifier
         lastUpdateTimestamp: 0
         healthState: null
         checkStateId: checkStateId
         componentName: componentName
         componentIdentifier: componentIdentifier
+        silencingRules:
+        - null
+        - null
       properties:
         checkStateId:
           type: string
@@ -19349,11 +21504,23 @@ components:
         lastUpdateTimestamp:
           format: int64
           type: integer
+        silenced:
+          items:
+            $ref: '#/components/schemas/SyncedSilencing'
+          type: array
+        silencingRules:
+          items:
+            $ref: '#/components/schemas/MonitorCheckStatusSilencingRule'
+          type: array
+        identifier:
+          type: string
       required:
       - checkStateId
       - componentIdentifier
       - healthState
       - lastUpdateTimestamp
+      - silenced
+      - silencingRules
       type: object
     MessageLevel:
       enum:
@@ -19394,6 +21561,78 @@ components:
       - _type
       - id
       type: object
+    SyncedSilencing:
+      description: Projection of a silencing rule (or external silencing) applied
+        to a monitor check status.
+      example:
+        note: note
+        startTimeEpochMs: 6
+      properties:
+        startTimeEpochMs:
+          format: int64
+          type: integer
+        note:
+          type: string
+      required:
+      - note
+      - startTimeEpochMs
+      type: object
+    MonitorCheckStatusSilencingRule:
+      discriminator:
+        propertyName: _type
+      oneOf:
+      - $ref: '#/components/schemas/MonitorCheckStatusConfiguredSilencingRule'
+      - $ref: '#/components/schemas/MonitorCheckStatusExternalSilencingRule'
+    MonitorCheckStatusConfiguredSilencingRule:
+      description: Configured silencing rule on this check state id.
+      properties:
+        _type:
+          enum:
+          - MonitorCheckStatusConfiguredSilencingRule
+          type: string
+        identifier:
+          description: The unique identifier (URN) of the silencing rule.
+          type: string
+        note:
+          description: Human-readable reason for the silencing rule.
+          type: string
+        startTimeEpochMs:
+          format: int64
+          type: integer
+        endTimeEpochMs:
+          format: int64
+          type: integer
+        active:
+          description: "False when the rule no longer exists, and the check state\
+            \ is only still silenced by it until the next health sync. Such a rule\
+            \ cannot be removed to unmute the check state."
+          type: boolean
+      required:
+      - _type
+      - active
+      - endTimeEpochMs
+      - identifier
+      - note
+      - startTimeEpochMs
+      type: object
+    MonitorCheckStatusExternalSilencingRule:
+      description: Projected external silencing on this check state id.
+      properties:
+        _type:
+          enum:
+          - MonitorCheckStatusExternalSilencingRule
+          type: string
+        note:
+          description: Human-readable reason for the external silencing.
+          type: string
+        startTimeEpochMs:
+          format: int64
+          type: integer
+      required:
+      - _type
+      - note
+      - startTimeEpochMs
+      type: object
     NotificationChannel:
       discriminator:
         propertyName: _type
@@ -19403,6 +21642,74 @@ components:
       - $ref: '#/components/schemas/OpsgenieNotificationChannel'
       - $ref: '#/components/schemas/TeamsNotificationChannel'
       - $ref: '#/components/schemas/EmailNotificationChannel'
+    ServedTopologyTime:
+      description: "The time, in milliseconds since epoch, of the topology the response\
+        \ was computed from. In live mode this can be older than the time in the request."
+      format: instant
+      type: integer
+    SilencingState:
+      description: "Silencing of an element, independent of its health state. Absent\
+        \ while it is unknown, which is the case for an element without state and\
+        \ for one whose silencing has not been calculated."
+      discriminator:
+        propertyName: _type
+      oneOf:
+      - $ref: '#/components/schemas/SilencingUnmuted'
+      - $ref: '#/components/schemas/SilencingMuted'
+    SilencingUnmuted:
+      description: "The element is not silenced: it is not failing, or at least one\
+        \ of its failing health states is not silenced."
+      properties:
+        _type:
+          enum:
+          - SilencingUnmuted
+          type: string
+      required:
+      - _type
+      type: object
+    SilencingMuted:
+      description: The element is failing and every one of its failing health states
+        is silenced.
+      properties:
+        _type:
+          enum:
+          - SilencingMuted
+          type: string
+        sinceTimestamp:
+          description: Start of the silencing that muted the element.
+          format: int64
+          type: integer
+      required:
+      - _type
+      - sinceTimestamp
+      type: object
+    SpanKind:
+      enum:
+      - Client
+      - Consumer
+      - Internal
+      - Producer
+      - Server
+      - Unspecified
+      type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
+    SpanParentType:
+      enum:
+      - External
+      - Internal
+      - Root
+      type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
+    SpanStatusCode:
+      enum:
+      - Error
+      - Ok
+      - Unset
+      type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     InstantNanoPrecision:
       description: A custom representation for a date/time that needs better than
         milliseconds precision. Simply using nanoseconds since epoch results in integers
@@ -19439,6 +21746,9 @@ components:
       - $ref: '#/components/schemas/GaugeChart'
       - $ref: '#/components/schemas/BarChart'
       - $ref: '#/components/schemas/StatChart'
+      - $ref: '#/components/schemas/PieChart'
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     TimeSeriesChart:
       properties:
         _type:
@@ -19461,6 +21771,8 @@ components:
           $ref: '#/components/schemas/ChartThresholds'
       required:
       - _type
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ChartThresholds:
       properties:
         mode:
@@ -19476,6 +21788,8 @@ components:
           type: array
       required:
       - steps
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ChartThresholdStep:
       properties:
         value:
@@ -19484,6 +21798,8 @@ components:
           type: string
       required:
       - value
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     GaugeChart:
       properties:
         _type:
@@ -19503,6 +21819,8 @@ components:
           $ref: '#/components/schemas/ChartThresholds'
       required:
       - _type
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ChartCalculation:
       enum:
       - mean
@@ -19514,6 +21832,8 @@ components:
       - last
       - last-number
       type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     BarChart:
       properties:
         _type:
@@ -19534,6 +21854,8 @@ components:
           $ref: '#/components/schemas/ChartThresholds'
       required:
       - _type
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     StatChart:
       properties:
         _type:
@@ -19552,6 +21874,8 @@ components:
           $ref: '#/components/schemas/ChartStatThresholds'
       required:
       - _type
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ChartStatThresholds:
       properties:
         defaultColor:
@@ -19562,6 +21886,51 @@ components:
           type: array
       required:
       - steps
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
+    PieChart:
+      properties:
+        _type:
+          enum:
+          - PieChart
+          type: string
+        unit:
+          type: string
+        decimals:
+          type: integer
+        calculation:
+          $ref: '#/components/schemas/ChartCalculation'
+        sort:
+          enum:
+          - asc
+          - desc
+          type: string
+        type:
+          description: Display as a pie or donut chart. Defaults to pie when omitted.
+          enum:
+          - pie
+          - donut
+          type: string
+          x-go-type-name: PieChartDisplayType
+          x-go-name: DisplayType
+      required:
+      - _type
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
+    MuteInterval:
+      example:
+        endTimestamp: 5
+        startTimestamp: 5
+      properties:
+        startTimestamp:
+          format: int64
+          type: integer
+        endTimestamp:
+          format: int64
+          type: integer
+      required:
+      - endTimestamp
+      - startTimestamp
     PersesDashboard:
       example:
         metadata:
@@ -20254,6 +22623,8 @@ components:
       required:
       - query
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ComponentPresentationRank:
       example:
         specificity: 0.8008281904610115
@@ -20267,6 +22638,8 @@ components:
       required:
       - specificity
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationDefinition:
       description: "Component presentation definition.\nIf multiple ComponentPresentations\
         \ match, `filters` are merged by filter identity with the most specific presentation\
@@ -20350,7 +22723,6 @@ components:
             title: title
             defaultExpanded: true
             order: 7.061401241503109
-          title: title
           fields:
           - description: description
             projection: null
@@ -20419,7 +22791,7 @@ components:
           groupedByLayers: true
           connectedComponents: true
           groupingEnabled: true
-          minimumGroupSize: 7
+          minimumGroupSize: 1
           groupedByDomains: true
         icon: icon
         filters:
@@ -20435,6 +22807,36 @@ components:
           displayName:
             plural: plural
             singular: singular
+        tracesPerspective:
+          showTraces: true
+          spanFilter:
+            durationFromNanos: 7
+            spanKind:
+            - null
+            - null
+            durationToNanos: 1
+            scopeName:
+            - scopeName
+            - scopeName
+            attributes:
+              key:
+              - attributes
+              - attributes
+            spanParentType:
+            - null
+            - null
+            serviceName:
+            - serviceName
+            - serviceName
+            spanName:
+            - spanName
+            - spanName
+            statusCode:
+            - null
+            - null
+            scopeVersion:
+            - scopeVersion
+            - scopeVersion
       properties:
         icon:
           type: string
@@ -20450,9 +22852,13 @@ components:
           type: array
         metricPerspective:
           $ref: '#/components/schemas/PresentationMetricPerspective'
+        tracesPerspective:
+          $ref: '#/components/schemas/PresentationTracesPerspective'
         topology:
           $ref: '#/components/schemas/TopologySettings'
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationOverview:
       description: "Overview presentation definition. The `columns` field defines\
         \ the columns to show in the overview table. The `flags` field can be used\
@@ -20500,6 +22906,8 @@ components:
       - columns
       - name
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationName:
       example:
         plural: plural
@@ -20517,6 +22925,8 @@ components:
       - singular
       - title
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationMainMenu:
       example:
         icon: icon
@@ -20534,6 +22944,8 @@ components:
       - group
       - order
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     OverviewColumnDefinition:
       description: "Definition of a column in the overview presentation. The `columnId`\
         \ field is used to identify the column and merge columns from different presentations.\
@@ -20553,6 +22965,8 @@ components:
       required:
       - columnId
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ComponentOverviewProjection:
       description: Display type and value for the field.
       discriminator:
@@ -20566,6 +22980,8 @@ components:
       - $ref: '#/components/schemas/DurationProjection'
       - $ref: '#/components/schemas/RatioProjection'
       - $ref: '#/components/schemas/ContainerImageProjection'
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     HealthProjection:
       properties:
         _type:
@@ -20580,6 +22996,8 @@ components:
       - _type
       - value
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     MetricProjection:
       properties:
         _type:
@@ -20602,6 +23020,8 @@ components:
       - _type
       - query
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ComponentLinkProjection:
       properties:
         _type:
@@ -20621,6 +23041,8 @@ components:
       - identifier
       - name
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     TextProjection:
       properties:
         _type:
@@ -20638,6 +23060,8 @@ components:
       - _type
       - value
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     NumericProjection:
       properties:
         _type:
@@ -20656,6 +23080,8 @@ components:
       - _type
       - value
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     DurationProjection:
       properties:
         _type:
@@ -20672,6 +23098,8 @@ components:
       - _type
       - startTime
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     RatioProjection:
       description: Helps rendering columns that summarize success rates
       properties:
@@ -20694,6 +23122,8 @@ components:
       - denominator
       - numerator
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ContainerImageProjection:
       description: Helps rendering links for docker images
       properties:
@@ -20712,6 +23142,8 @@ components:
       - imageId
       - imageName
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationOverviewSorting:
       example:
         columnId: columnId
@@ -20724,11 +23156,15 @@ components:
       required:
       - columnId
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationOverviewSortingDirection:
       enum:
       - Ascending
       - Descending
       type: string
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationHighlight:
       description: "Highlight presentation definition. The `fields` define the fields\
         \ to show in the highlight page.\nIf multiple ComponentPresentations match,\
@@ -20772,7 +23208,6 @@ components:
           title: title
           defaultExpanded: true
           order: 7.061401241503109
-        title: title
         fields:
         - description: description
           projection: null
@@ -20800,8 +23235,6 @@ components:
           relatedResourcesQuery: relatedResourcesQuery
           showEvents: true
       properties:
-        title:
-          type: string
         fields:
           items:
             $ref: '#/components/schemas/PresentationHighlightField'
@@ -20822,9 +23255,9 @@ components:
           items:
             $ref: '#/components/schemas/PresentationHighlightMetricsSection'
           type: array
-      required:
-      - title
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationHighlightField:
       description: Definition of a field in the highlight presentation. The `fieldId`
         field is used to identify the field and merge fields from different presentations.
@@ -20851,6 +23284,8 @@ components:
       - order
       - title
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ComponentHighlightProjection:
       description: Display type and value for the field.
       discriminator:
@@ -20866,6 +23301,8 @@ components:
       - $ref: '#/components/schemas/ContainerImageProjection'
       - $ref: '#/components/schemas/MapProjection'
       - $ref: '#/components/schemas/TagProjection'
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     MapProjection:
       properties:
         _type:
@@ -20879,6 +23316,8 @@ components:
       - _type
       - value
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     TagProjection:
       properties:
         _type:
@@ -20888,6 +23327,8 @@ components:
       required:
       - _type
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationHighlightProvisioning:
       description: Provisioning section of a component in the highlight presentation.
         The `topologySourceSelector` field is used to identify the external component
@@ -20906,6 +23347,8 @@ components:
         showStatus:
           type: boolean
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationRelatedResource:
       description: "Related resource definition for the highlight page. Each entry\
         \ defines a section showing components\nrelated to the one being viewed, rendered\
@@ -20948,6 +23391,8 @@ components:
       - resourceId
       - title
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationLink:
       description: "Link definition for the highlight page. Each entry defines a navigation\
         \ link shown for a component.\nMerge semantics follow related resource rules:\n\
@@ -20996,6 +23441,8 @@ components:
       required:
       - linkId
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationHighlightEvents:
       example:
         excludedRelatedResourcesQuery: excludedRelatedResourcesQuery
@@ -21011,6 +23458,8 @@ components:
       required:
       - showEvents
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationHighlightMetricsSection:
       example:
         description: description
@@ -21042,10 +23491,14 @@ components:
       - sectionId
       - title
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     OrderedComponentPresentationMetric:
       allOf:
       - $ref: '#/components/schemas/ComponentPresentationMetric'
       - $ref: '#/components/schemas/OrderedComponentPresentationMetric_allOf'
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ComponentPresentationMetric:
       properties:
         metricId:
@@ -21063,6 +23516,8 @@ components:
       required:
       - metricId
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationMetricQuery:
       properties:
         expression:
@@ -21074,6 +23529,8 @@ components:
       required:
       - alias
       - expression
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationSummary:
       example:
         metrics:
@@ -21097,6 +23554,8 @@ components:
             $ref: '#/components/schemas/PresentationSummaryMetric'
           type: array
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationSummaryMetric:
       example:
         unit: unit
@@ -21125,6 +23584,8 @@ components:
       required:
       - summaryMetricId
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ComponentPresentationFilter:
       description: "Filter definition for ComponentPresentation.\nWhen only `filterId`\
         \ is provided, the filter references a definition from a less specific presentation.\n\
@@ -21159,6 +23620,8 @@ components:
       required:
       - filterId
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     FilterName:
       example:
         plural: plural
@@ -21172,11 +23635,15 @@ components:
       - plural
       - singular
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     ComponentPresentationFilterDefinition:
       discriminator:
         propertyName: _type
       oneOf:
       - $ref: '#/components/schemas/TagFilter'
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     TagFilter:
       description: |
         Tag-based filter. Uses indexed tags via `tagKey`.
@@ -21192,6 +23659,8 @@ components:
       - _type
       - tagKey
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationMetricPerspective:
       example:
         tabs:
@@ -21235,6 +23704,8 @@ components:
       required:
       - tabs
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationMetricPerspectiveTab:
       example:
         tabId: tabId
@@ -21270,6 +23741,8 @@ components:
       - tabId
       - title
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     PresentationMetricPerspectiveSection:
       example:
         sectionId: sectionId
@@ -21295,6 +23768,150 @@ components:
       - sectionId
       - title
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
+    PresentationTracesPerspective:
+      description: "Makes the Traces perspective available on components matched by\
+        \ this presentation.\nAbsence of the field means the Traces perspective is\
+        \ not shown.\nMost-specific-wins merge semantics across matching ComponentPresentations:\
+        \ the whole\nsection is taken from the most specific presentation that defines\
+        \ it, it is not merged\nfield by field.\n"
+      example:
+        showTraces: true
+        spanFilter:
+          durationFromNanos: 7
+          spanKind:
+          - null
+          - null
+          durationToNanos: 1
+          scopeName:
+          - scopeName
+          - scopeName
+          attributes:
+            key:
+            - attributes
+            - attributes
+          spanParentType:
+          - null
+          - null
+          serviceName:
+          - serviceName
+          - serviceName
+          spanName:
+          - spanName
+          - spanName
+          statusCode:
+          - null
+          - null
+          scopeVersion:
+          - scopeVersion
+          - scopeVersion
+      properties:
+        showTraces:
+          description: Set to false on a more specific presentation to suppress a
+            Traces perspective enabled by a less specific one.
+          type: boolean
+        spanFilter:
+          $ref: '#/components/schemas/PresentationSpanFilter'
+      required:
+      - showTraces
+      - spanFilter
+      type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
+    PresentationSpanFilter:
+      description: "Selects the spans shown in the Traces perspective for a component.\n\
+        String-valued fields are string templates: text is taken literally and any\
+        \ `${...}`\nplaceholder is evaluated as a CEL expression against the component,\
+        \ using the same context\nas metric perspective queries. For example `orderService`\
+        \ is a literal, while\n`${tags.singleValue('service.namespace')}` resolves\
+        \ the tag of that name. Note that `tags`\nmaps each key to a list of values,\
+        \ so use `singleValue` inside a placeholder when a single\nstring is required.\n\
+        Enum- and duration-valued fields are literals and are not evaluated.\nResolution\
+        \ is best effort: a field whose expression fails to parse or evaluate is dropped\n\
+        from the filter and logged, the remaining fields still apply.\n"
+      example:
+        durationFromNanos: 7
+        spanKind:
+        - null
+        - null
+        durationToNanos: 1
+        scopeName:
+        - scopeName
+        - scopeName
+        attributes:
+          key:
+          - attributes
+          - attributes
+        spanParentType:
+        - null
+        - null
+        serviceName:
+        - serviceName
+        - serviceName
+        spanName:
+        - spanName
+        - spanName
+        statusCode:
+        - null
+        - null
+        scopeVersion:
+        - scopeVersion
+        - scopeVersion
+      properties:
+        serviceName:
+          description: Filter spans by service name
+          items:
+            type: string
+          type: array
+        spanName:
+          description: Filter spans by name
+          items:
+            type: string
+          type: array
+        attributes:
+          additionalProperties:
+            items:
+              type: string
+            type: array
+          description: Filter spans by 1 or more attributes
+          type: object
+        spanKind:
+          description: Filter spans by kind
+          items:
+            $ref: '#/components/schemas/SpanKind'
+          type: array
+        spanParentType:
+          description: Filter spans by parent type
+          items:
+            $ref: '#/components/schemas/SpanParentType'
+          type: array
+        statusCode:
+          description: Filter spans by status code
+          items:
+            $ref: '#/components/schemas/SpanStatusCode'
+          type: array
+        durationFromNanos:
+          description: "Filter spans by duration >= value, in nanoseconds"
+          format: int64
+          type: integer
+        durationToNanos:
+          description: "Filter spans by duration < value, in nanoseconds"
+          format: int64
+          type: integer
+        scopeName:
+          description: Filter spans by instrumentation scope name
+          items:
+            type: string
+          type: array
+        scopeVersion:
+          description: Filter spans by instrumentation scope version
+          items:
+            type: string
+          type: array
+      type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     TopologySettings:
       description: "Rendering settings for the topology perspective.\nNear-copy of\
         \ QueryMetadata used for topology rendering today; differences:\n- `queryTime`\
@@ -21308,7 +23925,7 @@ components:
         groupedByLayers: true
         connectedComponents: true
         groupingEnabled: true
-        minimumGroupSize: 7
+        minimumGroupSize: 1
         groupedByDomains: true
       properties:
         groupingEnabled:
@@ -21331,11 +23948,14 @@ components:
         neighboringComponents:
           type: boolean
       type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/presentation/schemas-ref.html
     QueryViewFlag:
       enum:
       - NotUnlockable
       - HideFromViewsOverview
       type: string
+      x-stability: internal
     upsertOtelComponentMappings_request:
       properties:
         identifier:
@@ -21544,6 +24164,60 @@ components:
       required:
       - primaryFilterMatches
       - secondaryFilterMatches
+      type: object
+    OtelSamplesResponse_allOf:
+      properties:
+        result:
+          $ref: '#/components/schemas/OtelQueryRecords'
+        truncated:
+          description: "The server count or byte limit omitted available records.\
+            \ The byte limit covers the serialized Records object, including column\
+            \ metadata and JSON escaping, and excludes the outer response envelope.\
+            \ Read-budget failures return an error."
+          type: boolean
+      required:
+      - result
+      - truncated
+      type: object
+    OtelSamplesRequest_allOf:
+      properties:
+        input:
+          $ref: '#/components/schemas/OtelQueryInput'
+        target:
+          $ref: '#/components/schemas/OtelSampleTarget'
+        maxRecords:
+          description: Maximum requested records; server count and byte limits also
+            apply.
+          format: int32
+          minimum: 1
+          type: integer
+      required:
+      - input
+      - maxRecords
+      - target
+      type: object
+    OtelSampleTarget_at:
+      allOf:
+      - $ref: '#/components/schemas/InstantNanoPrecision'
+      description: "Must exactly match a point on the original range grid; off-grid\
+        \ values are rejected. Samples read the full [at - lookback, at) window."
+    OtelQueryRequest_allOf:
+      properties:
+        input:
+          $ref: '#/components/schemas/OtelQueryInput'
+        options:
+          $ref: '#/components/schemas/OtelQueryOptions'
+      required:
+      - input
+      type: object
+    OtelQueryResponse_allOf:
+      properties:
+        result:
+          $ref: '#/components/schemas/OtelQueryResult'
+        linkedSpanResolution:
+          $ref: '#/components/schemas/OtelLinkedSpanResolution'
+      required:
+      - result
       type: object
     ErrorField_allOf:
       properties:

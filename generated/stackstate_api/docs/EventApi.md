@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 ## GetEvent
 
-> TopologyEvent GetEvent(ctx, eventId).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).PlayHeadTimestampMs(playHeadTimestampMs).Execute()
+> TopologyEvent GetEvent(ctx, eventId).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).PlayHeadTimestampMs(playHeadTimestampMs).Execute()
 
 Get single event
 
@@ -37,11 +37,13 @@ func main() {
     eventId := "eventId_example" // string | The Identifier of an event.
     startTimestampMs := int32(56) // int32 | 
     endTimestampMs := int32(56) // int32 | 
+    xStsTimeMode := "xStsTimeMode_example" // string | The UI's timeframe mode. `live` answers with the latest topology the server has, and ignores the topology time in the request. `past` reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn't. Any other value is rejected with a 400.  (optional)
+    xStsClientTime := int64(789) // int64 | The client's clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  (optional)
     playHeadTimestampMs := int32(56) // int32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.EventApi.GetEvent(context.Background(), eventId).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).PlayHeadTimestampMs(playHeadTimestampMs).Execute()
+    resp, r, err := apiClient.EventApi.GetEvent(context.Background(), eventId).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).PlayHeadTimestampMs(playHeadTimestampMs).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `EventApi.GetEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -69,6 +71,8 @@ Name | Type | Description  | Notes
 
  **startTimestampMs** | **int32** |  | 
  **endTimestampMs** | **int32** |  | 
+ **xStsTimeMode** | **string** | The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.  | 
+ **xStsClientTime** | **int64** | The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  | 
  **playHeadTimestampMs** | **int32** |  | 
 
 ### Return type
@@ -91,7 +95,7 @@ Name | Type | Description  | Notes
 
 ## GetEventSources
 
-> StringItemsWithTotal GetEventSources(ctx).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
+> StringItemsWithTotal GetEventSources(ctx).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
 
 Get event sources
 
@@ -114,6 +118,8 @@ func main() {
     endTimestampMs := int32(56) // int32 | 
     topologyQuery := "topologyQuery_example" // string | 
     limit := int32(56) // int32 | 
+    xStsTimeMode := "xStsTimeMode_example" // string | The UI's timeframe mode. `live` answers with the latest topology the server has, and ignores the topology time in the request. `past` reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn't. Any other value is rejected with a 400.  (optional)
+    xStsClientTime := int64(789) // int64 | The client's clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  (optional)
     includeConnectedComponents := true // bool |  (optional)
     playHeadTimestampMs := int32(56) // int32 |  (optional)
     eventTypes := []string{"Inner_example"} // []string |  (optional)
@@ -124,7 +130,7 @@ func main() {
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.EventApi.GetEventSources(context.Background()).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
+    resp, r, err := apiClient.EventApi.GetEventSources(context.Background()).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `EventApi.GetEventSources``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -149,6 +155,8 @@ Name | Type | Description  | Notes
  **endTimestampMs** | **int32** |  | 
  **topologyQuery** | **string** |  | 
  **limit** | **int32** |  | 
+ **xStsTimeMode** | **string** | The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.  | 
+ **xStsClientTime** | **int64** | The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  | 
  **includeConnectedComponents** | **bool** |  | 
  **playHeadTimestampMs** | **int32** |  | 
  **eventTypes** | **[]string** |  | 
@@ -177,7 +185,7 @@ Name | Type | Description  | Notes
 
 ## GetEventTags
 
-> StringItemsWithTotal GetEventTags(ctx).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
+> StringItemsWithTotal GetEventTags(ctx).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
 
 Get event tags
 
@@ -200,6 +208,8 @@ func main() {
     endTimestampMs := int32(56) // int32 | 
     topologyQuery := "topologyQuery_example" // string | 
     limit := int32(56) // int32 | 
+    xStsTimeMode := "xStsTimeMode_example" // string | The UI's timeframe mode. `live` answers with the latest topology the server has, and ignores the topology time in the request. `past` reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn't. Any other value is rejected with a 400.  (optional)
+    xStsClientTime := int64(789) // int64 | The client's clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  (optional)
     includeConnectedComponents := true // bool |  (optional)
     playHeadTimestampMs := int32(56) // int32 |  (optional)
     eventTypes := []string{"Inner_example"} // []string |  (optional)
@@ -210,7 +220,7 @@ func main() {
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.EventApi.GetEventTags(context.Background()).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
+    resp, r, err := apiClient.EventApi.GetEventTags(context.Background()).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `EventApi.GetEventTags``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -235,6 +245,8 @@ Name | Type | Description  | Notes
  **endTimestampMs** | **int32** |  | 
  **topologyQuery** | **string** |  | 
  **limit** | **int32** |  | 
+ **xStsTimeMode** | **string** | The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.  | 
+ **xStsClientTime** | **int64** | The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  | 
  **includeConnectedComponents** | **bool** |  | 
  **playHeadTimestampMs** | **int32** |  | 
  **eventTypes** | **[]string** |  | 
@@ -263,7 +275,7 @@ Name | Type | Description  | Notes
 
 ## GetEventTypes
 
-> StringItemsWithTotal GetEventTypes(ctx).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
+> StringItemsWithTotal GetEventTypes(ctx).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
 
 Get event types
 
@@ -286,6 +298,8 @@ func main() {
     endTimestampMs := int32(56) // int32 | 
     topologyQuery := "topologyQuery_example" // string | 
     limit := int32(56) // int32 | 
+    xStsTimeMode := "xStsTimeMode_example" // string | The UI's timeframe mode. `live` answers with the latest topology the server has, and ignores the topology time in the request. `past` reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn't. Any other value is rejected with a 400.  (optional)
+    xStsClientTime := int64(789) // int64 | The client's clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  (optional)
     includeConnectedComponents := true // bool |  (optional)
     playHeadTimestampMs := int32(56) // int32 |  (optional)
     eventTypes := []string{"Inner_example"} // []string |  (optional)
@@ -296,7 +310,7 @@ func main() {
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.EventApi.GetEventTypes(context.Background()).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
+    resp, r, err := apiClient.EventApi.GetEventTypes(context.Background()).StartTimestampMs(startTimestampMs).EndTimestampMs(endTimestampMs).TopologyQuery(topologyQuery).Limit(limit).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).IncludeConnectedComponents(includeConnectedComponents).PlayHeadTimestampMs(playHeadTimestampMs).EventTypes(eventTypes).EventCategories(eventCategories).EventSources(eventSources).EventTags(eventTags).Match(match).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `EventApi.GetEventTypes``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -321,6 +335,8 @@ Name | Type | Description  | Notes
  **endTimestampMs** | **int32** |  | 
  **topologyQuery** | **string** |  | 
  **limit** | **int32** |  | 
+ **xStsTimeMode** | **string** | The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.  | 
+ **xStsClientTime** | **int64** | The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  | 
  **includeConnectedComponents** | **bool** |  | 
  **playHeadTimestampMs** | **int32** |  | 
  **eventTypes** | **[]string** |  | 
@@ -349,7 +365,7 @@ Name | Type | Description  | Notes
 
 ## GetEvents
 
-> EventItemsWithTotal GetEvents(ctx).EventListRequest(eventListRequest).Execute()
+> EventItemsWithTotal GetEvents(ctx).EventListRequest(eventListRequest).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).Execute()
 
 Get events
 
@@ -369,10 +385,12 @@ import (
 
 func main() {
     eventListRequest := *openapiclient.NewEventListRequest(int32(123), int32(123), "TopologyQuery_example", int32(123)) // EventListRequest | 
+    xStsTimeMode := "xStsTimeMode_example" // string | The UI's timeframe mode. `live` answers with the latest topology the server has, and ignores the topology time in the request. `past` reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn't. Any other value is rejected with a 400.  (optional)
+    xStsClientTime := int64(789) // int64 | The client's clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.EventApi.GetEvents(context.Background()).EventListRequest(eventListRequest).Execute()
+    resp, r, err := apiClient.EventApi.GetEvents(context.Background()).EventListRequest(eventListRequest).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `EventApi.GetEvents``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -394,6 +412,8 @@ Other parameters are passed through a pointer to a apiGetEventsRequest struct vi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **eventListRequest** | [**EventListRequest**](EventListRequest.md) |  | 
+ **xStsTimeMode** | **string** | The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.  | 
+ **xStsClientTime** | **int64** | The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  | 
 
 ### Return type
 
@@ -415,7 +435,7 @@ Name | Type | Description  | Notes
 
 ## GetEventsHistogram
 
-> EventsHistogram GetEventsHistogram(ctx).EventsHistogramRequest(eventsHistogramRequest).Execute()
+> EventsHistogram GetEventsHistogram(ctx).EventsHistogramRequest(eventsHistogramRequest).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).Execute()
 
 Get events histogram
 
@@ -435,10 +455,12 @@ import (
 
 func main() {
     eventsHistogramRequest := *openapiclient.NewEventsHistogramRequest(int32(123), int32(123), "TopologyQuery_example", int32(123)) // EventsHistogramRequest | 
+    xStsTimeMode := "xStsTimeMode_example" // string | The UI's timeframe mode. `live` answers with the latest topology the server has, and ignores the topology time in the request. `past` reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn't. Any other value is rejected with a 400.  (optional)
+    xStsClientTime := int64(789) // int64 | The client's clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.EventApi.GetEventsHistogram(context.Background()).EventsHistogramRequest(eventsHistogramRequest).Execute()
+    resp, r, err := apiClient.EventApi.GetEventsHistogram(context.Background()).EventsHistogramRequest(eventsHistogramRequest).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `EventApi.GetEventsHistogram``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -460,6 +482,8 @@ Other parameters are passed through a pointer to a apiGetEventsHistogramRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **eventsHistogramRequest** | [**EventsHistogramRequest**](EventsHistogramRequest.md) |  | 
+ **xStsTimeMode** | **string** | The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.  | 
+ **xStsClientTime** | **int64** | The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  | 
 
 ### Return type
 

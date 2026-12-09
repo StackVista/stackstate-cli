@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -44,10 +44,24 @@ type ApiGetOverviewRequest struct {
 	ApiService            OverviewApi
 	presentationOrViewUrn string
 	overviewRequest       *OverviewRequest
+	xStsTimeMode          *string
+	xStsClientTime        *int64
 }
 
 func (r ApiGetOverviewRequest) OverviewRequest(overviewRequest OverviewRequest) ApiGetOverviewRequest {
 	r.overviewRequest = &overviewRequest
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiGetOverviewRequest) XStsTimeMode(xStsTimeMode string) ApiGetOverviewRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiGetOverviewRequest) XStsClientTime(xStsClientTime int64) ApiGetOverviewRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -112,6 +126,12 @@ func (a *OverviewApiService) GetOverviewExecute(r ApiGetOverviewRequest) (*Overv
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
 	}
 	// body params
 	localVarPostBody = r.overviewRequest
@@ -238,6 +258,8 @@ type GetOverviewMockResponse struct {
 type GetOverviewCall struct {
 	PpresentationOrViewUrn string
 	PoverviewRequest       *OverviewRequest
+	PxStsTimeMode          *string
+	PxStsClientTime        *int64
 }
 
 func (mock OverviewApiMock) GetOverview(ctx context.Context, presentationOrViewUrn string) ApiGetOverviewRequest {
@@ -252,6 +274,8 @@ func (mock OverviewApiMock) GetOverviewExecute(r ApiGetOverviewRequest) (*Overvi
 	p := GetOverviewCall{
 		PpresentationOrViewUrn: r.presentationOrViewUrn,
 		PoverviewRequest:       r.overviewRequest,
+		PxStsTimeMode:          r.xStsTimeMode,
+		PxStsClientTime:        r.xStsClientTime,
 	}
 	*mock.GetOverviewCalls = append(*mock.GetOverviewCalls, p)
 	return &mock.GetOverviewResponse.Result, mock.GetOverviewResponse.Response, mock.GetOverviewResponse.Error

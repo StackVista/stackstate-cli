@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Title** | **string** |  | 
 **Fields** | Pointer to [**[]PresentationHighlightField**](PresentationHighlightField.md) |  | [optional] 
 **Provisioning** | Pointer to [**PresentationHighlightProvisioning**](PresentationHighlightProvisioning.md) |  | [optional] 
 **RelatedResources** | Pointer to [**[]PresentationRelatedResource**](PresentationRelatedResource.md) |  | [optional] 
@@ -16,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewPresentationHighlight
 
-`func NewPresentationHighlight(title string, ) *PresentationHighlight`
+`func NewPresentationHighlight() *PresentationHighlight`
 
 NewPresentationHighlight instantiates a new PresentationHighlight object
 This constructor will assign default values to properties that have it defined,
@@ -30,26 +29,6 @@ will change when the set of required properties is changed
 NewPresentationHighlightWithDefaults instantiates a new PresentationHighlight object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetTitle
-
-`func (o *PresentationHighlight) GetTitle() string`
-
-GetTitle returns the Title field if non-nil, zero value otherwise.
-
-### GetTitleOk
-
-`func (o *PresentationHighlight) GetTitleOk() (*string, bool)`
-
-GetTitleOk returns a tuple with the Title field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTitle
-
-`func (o *PresentationHighlight) SetTitle(v string)`
-
-SetTitle sets Title field to given value.
-
 
 ### GetFields
 

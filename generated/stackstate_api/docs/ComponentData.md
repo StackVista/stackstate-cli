@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **LayerName** | Pointer to **string** |  | [optional] 
 **DomainName** | Pointer to **string** |  | [optional] 
 **Health** | Pointer to [**HealthStateValue**](HealthStateValue.md) |  | [optional] 
+**Silencing** | Pointer to [**SilencingState**](SilencingState.md) |  | [optional] 
 **LastUpdateTimestamp** | Pointer to **int64** |  | [optional] 
 
 ## Methods
@@ -269,6 +270,31 @@ SetHealth sets Health field to given value.
 `func (o *ComponentData) HasHealth() bool`
 
 HasHealth returns a boolean if a field has been set.
+
+### GetSilencing
+
+`func (o *ComponentData) GetSilencing() SilencingState`
+
+GetSilencing returns the Silencing field if non-nil, zero value otherwise.
+
+### GetSilencingOk
+
+`func (o *ComponentData) GetSilencingOk() (*SilencingState, bool)`
+
+GetSilencingOk returns a tuple with the Silencing field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSilencing
+
+`func (o *ComponentData) SetSilencing(v SilencingState)`
+
+SetSilencing sets Silencing field to given value.
+
+### HasSilencing
+
+`func (o *ComponentData) HasSilencing() bool`
+
+HasSilencing returns a boolean if a field has been set.
 
 ### GetLastUpdateTimestamp
 

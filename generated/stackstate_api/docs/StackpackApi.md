@@ -241,7 +241,7 @@ Name | Type | Description  | Notes
 
 ## ProvisionUninstall
 
-> string ProvisionUninstall(ctx, stackPackName, stackPackInstanceId).Execute()
+> string ProvisionUninstall(ctx, stackPackName, stackPackInstanceId).Unlocked(unlocked).Execute()
 
 Provision API
 
@@ -262,10 +262,11 @@ import (
 func main() {
     stackPackName := "stackPackName_example" // string | 
     stackPackInstanceId := int64(789) // int64 | 
+    unlocked := "unlocked_example" // string | Strategy for handling unlocked resources during uninstallation. (optional) (default to "fail")
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StackpackApi.ProvisionUninstall(context.Background(), stackPackName, stackPackInstanceId).Execute()
+    resp, r, err := apiClient.StackpackApi.ProvisionUninstall(context.Background(), stackPackName, stackPackInstanceId).Unlocked(unlocked).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StackpackApi.ProvisionUninstall``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -293,6 +294,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **unlocked** | **string** | Strategy for handling unlocked resources during uninstallation. | [default to &quot;fail&quot;]
 
 ### Return type
 

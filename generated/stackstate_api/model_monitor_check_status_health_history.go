@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -22,18 +22,21 @@ type MonitorCheckStatusHealthHistory struct {
 	EndTime    int32  `json:"endTime" yaml:"endTime"`
 	// List of health state changes ordered from most recent to oldest.
 	HealthStateChanges []MonitorCheckStatusHealthChange `json:"healthStateChanges" yaml:"healthStateChanges"`
+	// List of mute intervals ordered from most recent to oldest.
+	MuteIntervals []MonitorCheckStatusMuteInterval `json:"muteIntervals" yaml:"muteIntervals"`
 }
 
 // NewMonitorCheckStatusHealthHistory instantiates a new MonitorCheckStatusHealthHistory object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorCheckStatusHealthHistory(identifier string, startTime int32, endTime int32, healthStateChanges []MonitorCheckStatusHealthChange) *MonitorCheckStatusHealthHistory {
+func NewMonitorCheckStatusHealthHistory(identifier string, startTime int32, endTime int32, healthStateChanges []MonitorCheckStatusHealthChange, muteIntervals []MonitorCheckStatusMuteInterval) *MonitorCheckStatusHealthHistory {
 	this := MonitorCheckStatusHealthHistory{}
 	this.Identifier = identifier
 	this.StartTime = startTime
 	this.EndTime = endTime
 	this.HealthStateChanges = healthStateChanges
+	this.MuteIntervals = muteIntervals
 	return &this
 }
 
@@ -141,6 +144,30 @@ func (o *MonitorCheckStatusHealthHistory) SetHealthStateChanges(v []MonitorCheck
 	o.HealthStateChanges = v
 }
 
+// GetMuteIntervals returns the MuteIntervals field value
+func (o *MonitorCheckStatusHealthHistory) GetMuteIntervals() []MonitorCheckStatusMuteInterval {
+	if o == nil {
+		var ret []MonitorCheckStatusMuteInterval
+		return ret
+	}
+
+	return o.MuteIntervals
+}
+
+// GetMuteIntervalsOk returns a tuple with the MuteIntervals field value
+// and a boolean to check if the value has been set.
+func (o *MonitorCheckStatusHealthHistory) GetMuteIntervalsOk() ([]MonitorCheckStatusMuteInterval, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MuteIntervals, true
+}
+
+// SetMuteIntervals sets field value
+func (o *MonitorCheckStatusHealthHistory) SetMuteIntervals(v []MonitorCheckStatusMuteInterval) {
+	o.MuteIntervals = v
+}
+
 func (o MonitorCheckStatusHealthHistory) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -154,6 +181,9 @@ func (o MonitorCheckStatusHealthHistory) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["healthStateChanges"] = o.HealthStateChanges
+	}
+	if true {
+		toSerialize["muteIntervals"] = o.MuteIntervals
 	}
 	return json.Marshal(toSerialize)
 }

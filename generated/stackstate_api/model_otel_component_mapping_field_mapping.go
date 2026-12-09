@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -21,6 +21,8 @@ type OtelComponentMappingFieldMapping struct {
 	// An expression that must produce a string. It must be one of these formats:   - A plain string, for example `\"this is a plain string\"`   - A cel expression that must return a string, for example: `resource.attributes['service.namespace']`
 	Version *string          `json:"version,omitempty" yaml:"version,omitempty"`
 	Tags    []OtelTagMapping `json:"tags,omitempty" yaml:"tags,omitempty"`
+	// Key/value pairs stored as component properties. Unlike tags, properties are not indexed and cannot be used to search for components. Use them for derived values that are read by presentations and monitors, such as metric-like counts, selectors or per-component settings.
+	Properties []OtelPropertyMapping `json:"properties,omitempty" yaml:"properties,omitempty"`
 	// An expression that can produce any type.  Variables use it to store any type of value. For example, to store a boolean in a variable named  `inTestNamespace` assign it the expression `resource.attributes['service.namespace'] == 'test'`. The variable can now be used directly in the conditions like this: `vars.inTestNamespace`.
 	Configuration *string `json:"configuration,omitempty" yaml:"configuration,omitempty"`
 	// An expression that can produce any type.  Variables use it to store any type of value. For example, to store a boolean in a variable named  `inTestNamespace` assign it the expression `resource.attributes['service.namespace'] == 'test'`. The variable can now be used directly in the conditions like this: `vars.inTestNamespace`.
@@ -140,6 +142,38 @@ func (o *OtelComponentMappingFieldMapping) SetTags(v []OtelTagMapping) {
 	o.Tags = v
 }
 
+// GetProperties returns the Properties field value if set, zero value otherwise.
+func (o *OtelComponentMappingFieldMapping) GetProperties() []OtelPropertyMapping {
+	if o == nil || o.Properties == nil {
+		var ret []OtelPropertyMapping
+		return ret
+	}
+	return o.Properties
+}
+
+// GetPropertiesOk returns a tuple with the Properties field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OtelComponentMappingFieldMapping) GetPropertiesOk() ([]OtelPropertyMapping, bool) {
+	if o == nil || o.Properties == nil {
+		return nil, false
+	}
+	return o.Properties, true
+}
+
+// HasProperties returns a boolean if a field has been set.
+func (o *OtelComponentMappingFieldMapping) HasProperties() bool {
+	if o != nil && o.Properties != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetProperties gets a reference to the given []OtelPropertyMapping and assigns it to the Properties field.
+func (o *OtelComponentMappingFieldMapping) SetProperties(v []OtelPropertyMapping) {
+	o.Properties = v
+}
+
 // GetConfiguration returns the Configuration field value if set, zero value otherwise.
 func (o *OtelComponentMappingFieldMapping) GetConfiguration() string {
 	if o == nil || o.Configuration == nil {
@@ -214,6 +248,9 @@ func (o OtelComponentMappingFieldMapping) MarshalJSON() ([]byte, error) {
 	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
+	}
+	if o.Properties != nil {
+		toSerialize["properties"] = o.Properties
 	}
 	if o.Configuration != nil {
 		toSerialize["configuration"] = o.Configuration

@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -19,6 +19,8 @@ import (
 // Argument - struct for Argument
 type Argument struct {
 	ArgumentBooleanVal                   *ArgumentBooleanVal
+	ArgumentCelBindingsVal               *ArgumentCelBindingsVal
+	ArgumentCelExpressionVal             *ArgumentCelExpressionVal
 	ArgumentComparatorWithoutEqualityVal *ArgumentComparatorWithoutEqualityVal
 	ArgumentComponentTypeRef             *ArgumentComponentTypeRef
 	ArgumentDoubleVal                    *ArgumentDoubleVal
@@ -41,6 +43,20 @@ type Argument struct {
 func ArgumentBooleanValAsArgument(v *ArgumentBooleanVal) Argument {
 	return Argument{
 		ArgumentBooleanVal: v,
+	}
+}
+
+// ArgumentCelBindingsValAsArgument is a convenience function that returns ArgumentCelBindingsVal wrapped in Argument
+func ArgumentCelBindingsValAsArgument(v *ArgumentCelBindingsVal) Argument {
+	return Argument{
+		ArgumentCelBindingsVal: v,
+	}
+}
+
+// ArgumentCelExpressionValAsArgument is a convenience function that returns ArgumentCelExpressionVal wrapped in Argument
+func ArgumentCelExpressionValAsArgument(v *ArgumentCelExpressionVal) Argument {
+	return Argument{
+		ArgumentCelExpressionVal: v,
 	}
 }
 
@@ -175,6 +191,30 @@ func (dst *Argument) UnmarshalJSON(data []byte) error {
 		} else {
 			dst.ArgumentBooleanVal = nil
 			return fmt.Errorf("Failed to unmarshal Argument as ArgumentBooleanVal: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'ArgumentCelBindingsVal'
+	if jsonDict["_type"] == "ArgumentCelBindingsVal" {
+		// try to unmarshal JSON data into ArgumentCelBindingsVal
+		err = json.Unmarshal(data, &dst.ArgumentCelBindingsVal)
+		if err == nil {
+			return nil // data stored in dst.ArgumentCelBindingsVal, return on the first match
+		} else {
+			dst.ArgumentCelBindingsVal = nil
+			return fmt.Errorf("Failed to unmarshal Argument as ArgumentCelBindingsVal: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'ArgumentCelExpressionVal'
+	if jsonDict["_type"] == "ArgumentCelExpressionVal" {
+		// try to unmarshal JSON data into ArgumentCelExpressionVal
+		err = json.Unmarshal(data, &dst.ArgumentCelExpressionVal)
+		if err == nil {
+			return nil // data stored in dst.ArgumentCelExpressionVal, return on the first match
+		} else {
+			dst.ArgumentCelExpressionVal = nil
+			return fmt.Errorf("Failed to unmarshal Argument as ArgumentCelExpressionVal: %s", err.Error())
 		}
 	}
 
@@ -379,6 +419,14 @@ func (src Argument) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.ArgumentBooleanVal)
 	}
 
+	if src.ArgumentCelBindingsVal != nil {
+		return json.Marshal(&src.ArgumentCelBindingsVal)
+	}
+
+	if src.ArgumentCelExpressionVal != nil {
+		return json.Marshal(&src.ArgumentCelExpressionVal)
+	}
+
 	if src.ArgumentComparatorWithoutEqualityVal != nil {
 		return json.Marshal(&src.ArgumentComparatorWithoutEqualityVal)
 	}
@@ -453,6 +501,14 @@ func (obj *Argument) GetActualInstance() interface{} {
 	}
 	if obj.ArgumentBooleanVal != nil {
 		return obj.ArgumentBooleanVal
+	}
+
+	if obj.ArgumentCelBindingsVal != nil {
+		return obj.ArgumentCelBindingsVal
+	}
+
+	if obj.ArgumentCelExpressionVal != nil {
+		return obj.ArgumentCelExpressionVal
 	}
 
 	if obj.ArgumentComparatorWithoutEqualityVal != nil {

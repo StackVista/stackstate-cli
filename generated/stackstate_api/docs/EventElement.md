@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Identifiers** | **[]string** |  | 
 **Icon** | Pointer to **string** |  | [optional] 
+**Health** | Pointer to [**HealthStateValue**](HealthStateValue.md) |  | [optional] 
+**Silencing** | Pointer to [**SilencingState**](SilencingState.md) |  | [optional] 
 **Source** | [**EventComponent**](EventComponent.md) |  | 
 **Target** | [**EventComponent**](EventComponent.md) |  | 
 **DependencyDirection** | [**DependencyDirection**](DependencyDirection.md) |  | 
@@ -157,6 +159,56 @@ SetIcon sets Icon field to given value.
 `func (o *EventElement) HasIcon() bool`
 
 HasIcon returns a boolean if a field has been set.
+
+### GetHealth
+
+`func (o *EventElement) GetHealth() HealthStateValue`
+
+GetHealth returns the Health field if non-nil, zero value otherwise.
+
+### GetHealthOk
+
+`func (o *EventElement) GetHealthOk() (*HealthStateValue, bool)`
+
+GetHealthOk returns a tuple with the Health field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHealth
+
+`func (o *EventElement) SetHealth(v HealthStateValue)`
+
+SetHealth sets Health field to given value.
+
+### HasHealth
+
+`func (o *EventElement) HasHealth() bool`
+
+HasHealth returns a boolean if a field has been set.
+
+### GetSilencing
+
+`func (o *EventElement) GetSilencing() SilencingState`
+
+GetSilencing returns the Silencing field if non-nil, zero value otherwise.
+
+### GetSilencingOk
+
+`func (o *EventElement) GetSilencingOk() (*SilencingState, bool)`
+
+GetSilencingOk returns a tuple with the Silencing field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSilencing
+
+`func (o *EventElement) SetSilencing(v SilencingState)`
+
+SetSilencing sets Silencing field to given value.
+
+### HasSilencing
+
+`func (o *EventElement) HasSilencing() bool`
+
+HasSilencing returns a boolean if a field has been set.
 
 ### GetSource
 

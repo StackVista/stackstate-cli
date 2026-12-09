@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -23,6 +23,7 @@ type CellValue struct {
 	HealthCell        *HealthCell
 	LinkCell          *LinkCell
 	MetricCell        *MetricCell
+	MutedCell         *MutedCell
 	NumericCell       *NumericCell
 	ReadyStatusCell   *ReadyStatusCell
 	TextCell          *TextCell
@@ -60,6 +61,13 @@ func LinkCellAsCellValue(v *LinkCell) CellValue {
 func MetricCellAsCellValue(v *MetricCell) CellValue {
 	return CellValue{
 		MetricCell: v,
+	}
+}
+
+// MutedCellAsCellValue is a convenience function that returns MutedCell wrapped in CellValue
+func MutedCellAsCellValue(v *MutedCell) CellValue {
+	return CellValue{
+		MutedCell: v,
 	}
 }
 
@@ -154,6 +162,18 @@ func (dst *CellValue) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'MutedCell'
+	if jsonDict["_type"] == "MutedCell" {
+		// try to unmarshal JSON data into MutedCell
+		err = json.Unmarshal(data, &dst.MutedCell)
+		if err == nil {
+			return nil // data stored in dst.MutedCell, return on the first match
+		} else {
+			dst.MutedCell = nil
+			return fmt.Errorf("Failed to unmarshal CellValue as MutedCell: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'NumericCell'
 	if jsonDict["_type"] == "NumericCell" {
 		// try to unmarshal JSON data into NumericCell
@@ -215,6 +235,10 @@ func (src CellValue) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.MetricCell)
 	}
 
+	if src.MutedCell != nil {
+		return json.Marshal(&src.MutedCell)
+	}
+
 	if src.NumericCell != nil {
 		return json.Marshal(&src.NumericCell)
 	}
@@ -253,6 +277,10 @@ func (obj *CellValue) GetActualInstance() interface{} {
 
 	if obj.MetricCell != nil {
 		return obj.MetricCell
+	}
+
+	if obj.MutedCell != nil {
+		return obj.MutedCell
 	}
 
 	if obj.NumericCell != nil {

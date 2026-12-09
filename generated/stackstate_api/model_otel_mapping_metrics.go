@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -17,8 +17,8 @@ import (
 
 // OtelMappingMetrics struct for OtelMappingMetrics
 type OtelMappingMetrics struct {
-	BucketSizeSeconds int32               `json:"bucketSizeSeconds" yaml:"bucketSizeSeconds"`
-	LatencySeconds    []MetricBucketValue `json:"latencySeconds,omitempty" yaml:"latencySeconds,omitempty"`
+	BucketSizeSeconds int32                `json:"bucketSizeSeconds" yaml:"bucketSizeSeconds"`
+	LatencySeconds    []MetricBucketValue1 `json:"latencySeconds,omitempty" yaml:"latencySeconds,omitempty"`
 }
 
 // NewOtelMappingMetrics instantiates a new OtelMappingMetrics object
@@ -64,9 +64,9 @@ func (o *OtelMappingMetrics) SetBucketSizeSeconds(v int32) {
 }
 
 // GetLatencySeconds returns the LatencySeconds field value if set, zero value otherwise.
-func (o *OtelMappingMetrics) GetLatencySeconds() []MetricBucketValue {
+func (o *OtelMappingMetrics) GetLatencySeconds() []MetricBucketValue1 {
 	if o == nil || o.LatencySeconds == nil {
-		var ret []MetricBucketValue
+		var ret []MetricBucketValue1
 		return ret
 	}
 	return o.LatencySeconds
@@ -74,7 +74,7 @@ func (o *OtelMappingMetrics) GetLatencySeconds() []MetricBucketValue {
 
 // GetLatencySecondsOk returns a tuple with the LatencySeconds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OtelMappingMetrics) GetLatencySecondsOk() ([]MetricBucketValue, bool) {
+func (o *OtelMappingMetrics) GetLatencySecondsOk() ([]MetricBucketValue1, bool) {
 	if o == nil || o.LatencySeconds == nil {
 		return nil, false
 	}
@@ -90,8 +90,8 @@ func (o *OtelMappingMetrics) HasLatencySeconds() bool {
 	return false
 }
 
-// SetLatencySeconds gets a reference to the given []MetricBucketValue and assigns it to the LatencySeconds field.
-func (o *OtelMappingMetrics) SetLatencySeconds(v []MetricBucketValue) {
+// SetLatencySeconds gets a reference to the given []MetricBucketValue1 and assigns it to the LatencySeconds field.
+func (o *OtelMappingMetrics) SetLatencySeconds(v []MetricBucketValue1) {
 	o.LatencySeconds = v
 }
 

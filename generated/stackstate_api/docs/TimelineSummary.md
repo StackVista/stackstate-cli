@@ -6,13 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Buckets** | [**[]TimelineSummaryEventBucket**](TimelineSummaryEventBucket.md) |  | 
 **HealthHistory** | [**[]TimelineSummaryHealthChange**](TimelineSummaryHealthChange.md) |  | 
+**MutedIntervals** | [**[]MuteInterval**](MuteInterval.md) |  | 
 **FromTime** | **int64** |  | 
+**ServedTopologyTime** | Pointer to **int32** | The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request. | [optional] 
 
 ## Methods
 
 ### NewTimelineSummary
 
-`func NewTimelineSummary(buckets []TimelineSummaryEventBucket, healthHistory []TimelineSummaryHealthChange, fromTime int64, ) *TimelineSummary`
+`func NewTimelineSummary(buckets []TimelineSummaryEventBucket, healthHistory []TimelineSummaryHealthChange, mutedIntervals []MuteInterval, fromTime int64, ) *TimelineSummary`
 
 NewTimelineSummary instantiates a new TimelineSummary object
 This constructor will assign default values to properties that have it defined,
@@ -67,6 +69,26 @@ and a boolean to check if the value has been set.
 SetHealthHistory sets HealthHistory field to given value.
 
 
+### GetMutedIntervals
+
+`func (o *TimelineSummary) GetMutedIntervals() []MuteInterval`
+
+GetMutedIntervals returns the MutedIntervals field if non-nil, zero value otherwise.
+
+### GetMutedIntervalsOk
+
+`func (o *TimelineSummary) GetMutedIntervalsOk() (*[]MuteInterval, bool)`
+
+GetMutedIntervalsOk returns a tuple with the MutedIntervals field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMutedIntervals
+
+`func (o *TimelineSummary) SetMutedIntervals(v []MuteInterval)`
+
+SetMutedIntervals sets MutedIntervals field to given value.
+
+
 ### GetFromTime
 
 `func (o *TimelineSummary) GetFromTime() int64`
@@ -86,6 +108,31 @@ and a boolean to check if the value has been set.
 
 SetFromTime sets FromTime field to given value.
 
+
+### GetServedTopologyTime
+
+`func (o *TimelineSummary) GetServedTopologyTime() int32`
+
+GetServedTopologyTime returns the ServedTopologyTime field if non-nil, zero value otherwise.
+
+### GetServedTopologyTimeOk
+
+`func (o *TimelineSummary) GetServedTopologyTimeOk() (*int32, bool)`
+
+GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServedTopologyTime
+
+`func (o *TimelineSummary) SetServedTopologyTime(v int32)`
+
+SetServedTopologyTime sets ServedTopologyTime field to given value.
+
+### HasServedTopologyTime
+
+`func (o *TimelineSummary) HasServedTopologyTime() bool`
+
+HasServedTopologyTime returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

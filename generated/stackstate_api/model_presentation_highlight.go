@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -17,7 +17,6 @@ import (
 
 // PresentationHighlight Highlight presentation definition. The `fields` define the fields to show in the highlight page. If multiple ComponentPresentations match, fields are merged by `fieldId` according to binding rank. Related resources follow the same merge semantics using `resourceId` as the identity key. Links follow the same merge semantics using `linkId` as the identity key.
 type PresentationHighlight struct {
-	Title            string                                `json:"title" yaml:"title"`
 	Fields           []PresentationHighlightField          `json:"fields,omitempty" yaml:"fields,omitempty"`
 	Provisioning     *PresentationHighlightProvisioning    `json:"provisioning,omitempty" yaml:"provisioning,omitempty"`
 	RelatedResources []PresentationRelatedResource         `json:"relatedResources,omitempty" yaml:"relatedResources,omitempty"`
@@ -30,9 +29,8 @@ type PresentationHighlight struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPresentationHighlight(title string) *PresentationHighlight {
+func NewPresentationHighlight() *PresentationHighlight {
 	this := PresentationHighlight{}
-	this.Title = title
 	return &this
 }
 
@@ -42,30 +40,6 @@ func NewPresentationHighlight(title string) *PresentationHighlight {
 func NewPresentationHighlightWithDefaults() *PresentationHighlight {
 	this := PresentationHighlight{}
 	return &this
-}
-
-// GetTitle returns the Title field value
-func (o *PresentationHighlight) GetTitle() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Title
-}
-
-// GetTitleOk returns a tuple with the Title field value
-// and a boolean to check if the value has been set.
-func (o *PresentationHighlight) GetTitleOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Title, true
-}
-
-// SetTitle sets field value
-func (o *PresentationHighlight) SetTitle(v string) {
-	o.Title = v
 }
 
 // GetFields returns the Fields field value if set, zero value otherwise.
@@ -262,9 +236,6 @@ func (o *PresentationHighlight) SetMetrics(v []PresentationHighlightMetricsSecti
 
 func (o PresentationHighlight) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["title"] = o.Title
-	}
 	if o.Fields != nil {
 		toSerialize["fields"] = o.Fields
 	}

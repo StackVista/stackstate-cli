@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Url** | **string** |  | 
 **Component** | Pointer to [**ComponentLink**](ComponentLink.md) |  | [optional] 
 **State** | [**HealthStateValue**](HealthStateValue.md) |  | 
+**Silencing** | Pointer to [**SilencingState**](SilencingState.md) |  | [optional] 
 **Value** | **float32** |  | 
 **StartDate** | **int32** |  | 
 **EndDate** | Pointer to **NullableInt32** |  | [optional] 
@@ -160,6 +161,31 @@ and a boolean to check if the value has been set.
 
 SetState sets State field to given value.
 
+
+### GetSilencing
+
+`func (o *CellValue) GetSilencing() SilencingState`
+
+GetSilencing returns the Silencing field if non-nil, zero value otherwise.
+
+### GetSilencingOk
+
+`func (o *CellValue) GetSilencingOk() (*SilencingState, bool)`
+
+GetSilencingOk returns a tuple with the Silencing field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSilencing
+
+`func (o *CellValue) SetSilencing(v SilencingState)`
+
+SetSilencing sets Silencing field to given value.
+
+### HasSilencing
+
+`func (o *CellValue) HasSilencing() bool`
+
+HasSilencing returns a boolean if a field has been set.
 
 ### GetValue
 
