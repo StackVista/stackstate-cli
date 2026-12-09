@@ -101,7 +101,7 @@ func RunStatus(args *StatusArgs, mappingType string, fetch StatusFetcher) di.Cmd
 				cli.Printer.Table(printer.TableData{
 					Header: []string{"Metric", fmt.Sprintf("%ds ago", size), fmt.Sprintf("%d-%ds ago", size, 2*size), fmt.Sprintf("%d-%ds ago", 2*size, 3*size)}, //nolint:mnd
 					Data: [][]interface{}{
-						printer.MetricBucketToRow("latency seconds", mappingStatus.Metrics.LatencySeconds),
+						printer.MetricBucketToRow("latency seconds", toMetricBucketValues(mappingStatus.Metrics.LatencySeconds)),
 					},
 					MissingTableDataMsg: printer.NotFoundMsg{Types: "metrics"},
 				})
@@ -127,4 +127,13 @@ func RunStatus(args *StatusArgs, mappingType string, fetch StatusFetcher) di.Cmd
 
 		return nil
 	}
+}
+
+// The spec defines identical metric bucket schemas for OTel mappings and health sync; the generator names the second one MetricBucketValue1.
+func toMetricBucketValues(buckets []stackstate_api.MetricBucketValue1) []stackstate_api.MetricBucketValue {
+	out := make([]stackstate_api.MetricBucketValue, len(buckets))
+	for i, b := range buckets {
+		out[i] = stackstate_api.MetricBucketValue{Value: b.Value}
+	}
+	return out
 }

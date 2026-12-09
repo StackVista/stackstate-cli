@@ -17,14 +17,14 @@ var (
 		*TestError1,
 		*TestError2,
 	}
-	TestMetricBucketValue = (func() *stackstate_api.MetricBucketValue {
-		v := stackstate_api.NewMetricBucketValue()
+	TestMetricBucketValue = (func() *stackstate_api.MetricBucketValue1 {
+		v := stackstate_api.NewMetricBucketValue1()
 		v.SetValue(float64(TestMetricValue))
 		return v
 	})()
 	TestSomeMetrics = stackstate_api.OtelMappingMetrics{
 		BucketSizeSeconds: 10,
-		LatencySeconds:    []stackstate_api.MetricBucketValue{*TestMetricBucketValue, *TestMetricBucketValue, *TestMetricBucketValue},
+		LatencySeconds:    []stackstate_api.MetricBucketValue1{*TestMetricBucketValue, *TestMetricBucketValue, *TestMetricBucketValue},
 	}
 	TestSomeOtelMappingStatusItem = (func() *stackstate_api.OtelMappingStatusItem {
 		v := stackstate_api.NewOtelMappingStatusItem("name", TestRelationCount, TestComponentCount)

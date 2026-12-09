@@ -56,6 +56,32 @@ func TestOtelComponentMappingApply_SuccessYaml(t *testing.T) {
 	assert.Equal(t, mapping.Name, upsertCall.PupsertOtelComponentMappingsRequest.Name)
 }
 
+func TestOtelComponentMappingApply_SendsProperties(t *testing.T) {
+	cli := di.NewMockDeps(t)
+	cmd := otelcomponentmapping.OtelComponentMappingApplyCommand(&cli.Deps)
+	tmpFile := createTempYamlFile(t, `name: my-mapping
+identifier: urn:otel:component:foo
+output:
+  optional:
+    properties:
+      - source: "resource.attributes"
+        pattern: "process\\.runtime\\.(.*)"
+        target: "runtime.${1}"
+`)
+	defer os.Remove(tmpFile)
+
+	cli.MockClient.ApiMocks.OtelMappingApi.UpsertOtelComponentMappingsResponse.Result = stackstate_api.OtelMappingItem{}
+
+	di.ExecuteCommandWithContextUnsafe(&cli.Deps, cmd, "-f", tmpFile)
+
+	upsertCall := (*cli.MockClient.ApiMocks.OtelMappingApi.UpsertOtelComponentMappingsCalls)[0]
+	properties := upsertCall.PupsertOtelComponentMappingsRequest.Output.Optional.Properties
+	require.Len(t, properties, 1)
+	assert.Equal(t, "resource.attributes", properties[0].Source)
+	assert.Equal(t, "process\\.runtime\\.(.*)", properties[0].GetPattern())
+	assert.Equal(t, "runtime.${1}", properties[0].Target)
+}
+
 func TestOtelComponentMappingApply_SuccessJson(t *testing.T) {
 	cli := di.NewMockDeps(t)
 	cmd := otelcomponentmapping.OtelComponentMappingApplyCommand(&cli.Deps)
