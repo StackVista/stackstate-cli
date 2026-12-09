@@ -133,7 +133,7 @@ func RunStatus(args *StatusArgs, mappingType string, fetch StatusFetcher) di.Cmd
 func toMetricBucketValues(buckets []stackstate_api.MetricBucketValue1) []stackstate_api.MetricBucketValue {
 	out := make([]stackstate_api.MetricBucketValue, len(buckets))
 	for i, b := range buckets {
-		out[i] = stackstate_api.MetricBucketValue{Value: b.Value}
+		out[i] = stackstate_api.MetricBucketValue(b)
 	}
 	return out
 }
