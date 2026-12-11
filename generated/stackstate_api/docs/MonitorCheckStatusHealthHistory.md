@@ -8,12 +8,13 @@ Name | Type | Description | Notes
 **StartTime** | **int32** |  | 
 **EndTime** | **int32** |  | 
 **HealthStateChanges** | [**[]MonitorCheckStatusHealthChange**](MonitorCheckStatusHealthChange.md) | List of health state changes ordered from most recent to oldest. | 
+**MuteIntervals** | [**[]MonitorCheckStatusMuteInterval**](MonitorCheckStatusMuteInterval.md) | List of mute intervals ordered from most recent to oldest. | 
 
 ## Methods
 
 ### NewMonitorCheckStatusHealthHistory
 
-`func NewMonitorCheckStatusHealthHistory(identifier string, startTime int32, endTime int32, healthStateChanges []MonitorCheckStatusHealthChange, ) *MonitorCheckStatusHealthHistory`
+`func NewMonitorCheckStatusHealthHistory(identifier string, startTime int32, endTime int32, healthStateChanges []MonitorCheckStatusHealthChange, muteIntervals []MonitorCheckStatusMuteInterval, ) *MonitorCheckStatusHealthHistory`
 
 NewMonitorCheckStatusHealthHistory instantiates a new MonitorCheckStatusHealthHistory object
 This constructor will assign default values to properties that have it defined,
@@ -106,6 +107,26 @@ and a boolean to check if the value has been set.
 `func (o *MonitorCheckStatusHealthHistory) SetHealthStateChanges(v []MonitorCheckStatusHealthChange)`
 
 SetHealthStateChanges sets HealthStateChanges field to given value.
+
+
+### GetMuteIntervals
+
+`func (o *MonitorCheckStatusHealthHistory) GetMuteIntervals() []MonitorCheckStatusMuteInterval`
+
+GetMuteIntervals returns the MuteIntervals field if non-nil, zero value otherwise.
+
+### GetMuteIntervalsOk
+
+`func (o *MonitorCheckStatusHealthHistory) GetMuteIntervalsOk() (*[]MonitorCheckStatusMuteInterval, bool)`
+
+GetMuteIntervalsOk returns a tuple with the MuteIntervals field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMuteIntervals
+
+`func (o *MonitorCheckStatusHealthHistory) SetMuteIntervals(v []MonitorCheckStatusMuteInterval)`
+
+SetMuteIntervals sets MuteIntervals field to given value.
 
 
 

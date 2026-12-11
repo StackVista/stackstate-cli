@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -17,12 +17,14 @@ import (
 
 // EventComponent struct for EventComponent
 type EventComponent struct {
-	Type        string   `json:"_type" yaml:"_type"`
-	Id          int64    `json:"id" yaml:"id"`
-	TypeName    string   `json:"typeName" yaml:"typeName"`
-	Name        string   `json:"name" yaml:"name"`
-	Identifiers []string `json:"identifiers" yaml:"identifiers"`
-	Icon        *string  `json:"icon,omitempty" yaml:"icon,omitempty"`
+	Type        string            `json:"_type" yaml:"_type"`
+	Id          int64             `json:"id" yaml:"id"`
+	TypeName    string            `json:"typeName" yaml:"typeName"`
+	Name        string            `json:"name" yaml:"name"`
+	Identifiers []string          `json:"identifiers" yaml:"identifiers"`
+	Icon        *string           `json:"icon,omitempty" yaml:"icon,omitempty"`
+	Health      *HealthStateValue `json:"health,omitempty" yaml:"health,omitempty"`
+	Silencing   *SilencingState   `json:"silencing,omitempty" yaml:"silencing,omitempty"`
 }
 
 // NewEventComponent instantiates a new EventComponent object
@@ -199,6 +201,70 @@ func (o *EventComponent) SetIcon(v string) {
 	o.Icon = &v
 }
 
+// GetHealth returns the Health field value if set, zero value otherwise.
+func (o *EventComponent) GetHealth() HealthStateValue {
+	if o == nil || o.Health == nil {
+		var ret HealthStateValue
+		return ret
+	}
+	return *o.Health
+}
+
+// GetHealthOk returns a tuple with the Health field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventComponent) GetHealthOk() (*HealthStateValue, bool) {
+	if o == nil || o.Health == nil {
+		return nil, false
+	}
+	return o.Health, true
+}
+
+// HasHealth returns a boolean if a field has been set.
+func (o *EventComponent) HasHealth() bool {
+	if o != nil && o.Health != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHealth gets a reference to the given HealthStateValue and assigns it to the Health field.
+func (o *EventComponent) SetHealth(v HealthStateValue) {
+	o.Health = &v
+}
+
+// GetSilencing returns the Silencing field value if set, zero value otherwise.
+func (o *EventComponent) GetSilencing() SilencingState {
+	if o == nil || o.Silencing == nil {
+		var ret SilencingState
+		return ret
+	}
+	return *o.Silencing
+}
+
+// GetSilencingOk returns a tuple with the Silencing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventComponent) GetSilencingOk() (*SilencingState, bool) {
+	if o == nil || o.Silencing == nil {
+		return nil, false
+	}
+	return o.Silencing, true
+}
+
+// HasSilencing returns a boolean if a field has been set.
+func (o *EventComponent) HasSilencing() bool {
+	if o != nil && o.Silencing != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSilencing gets a reference to the given SilencingState and assigns it to the Silencing field.
+func (o *EventComponent) SetSilencing(v SilencingState) {
+	o.Silencing = &v
+}
+
 func (o EventComponent) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -218,6 +284,12 @@ func (o EventComponent) MarshalJSON() ([]byte, error) {
 	}
 	if o.Icon != nil {
 		toSerialize["icon"] = o.Icon
+	}
+	if o.Health != nil {
+		toSerialize["health"] = o.Health
+	}
+	if o.Silencing != nil {
+		toSerialize["silencing"] = o.Silencing
 	}
 	return json.Marshal(toSerialize)
 }

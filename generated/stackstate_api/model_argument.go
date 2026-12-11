@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -19,6 +19,8 @@ import (
 // Argument - struct for Argument
 type Argument struct {
 	ArgumentBooleanVal                   *ArgumentBooleanVal
+	ArgumentCelBindingsVal               *ArgumentCelBindingsVal
+	ArgumentCelExpressionVal             *ArgumentCelExpressionVal
 	ArgumentComparatorWithoutEqualityVal *ArgumentComparatorWithoutEqualityVal
 	ArgumentComponentTypeRef             *ArgumentComponentTypeRef
 	ArgumentDoubleVal                    *ArgumentDoubleVal
@@ -41,6 +43,20 @@ type Argument struct {
 func ArgumentBooleanValAsArgument(v *ArgumentBooleanVal) Argument {
 	return Argument{
 		ArgumentBooleanVal: v,
+	}
+}
+
+// ArgumentCelBindingsValAsArgument is a convenience function that returns ArgumentCelBindingsVal wrapped in Argument
+func ArgumentCelBindingsValAsArgument(v *ArgumentCelBindingsVal) Argument {
+	return Argument{
+		ArgumentCelBindingsVal: v,
+	}
+}
+
+// ArgumentCelExpressionValAsArgument is a convenience function that returns ArgumentCelExpressionVal wrapped in Argument
+func ArgumentCelExpressionValAsArgument(v *ArgumentCelExpressionVal) Argument {
+	return Argument{
+		ArgumentCelExpressionVal: v,
 	}
 }
 
@@ -175,6 +191,30 @@ func (dst *Argument) UnmarshalJSON(data []byte) error {
 		} else {
 			dst.ArgumentBooleanVal = nil
 			return fmt.Errorf("Failed to unmarshal Argument as ArgumentBooleanVal: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'ArgumentCelBindingsVal'
+	if jsonDict["_type"] == "ArgumentCelBindingsVal" {
+		// try to unmarshal JSON data into ArgumentCelBindingsVal
+		err = json.Unmarshal(data, &dst.ArgumentCelBindingsVal)
+		if err == nil {
+			return nil // data stored in dst.ArgumentCelBindingsVal, return on the first match
+		} else {
+			dst.ArgumentCelBindingsVal = nil
+			return fmt.Errorf("Failed to unmarshal Argument as ArgumentCelBindingsVal: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'ArgumentCelExpressionVal'
+	if jsonDict["_type"] == "ArgumentCelExpressionVal" {
+		// try to unmarshal JSON data into ArgumentCelExpressionVal
+		err = json.Unmarshal(data, &dst.ArgumentCelExpressionVal)
+		if err == nil {
+			return nil // data stored in dst.ArgumentCelExpressionVal, return on the first match
+		} else {
+			dst.ArgumentCelExpressionVal = nil
+			return fmt.Errorf("Failed to unmarshal Argument as ArgumentCelExpressionVal: %s", err.Error())
 		}
 	}
 
@@ -379,6 +419,14 @@ func (src Argument) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.ArgumentBooleanVal)
 	}
 
+	if src.ArgumentCelBindingsVal != nil {
+		return json.Marshal(&src.ArgumentCelBindingsVal)
+	}
+
+	if src.ArgumentCelExpressionVal != nil {
+		return json.Marshal(&src.ArgumentCelExpressionVal)
+	}
+
 	if src.ArgumentComparatorWithoutEqualityVal != nil {
 		return json.Marshal(&src.ArgumentComparatorWithoutEqualityVal)
 	}
@@ -447,12 +495,114 @@ func (src Argument) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src Argument) MarshalYAML() (interface{}, error) {
+	if src.ArgumentBooleanVal != nil {
+		return src.ArgumentBooleanVal, nil
+	}
+
+	if src.ArgumentCelBindingsVal != nil {
+		return src.ArgumentCelBindingsVal, nil
+	}
+
+	if src.ArgumentCelExpressionVal != nil {
+		return src.ArgumentCelExpressionVal, nil
+	}
+
+	if src.ArgumentComparatorWithoutEqualityVal != nil {
+		return src.ArgumentComparatorWithoutEqualityVal, nil
+	}
+
+	if src.ArgumentComponentTypeRef != nil {
+		return src.ArgumentComponentTypeRef, nil
+	}
+
+	if src.ArgumentDoubleVal != nil {
+		return src.ArgumentDoubleVal, nil
+	}
+
+	if src.ArgumentDurationVal != nil {
+		return src.ArgumentDurationVal, nil
+	}
+
+	if src.ArgumentFailingHealthStateVal != nil {
+		return src.ArgumentFailingHealthStateVal, nil
+	}
+
+	if src.ArgumentLongVal != nil {
+		return src.ArgumentLongVal, nil
+	}
+
+	if src.ArgumentNodeIdVal != nil {
+		return src.ArgumentNodeIdVal, nil
+	}
+
+	if src.ArgumentPromQLMetricVal != nil {
+		return src.ArgumentPromQLMetricVal, nil
+	}
+
+	if src.ArgumentQueryViewRef != nil {
+		return src.ArgumentQueryViewRef, nil
+	}
+
+	if src.ArgumentRelationTypeRef != nil {
+		return src.ArgumentRelationTypeRef, nil
+	}
+
+	if src.ArgumentStateVal != nil {
+		return src.ArgumentStateVal, nil
+	}
+
+	if src.ArgumentStringVal != nil {
+		return src.ArgumentStringVal, nil
+	}
+
+	if src.ArgumentStructTypeVal != nil {
+		return src.ArgumentStructTypeVal, nil
+	}
+
+	if src.ArgumentTimeWindowVal != nil {
+		return src.ArgumentTimeWindowVal, nil
+	}
+
+	if src.ArgumentTopologyPromQLMetricVal != nil {
+		return src.ArgumentTopologyPromQLMetricVal, nil
+	}
+
+	if src.ArgumentTopologyQueryVal != nil {
+		return src.ArgumentTopologyQueryVal, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *Argument) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *Argument) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
 	if obj.ArgumentBooleanVal != nil {
 		return obj.ArgumentBooleanVal
+	}
+
+	if obj.ArgumentCelBindingsVal != nil {
+		return obj.ArgumentCelBindingsVal
+	}
+
+	if obj.ArgumentCelExpressionVal != nil {
+		return obj.ArgumentCelExpressionVal
 	}
 
 	if obj.ArgumentComparatorWithoutEqualityVal != nil {

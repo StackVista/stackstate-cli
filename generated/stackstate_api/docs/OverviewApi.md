@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## GetOverview
 
-> OverviewPageResponse GetOverview(ctx, presentationOrViewUrn).OverviewRequest(overviewRequest).Execute()
+> OverviewPageResponse GetOverview(ctx, presentationOrViewUrn).OverviewRequest(overviewRequest).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).Execute()
 
 Get overview data for components
 
@@ -29,10 +29,12 @@ import (
 func main() {
     presentationOrViewUrn := "presentationOrViewUrn_example" // string | A Component Presentation Identifier, legacy View (QueryView, ViewType) URNs are be supported for backward compatibility
     overviewRequest := *openapiclient.NewOverviewRequest() // OverviewRequest | 
+    xStsTimeMode := "xStsTimeMode_example" // string | The UI's timeframe mode. `live` answers with the latest topology the server has, and ignores the topology time in the request. `past` reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn't. Any other value is rejected with a 400.  (optional)
+    xStsClientTime := int64(789) // int64 | The client's clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OverviewApi.GetOverview(context.Background(), presentationOrViewUrn).OverviewRequest(overviewRequest).Execute()
+    resp, r, err := apiClient.OverviewApi.GetOverview(context.Background(), presentationOrViewUrn).OverviewRequest(overviewRequest).XStsTimeMode(xStsTimeMode).XStsClientTime(xStsClientTime).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OverviewApi.GetOverview``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +61,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **overviewRequest** | [**OverviewRequest**](OverviewRequest.md) |  | 
+ **xStsTimeMode** | **string** | The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.  | 
+ **xStsClientTime** | **int64** | The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.  | 
 
 ### Return type
 

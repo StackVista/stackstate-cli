@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -42,6 +42,8 @@ type ApiQuerySnapshotRequest struct {
 	ApiService          SnapshotApi
 	viewSnapshotRequest *ViewSnapshotRequest
 	timeoutMs           *int64
+	xStsTimeMode        *string
+	xStsClientTime      *int64
 }
 
 // Request body for querying a topology snapshot
@@ -53,6 +55,18 @@ func (r ApiQuerySnapshotRequest) ViewSnapshotRequest(viewSnapshotRequest ViewSna
 // Query timeout in milliseconds
 func (r ApiQuerySnapshotRequest) TimeoutMs(timeoutMs int64) ApiQuerySnapshotRequest {
 	r.timeoutMs = &timeoutMs
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiQuerySnapshotRequest) XStsTimeMode(xStsTimeMode string) ApiQuerySnapshotRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiQuerySnapshotRequest) XStsClientTime(xStsClientTime int64) ApiQuerySnapshotRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -117,6 +131,12 @@ func (a *SnapshotApiService) QuerySnapshotExecute(r ApiQuerySnapshotRequest) (*Q
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
 	}
 	// body params
 	localVarPostBody = r.viewSnapshotRequest
@@ -243,6 +263,8 @@ type QuerySnapshotMockResponse struct {
 type QuerySnapshotCall struct {
 	PviewSnapshotRequest *ViewSnapshotRequest
 	PtimeoutMs           *int64
+	PxStsTimeMode        *string
+	PxStsClientTime      *int64
 }
 
 func (mock SnapshotApiMock) QuerySnapshot(ctx context.Context) ApiQuerySnapshotRequest {
@@ -256,6 +278,8 @@ func (mock SnapshotApiMock) QuerySnapshotExecute(r ApiQuerySnapshotRequest) (*Qu
 	p := QuerySnapshotCall{
 		PviewSnapshotRequest: r.viewSnapshotRequest,
 		PtimeoutMs:           r.timeoutMs,
+		PxStsTimeMode:        r.xStsTimeMode,
+		PxStsClientTime:      r.xStsClientTime,
 	}
 	*mock.QuerySnapshotCalls = append(*mock.QuerySnapshotCalls, p)
 	return &mock.QuerySnapshotResponse.Result, mock.QuerySnapshotResponse.Response, mock.QuerySnapshotResponse.Error

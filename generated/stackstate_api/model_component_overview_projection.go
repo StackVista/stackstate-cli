@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -231,6 +231,56 @@ func (src ComponentOverviewProjection) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src ComponentOverviewProjection) MarshalYAML() (interface{}, error) {
+	if src.ComponentLinkProjection != nil {
+		return src.ComponentLinkProjection, nil
+	}
+
+	if src.ContainerImageProjection != nil {
+		return src.ContainerImageProjection, nil
+	}
+
+	if src.DurationProjection != nil {
+		return src.DurationProjection, nil
+	}
+
+	if src.HealthProjection != nil {
+		return src.HealthProjection, nil
+	}
+
+	if src.MetricProjection != nil {
+		return src.MetricProjection, nil
+	}
+
+	if src.NumericProjection != nil {
+		return src.NumericProjection, nil
+	}
+
+	if src.RatioProjection != nil {
+		return src.RatioProjection, nil
+	}
+
+	if src.TextProjection != nil {
+		return src.TextProjection, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *ComponentOverviewProjection) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *ComponentOverviewProjection) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

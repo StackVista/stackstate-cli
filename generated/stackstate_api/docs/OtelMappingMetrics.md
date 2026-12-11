@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BucketSizeSeconds** | **int32** |  | 
-**LatencySeconds** | Pointer to [**[]MetricBucketValue**](MetricBucketValue.md) |  | [optional] 
+**LatencySeconds** | Pointer to [**[]MetricBucketValue1**](MetricBucketValue1.md) |  | [optional] 
 
 ## Methods
 
@@ -48,20 +48,20 @@ SetBucketSizeSeconds sets BucketSizeSeconds field to given value.
 
 ### GetLatencySeconds
 
-`func (o *OtelMappingMetrics) GetLatencySeconds() []MetricBucketValue`
+`func (o *OtelMappingMetrics) GetLatencySeconds() []MetricBucketValue1`
 
 GetLatencySeconds returns the LatencySeconds field if non-nil, zero value otherwise.
 
 ### GetLatencySecondsOk
 
-`func (o *OtelMappingMetrics) GetLatencySecondsOk() (*[]MetricBucketValue, bool)`
+`func (o *OtelMappingMetrics) GetLatencySecondsOk() (*[]MetricBucketValue1, bool)`
 
 GetLatencySecondsOk returns a tuple with the LatencySeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatencySeconds
 
-`func (o *OtelMappingMetrics) SetLatencySeconds(v []MetricBucketValue)`
+`func (o *OtelMappingMetrics) SetLatencySeconds(v []MetricBucketValue1)`
 
 SetLatencySeconds sets LatencySeconds field to given value.
 

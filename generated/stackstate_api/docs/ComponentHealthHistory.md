@@ -7,12 +7,13 @@ Name | Type | Description | Notes
 **StartTime** | **int32** |  | 
 **EndTime** | **int32** |  | 
 **HealthStateChanges** | [**[]ComponentHealthChange**](ComponentHealthChange.md) | List of health state changes ordered from most recent to oldest. | 
+**MuteIntervals** | [**[]MuteInterval**](MuteInterval.md) |  | 
 
 ## Methods
 
 ### NewComponentHealthHistory
 
-`func NewComponentHealthHistory(startTime int32, endTime int32, healthStateChanges []ComponentHealthChange, ) *ComponentHealthHistory`
+`func NewComponentHealthHistory(startTime int32, endTime int32, healthStateChanges []ComponentHealthChange, muteIntervals []MuteInterval, ) *ComponentHealthHistory`
 
 NewComponentHealthHistory instantiates a new ComponentHealthHistory object
 This constructor will assign default values to properties that have it defined,
@@ -85,6 +86,26 @@ and a boolean to check if the value has been set.
 `func (o *ComponentHealthHistory) SetHealthStateChanges(v []ComponentHealthChange)`
 
 SetHealthStateChanges sets HealthStateChanges field to given value.
+
+
+### GetMuteIntervals
+
+`func (o *ComponentHealthHistory) GetMuteIntervals() []MuteInterval`
+
+GetMuteIntervals returns the MuteIntervals field if non-nil, zero value otherwise.
+
+### GetMuteIntervalsOk
+
+`func (o *ComponentHealthHistory) GetMuteIntervalsOk() (*[]MuteInterval, bool)`
+
+GetMuteIntervalsOk returns a tuple with the MuteIntervals field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMuteIntervals
+
+`func (o *ComponentHealthHistory) SetMuteIntervals(v []MuteInterval)`
+
+SetMuteIntervals sets MuteIntervals field to given value.
 
 
 

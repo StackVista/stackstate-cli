@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -15,13 +15,20 @@ import (
 	"encoding/json"
 )
 
-// OtelTagMapping Defines how a tag should be mapped from an input source to an output target, optionally using a regex pattern.
+// OtelTagMapping Defines how tags are derived from the input. Tag mappings take the same `kind: value` and `kind: entries` forms as property mappings, with the same fields and behavior (see OtelValueMapping and OtelEntriesMapping). A mapping without `kind` uses the earlier `source`/`target`/`pattern` form, which is kept for compatibility: without a `pattern` it behaves as `kind: value`, with a `pattern` as `kind: entries` with the `pattern` as `keyPattern` and the `target` as `targetTemplate`. Write new mappings with `kind`.
 type OtelTagMapping struct {
+	// `value` or `entries`, see OtelValueMapping and OtelEntriesMapping. Omit only for the compatibility form.
+	Kind *string `json:"kind,omitempty" yaml:"kind,omitempty"`
 	// An expression that can produce any type.  Variables use it to store any type of value. For example, to store a boolean in a variable named  `inTestNamespace` assign it the expression `resource.attributes['service.namespace'] == 'test'`. The variable can now be used directly in the conditions like this: `vars.inTestNamespace`.
 	Source string `json:"source" yaml:"source"`
-	// Name of the target tag key to which the value should be mapped.
-	Target string `json:"target" yaml:"target"`
-	// Optional regex pattern applied to the source value. Capturing groups can be referenced in the target (e.g., ${1}).
+	// For `kind: value` and the compatibility form, the tag key. Not used with `kind: entries`.
+	Target *string `json:"target,omitempty" yaml:"target,omitempty"`
+	// For `kind: entries`, see OtelEntriesMapping.
+	KeyPattern *string `json:"keyPattern,omitempty" yaml:"keyPattern,omitempty"`
+	// For `kind: entries`, see OtelEntriesMapping.
+	TargetTemplate *string `json:"targetTemplate,omitempty" yaml:"targetTemplate,omitempty"`
+	// Compatibility form only: regex applied to the keys of the source map. Capturing groups can be referenced in the target (e.g., ${1}). Use `kind: entries` with a `keyPattern` instead.
+	// Deprecated
 	Pattern *string `json:"pattern,omitempty" yaml:"pattern,omitempty"`
 }
 
@@ -29,10 +36,9 @@ type OtelTagMapping struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOtelTagMapping(source string, target string) *OtelTagMapping {
+func NewOtelTagMapping(source string) *OtelTagMapping {
 	this := OtelTagMapping{}
 	this.Source = source
-	this.Target = target
 	return &this
 }
 
@@ -42,6 +48,38 @@ func NewOtelTagMapping(source string, target string) *OtelTagMapping {
 func NewOtelTagMappingWithDefaults() *OtelTagMapping {
 	this := OtelTagMapping{}
 	return &this
+}
+
+// GetKind returns the Kind field value if set, zero value otherwise.
+func (o *OtelTagMapping) GetKind() string {
+	if o == nil || o.Kind == nil {
+		var ret string
+		return ret
+	}
+	return *o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OtelTagMapping) GetKindOk() (*string, bool) {
+	if o == nil || o.Kind == nil {
+		return nil, false
+	}
+	return o.Kind, true
+}
+
+// HasKind returns a boolean if a field has been set.
+func (o *OtelTagMapping) HasKind() bool {
+	if o != nil && o.Kind != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKind gets a reference to the given string and assigns it to the Kind field.
+func (o *OtelTagMapping) SetKind(v string) {
+	o.Kind = &v
 }
 
 // GetSource returns the Source field value
@@ -68,31 +106,104 @@ func (o *OtelTagMapping) SetSource(v string) {
 	o.Source = v
 }
 
-// GetTarget returns the Target field value
+// GetTarget returns the Target field value if set, zero value otherwise.
 func (o *OtelTagMapping) GetTarget() string {
-	if o == nil {
+	if o == nil || o.Target == nil {
 		var ret string
 		return ret
 	}
-
-	return o.Target
+	return *o.Target
 }
 
-// GetTargetOk returns a tuple with the Target field value
+// GetTargetOk returns a tuple with the Target field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *OtelTagMapping) GetTargetOk() (*string, bool) {
-	if o == nil {
+	if o == nil || o.Target == nil {
 		return nil, false
 	}
-	return &o.Target, true
+	return o.Target, true
 }
 
-// SetTarget sets field value
+// HasTarget returns a boolean if a field has been set.
+func (o *OtelTagMapping) HasTarget() bool {
+	if o != nil && o.Target != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTarget gets a reference to the given string and assigns it to the Target field.
 func (o *OtelTagMapping) SetTarget(v string) {
-	o.Target = v
+	o.Target = &v
+}
+
+// GetKeyPattern returns the KeyPattern field value if set, zero value otherwise.
+func (o *OtelTagMapping) GetKeyPattern() string {
+	if o == nil || o.KeyPattern == nil {
+		var ret string
+		return ret
+	}
+	return *o.KeyPattern
+}
+
+// GetKeyPatternOk returns a tuple with the KeyPattern field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OtelTagMapping) GetKeyPatternOk() (*string, bool) {
+	if o == nil || o.KeyPattern == nil {
+		return nil, false
+	}
+	return o.KeyPattern, true
+}
+
+// HasKeyPattern returns a boolean if a field has been set.
+func (o *OtelTagMapping) HasKeyPattern() bool {
+	if o != nil && o.KeyPattern != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKeyPattern gets a reference to the given string and assigns it to the KeyPattern field.
+func (o *OtelTagMapping) SetKeyPattern(v string) {
+	o.KeyPattern = &v
+}
+
+// GetTargetTemplate returns the TargetTemplate field value if set, zero value otherwise.
+func (o *OtelTagMapping) GetTargetTemplate() string {
+	if o == nil || o.TargetTemplate == nil {
+		var ret string
+		return ret
+	}
+	return *o.TargetTemplate
+}
+
+// GetTargetTemplateOk returns a tuple with the TargetTemplate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OtelTagMapping) GetTargetTemplateOk() (*string, bool) {
+	if o == nil || o.TargetTemplate == nil {
+		return nil, false
+	}
+	return o.TargetTemplate, true
+}
+
+// HasTargetTemplate returns a boolean if a field has been set.
+func (o *OtelTagMapping) HasTargetTemplate() bool {
+	if o != nil && o.TargetTemplate != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetTemplate gets a reference to the given string and assigns it to the TargetTemplate field.
+func (o *OtelTagMapping) SetTargetTemplate(v string) {
+	o.TargetTemplate = &v
 }
 
 // GetPattern returns the Pattern field value if set, zero value otherwise.
+// Deprecated
 func (o *OtelTagMapping) GetPattern() string {
 	if o == nil || o.Pattern == nil {
 		var ret string
@@ -103,6 +214,7 @@ func (o *OtelTagMapping) GetPattern() string {
 
 // GetPatternOk returns a tuple with the Pattern field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OtelTagMapping) GetPatternOk() (*string, bool) {
 	if o == nil || o.Pattern == nil {
 		return nil, false
@@ -120,17 +232,27 @@ func (o *OtelTagMapping) HasPattern() bool {
 }
 
 // SetPattern gets a reference to the given string and assigns it to the Pattern field.
+// Deprecated
 func (o *OtelTagMapping) SetPattern(v string) {
 	o.Pattern = &v
 }
 
 func (o OtelTagMapping) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Kind != nil {
+		toSerialize["kind"] = o.Kind
+	}
 	if true {
 		toSerialize["source"] = o.Source
 	}
-	if true {
+	if o.Target != nil {
 		toSerialize["target"] = o.Target
+	}
+	if o.KeyPattern != nil {
+		toSerialize["keyPattern"] = o.KeyPattern
+	}
+	if o.TargetTemplate != nil {
+		toSerialize["targetTemplate"] = o.TargetTemplate
 	}
 	if o.Pattern != nil {
 		toSerialize["pattern"] = o.Pattern

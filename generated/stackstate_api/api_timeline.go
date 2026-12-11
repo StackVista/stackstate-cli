@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -43,11 +43,25 @@ type ApiGetTimelineSummaryRequest struct {
 	ctx                    context.Context
 	ApiService             TimelineApi
 	timelineSummaryRequest *TimelineSummaryRequest
+	xStsTimeMode           *string
+	xStsClientTime         *int64
 }
 
 // Request for event summary and aggregated health over time
 func (r ApiGetTimelineSummaryRequest) TimelineSummaryRequest(timelineSummaryRequest TimelineSummaryRequest) ApiGetTimelineSummaryRequest {
 	r.timelineSummaryRequest = &timelineSummaryRequest
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiGetTimelineSummaryRequest) XStsTimeMode(xStsTimeMode string) ApiGetTimelineSummaryRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiGetTimelineSummaryRequest) XStsClientTime(xStsClientTime int64) ApiGetTimelineSummaryRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -111,6 +125,12 @@ func (a *TimelineApiService) GetTimelineSummaryExecute(r ApiGetTimelineSummaryRe
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
 	}
 	// body params
 	localVarPostBody = r.timelineSummaryRequest
@@ -178,6 +198,16 @@ func (a *TimelineApiService) GetTimelineSummaryExecute(r ApiGetTimelineSummaryRe
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v TimelineSummaryError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 413 {
 			var v TimelineSummaryOverflow
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -236,6 +266,8 @@ type GetTimelineSummaryMockResponse struct {
 
 type GetTimelineSummaryCall struct {
 	PtimelineSummaryRequest *TimelineSummaryRequest
+	PxStsTimeMode           *string
+	PxStsClientTime         *int64
 }
 
 func (mock TimelineApiMock) GetTimelineSummary(ctx context.Context) ApiGetTimelineSummaryRequest {
@@ -248,6 +280,8 @@ func (mock TimelineApiMock) GetTimelineSummary(ctx context.Context) ApiGetTimeli
 func (mock TimelineApiMock) GetTimelineSummaryExecute(r ApiGetTimelineSummaryRequest) (*TimelineSummary, *http.Response, error) {
 	p := GetTimelineSummaryCall{
 		PtimelineSummaryRequest: r.timelineSummaryRequest,
+		PxStsTimeMode:           r.xStsTimeMode,
+		PxStsClientTime:         r.xStsClientTime,
 	}
 	*mock.GetTimelineSummaryCalls = append(*mock.GetTimelineSummaryCalls, p)
 	return &mock.GetTimelineSummaryResponse.Result, mock.GetTimelineSummaryResponse.Response, mock.GetTimelineSummaryResponse.Error

@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -20,6 +20,7 @@ import (
 type Chart struct {
 	BarChart        *BarChart
 	GaugeChart      *GaugeChart
+	PieChart        *PieChart
 	StatChart       *StatChart
 	TimeSeriesChart *TimeSeriesChart
 }
@@ -35,6 +36,13 @@ func BarChartAsChart(v *BarChart) Chart {
 func GaugeChartAsChart(v *GaugeChart) Chart {
 	return Chart{
 		GaugeChart: v,
+	}
+}
+
+// PieChartAsChart is a convenience function that returns PieChart wrapped in Chart
+func PieChartAsChart(v *PieChart) Chart {
+	return Chart{
+		PieChart: v,
 	}
 }
 
@@ -86,6 +94,18 @@ func (dst *Chart) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'PieChart'
+	if jsonDict["_type"] == "PieChart" {
+		// try to unmarshal JSON data into PieChart
+		err = json.Unmarshal(data, &dst.PieChart)
+		if err == nil {
+			return nil // data stored in dst.PieChart, return on the first match
+		} else {
+			dst.PieChart = nil
+			return fmt.Errorf("Failed to unmarshal Chart as PieChart: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'StatChart'
 	if jsonDict["_type"] == "StatChart" {
 		// try to unmarshal JSON data into StatChart
@@ -123,6 +143,10 @@ func (src Chart) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.GaugeChart)
 	}
 
+	if src.PieChart != nil {
+		return json.Marshal(&src.PieChart)
+	}
+
 	if src.StatChart != nil {
 		return json.Marshal(&src.StatChart)
 	}
@@ -135,6 +159,44 @@ func (src Chart) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src Chart) MarshalYAML() (interface{}, error) {
+	if src.BarChart != nil {
+		return src.BarChart, nil
+	}
+
+	if src.GaugeChart != nil {
+		return src.GaugeChart, nil
+	}
+
+	if src.PieChart != nil {
+		return src.PieChart, nil
+	}
+
+	if src.StatChart != nil {
+		return src.StatChart, nil
+	}
+
+	if src.TimeSeriesChart != nil {
+		return src.TimeSeriesChart, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *Chart) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *Chart) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
@@ -145,6 +207,10 @@ func (obj *Chart) GetActualInstance() interface{} {
 
 	if obj.GaugeChart != nil {
 		return obj.GaugeChart
+	}
+
+	if obj.PieChart != nil {
+		return obj.PieChart
 	}
 
 	if obj.StatChart != nil {

@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -23,6 +23,8 @@ type QuerySnapshotResult struct {
 	ViewSnapshotResponse map[string]interface{} `json:"viewSnapshotResponse" yaml:"viewSnapshotResponse"`
 	// View identifier that was provided in the ViewSnapshotRequest. Preserved for compatibility when this API got moved to OpenAPI. Not used for any processing.
 	ViewId *int64 `json:"viewId,omitempty" yaml:"viewId,omitempty"`
+	// The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request.
+	ServedTopologyTime *int32 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
 }
 
 // NewQuerySnapshotResult instantiates a new QuerySnapshotResult object
@@ -124,6 +126,38 @@ func (o *QuerySnapshotResult) SetViewId(v int64) {
 	o.ViewId = &v
 }
 
+// GetServedTopologyTime returns the ServedTopologyTime field value if set, zero value otherwise.
+func (o *QuerySnapshotResult) GetServedTopologyTime() int32 {
+	if o == nil || o.ServedTopologyTime == nil {
+		var ret int32
+		return ret
+	}
+	return *o.ServedTopologyTime
+}
+
+// GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuerySnapshotResult) GetServedTopologyTimeOk() (*int32, bool) {
+	if o == nil || o.ServedTopologyTime == nil {
+		return nil, false
+	}
+	return o.ServedTopologyTime, true
+}
+
+// HasServedTopologyTime returns a boolean if a field has been set.
+func (o *QuerySnapshotResult) HasServedTopologyTime() bool {
+	if o != nil && o.ServedTopologyTime != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetServedTopologyTime gets a reference to the given int32 and assigns it to the ServedTopologyTime field.
+func (o *QuerySnapshotResult) SetServedTopologyTime(v int32) {
+	o.ServedTopologyTime = &v
+}
+
 func (o QuerySnapshotResult) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -134,6 +168,9 @@ func (o QuerySnapshotResult) MarshalJSON() ([]byte, error) {
 	}
 	if o.ViewId != nil {
 		toSerialize["viewId"] = o.ViewId
+	}
+	if o.ServedTopologyTime != nil {
+		toSerialize["servedTopologyTime"] = o.ServedTopologyTime
 	}
 	return json.Marshal(toSerialize)
 }
