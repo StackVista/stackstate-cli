@@ -64,9 +64,13 @@ identifier: urn:otel:component:foo
 output:
   optional:
     properties:
-      - source: "resource.attributes"
-        pattern: "process\\.runtime\\.(.*)"
-        target: "runtime.${1}"
+      - kind: entries
+        source: "resource.attributes"
+        keyPattern: "process\\.runtime\\.(.*)"
+        targetTemplate: "runtime.${1}"
+      - kind: value
+        source: "resource.attributes['host.name']"
+        target: "host"
 `)
 	defer os.Remove(tmpFile)
 
@@ -76,10 +80,45 @@ output:
 
 	upsertCall := (*cli.MockClient.ApiMocks.OtelMappingApi.UpsertOtelComponentMappingsCalls)[0]
 	properties := upsertCall.PupsertOtelComponentMappingsRequest.Output.Optional.Properties
-	require.Len(t, properties, 1)
-	assert.Equal(t, "resource.attributes", properties[0].Source)
-	assert.Equal(t, "process\\.runtime\\.(.*)", properties[0].GetPattern())
-	assert.Equal(t, "runtime.${1}", properties[0].Target)
+	require.Len(t, properties, 2)
+	require.NotNil(t, properties[0].OtelEntriesMapping)
+	assert.Equal(t, "resource.attributes", properties[0].OtelEntriesMapping.Source)
+	assert.Equal(t, "process\\.runtime\\.(.*)", properties[0].OtelEntriesMapping.GetKeyPattern())
+	assert.Equal(t, "runtime.${1}", properties[0].OtelEntriesMapping.GetTargetTemplate())
+	require.NotNil(t, properties[1].OtelValueMapping)
+	assert.Equal(t, "host", properties[1].OtelValueMapping.Target)
+}
+
+func TestOtelComponentMappingApply_SendsTagsInBothForms(t *testing.T) {
+	cli := di.NewMockDeps(t)
+	cmd := otelcomponentmapping.OtelComponentMappingApplyCommand(&cli.Deps)
+	tmpFile := createTempYamlFile(t, `name: my-mapping
+identifier: urn:otel:component:foo
+output:
+  optional:
+    tags:
+      - kind: entries
+        source: "resource.attributes"
+        keyPattern: "^label\\.(.*)$"
+        targetTemplate: "${1}"
+      - source: "resource.attributes"
+        pattern: "^label\\.(.*)$"
+        target: "${1}"
+`)
+	defer os.Remove(tmpFile)
+
+	cli.MockClient.ApiMocks.OtelMappingApi.UpsertOtelComponentMappingsResponse.Result = stackstate_api.OtelMappingItem{}
+
+	di.ExecuteCommandWithContextUnsafe(&cli.Deps, cmd, "-f", tmpFile)
+
+	upsertCall := (*cli.MockClient.ApiMocks.OtelMappingApi.UpsertOtelComponentMappingsCalls)[0]
+	tags := upsertCall.PupsertOtelComponentMappingsRequest.Output.Optional.Tags
+	require.Len(t, tags, 2)
+	assert.Equal(t, "entries", tags[0].GetKind())
+	assert.Equal(t, "${1}", tags[0].GetTargetTemplate())
+	assert.False(t, tags[1].HasKind())
+	assert.Equal(t, "^label\\.(.*)$", tags[1].GetPattern())
+	assert.Equal(t, "${1}", tags[1].GetTarget())
 }
 
 func TestOtelComponentMappingApply_SuccessJson(t *testing.T) {

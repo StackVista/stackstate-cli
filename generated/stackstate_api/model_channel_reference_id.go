@@ -159,6 +159,44 @@ func (src ChannelReferenceId) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src ChannelReferenceId) MarshalYAML() (interface{}, error) {
+	if src.EmailChannelRefId != nil {
+		return src.EmailChannelRefId, nil
+	}
+
+	if src.OpsgenieChannelRefId != nil {
+		return src.OpsgenieChannelRefId, nil
+	}
+
+	if src.SlackChannelRefId != nil {
+		return src.SlackChannelRefId, nil
+	}
+
+	if src.TeamsChannelRefId != nil {
+		return src.TeamsChannelRefId, nil
+	}
+
+	if src.WebhookChannelRefId != nil {
+		return src.WebhookChannelRefId, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *ChannelReferenceId) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *ChannelReferenceId) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

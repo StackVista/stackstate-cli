@@ -495,6 +495,100 @@ func (src Argument) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src Argument) MarshalYAML() (interface{}, error) {
+	if src.ArgumentBooleanVal != nil {
+		return src.ArgumentBooleanVal, nil
+	}
+
+	if src.ArgumentCelBindingsVal != nil {
+		return src.ArgumentCelBindingsVal, nil
+	}
+
+	if src.ArgumentCelExpressionVal != nil {
+		return src.ArgumentCelExpressionVal, nil
+	}
+
+	if src.ArgumentComparatorWithoutEqualityVal != nil {
+		return src.ArgumentComparatorWithoutEqualityVal, nil
+	}
+
+	if src.ArgumentComponentTypeRef != nil {
+		return src.ArgumentComponentTypeRef, nil
+	}
+
+	if src.ArgumentDoubleVal != nil {
+		return src.ArgumentDoubleVal, nil
+	}
+
+	if src.ArgumentDurationVal != nil {
+		return src.ArgumentDurationVal, nil
+	}
+
+	if src.ArgumentFailingHealthStateVal != nil {
+		return src.ArgumentFailingHealthStateVal, nil
+	}
+
+	if src.ArgumentLongVal != nil {
+		return src.ArgumentLongVal, nil
+	}
+
+	if src.ArgumentNodeIdVal != nil {
+		return src.ArgumentNodeIdVal, nil
+	}
+
+	if src.ArgumentPromQLMetricVal != nil {
+		return src.ArgumentPromQLMetricVal, nil
+	}
+
+	if src.ArgumentQueryViewRef != nil {
+		return src.ArgumentQueryViewRef, nil
+	}
+
+	if src.ArgumentRelationTypeRef != nil {
+		return src.ArgumentRelationTypeRef, nil
+	}
+
+	if src.ArgumentStateVal != nil {
+		return src.ArgumentStateVal, nil
+	}
+
+	if src.ArgumentStringVal != nil {
+		return src.ArgumentStringVal, nil
+	}
+
+	if src.ArgumentStructTypeVal != nil {
+		return src.ArgumentStructTypeVal, nil
+	}
+
+	if src.ArgumentTimeWindowVal != nil {
+		return src.ArgumentTimeWindowVal, nil
+	}
+
+	if src.ArgumentTopologyPromQLMetricVal != nil {
+		return src.ArgumentTopologyPromQLMetricVal, nil
+	}
+
+	if src.ArgumentTopologyQueryVal != nil {
+		return src.ArgumentTopologyQueryVal, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *Argument) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *Argument) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

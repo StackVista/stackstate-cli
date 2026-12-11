@@ -111,6 +111,36 @@ func (src OtelQueryInput) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src OtelQueryInput) MarshalYAML() (interface{}, error) {
+	if src.OtelQueryEvaluationTime != nil {
+		return src.OtelQueryEvaluationTime, nil
+	}
+
+	if src.OtelQueryInterval != nil {
+		return src.OtelQueryInterval, nil
+	}
+
+	if src.OtelQueryRange != nil {
+		return src.OtelQueryRange, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *OtelQueryInput) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *OtelQueryInput) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

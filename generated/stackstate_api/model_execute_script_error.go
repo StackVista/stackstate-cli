@@ -231,6 +231,56 @@ func (src ExecuteScriptError) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src ExecuteScriptError) MarshalYAML() (interface{}, error) {
+	if src.ExecuteScriptArgumentsScriptError != nil {
+		return src.ExecuteScriptArgumentsScriptError, nil
+	}
+
+	if src.ExecuteScriptExceptionError != nil {
+		return src.ExecuteScriptExceptionError, nil
+	}
+
+	if src.ExecuteScriptExecutionError != nil {
+		return src.ExecuteScriptExecutionError, nil
+	}
+
+	if src.ExecuteScriptGroovyRuntimeError != nil {
+		return src.ExecuteScriptGroovyRuntimeError, nil
+	}
+
+	if src.ExecuteScriptSecurityError != nil {
+		return src.ExecuteScriptSecurityError, nil
+	}
+
+	if src.ExecuteScriptSyntaxErrors != nil {
+		return src.ExecuteScriptSyntaxErrors, nil
+	}
+
+	if src.ExecuteScriptTimeoutError != nil {
+		return src.ExecuteScriptTimeoutError, nil
+	}
+
+	if src.ExecuteScriptWrongReturnTypeError != nil {
+		return src.ExecuteScriptWrongReturnTypeError, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *ExecuteScriptError) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *ExecuteScriptError) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

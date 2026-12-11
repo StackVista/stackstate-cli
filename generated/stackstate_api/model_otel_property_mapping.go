@@ -13,129 +13,144 @@ package stackstate_api
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
-// OtelPropertyMapping Defines how a property should be mapped from an input source to an output target, optionally using a regex pattern.
+// OtelPropertyMapping - Defines how properties are derived from the input, the same way as tag mappings. `kind: value` maps one value to one property, `kind: entries` maps each entry of a map to a property.
 type OtelPropertyMapping struct {
-	// An expression that can produce any type.  Variables use it to store any type of value. For example, to store a boolean in a variable named  `inTestNamespace` assign it the expression `resource.attributes['service.namespace'] == 'test'`. The variable can now be used directly in the conditions like this: `vars.inTestNamespace`.
-	Source string `json:"source" yaml:"source"`
-	// Name of the target property key to which the value should be mapped.
-	Target string `json:"target" yaml:"target"`
-	// Optional regex pattern applied to the source value. Capturing groups can be referenced in the target (e.g., ${1}).
-	Pattern *string `json:"pattern,omitempty" yaml:"pattern,omitempty"`
+	OtelEntriesMapping *OtelEntriesMapping
+	OtelValueMapping   *OtelValueMapping
 }
 
-// NewOtelPropertyMapping instantiates a new OtelPropertyMapping object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewOtelPropertyMapping(source string, target string) *OtelPropertyMapping {
-	this := OtelPropertyMapping{}
-	this.Source = source
-	this.Target = target
-	return &this
+// OtelEntriesMappingAsOtelPropertyMapping is a convenience function that returns OtelEntriesMapping wrapped in OtelPropertyMapping
+func OtelEntriesMappingAsOtelPropertyMapping(v *OtelEntriesMapping) OtelPropertyMapping {
+	return OtelPropertyMapping{
+		OtelEntriesMapping: v,
+	}
 }
 
-// NewOtelPropertyMappingWithDefaults instantiates a new OtelPropertyMapping object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewOtelPropertyMappingWithDefaults() *OtelPropertyMapping {
-	this := OtelPropertyMapping{}
-	return &this
+// OtelValueMappingAsOtelPropertyMapping is a convenience function that returns OtelValueMapping wrapped in OtelPropertyMapping
+func OtelValueMappingAsOtelPropertyMapping(v *OtelValueMapping) OtelPropertyMapping {
+	return OtelPropertyMapping{
+		OtelValueMapping: v,
+	}
 }
 
-// GetSource returns the Source field value
-func (o *OtelPropertyMapping) GetSource() string {
-	if o == nil {
-		var ret string
-		return ret
+// Unmarshal JSON data into one of the pointers in the struct
+func (dst *OtelPropertyMapping) UnmarshalJSON(data []byte) error {
+	var err error
+	// use discriminator value to speed up the lookup
+	var jsonDict map[string]interface{}
+	err = newStrictDecoder(data).Decode(&jsonDict)
+	if err != nil {
+		return fmt.Errorf("Failed to unmarshal JSON into map for the discriminator lookup.")
 	}
 
-	return o.Source
-}
-
-// GetSourceOk returns a tuple with the Source field value
-// and a boolean to check if the value has been set.
-func (o *OtelPropertyMapping) GetSourceOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Source, true
-}
-
-// SetSource sets field value
-func (o *OtelPropertyMapping) SetSource(v string) {
-	o.Source = v
-}
-
-// GetTarget returns the Target field value
-func (o *OtelPropertyMapping) GetTarget() string {
-	if o == nil {
-		var ret string
-		return ret
+	// check if the discriminator value is 'OtelEntriesMapping'
+	if jsonDict["kind"] == "OtelEntriesMapping" {
+		// try to unmarshal JSON data into OtelEntriesMapping
+		err = json.Unmarshal(data, &dst.OtelEntriesMapping)
+		if err == nil {
+			return nil // data stored in dst.OtelEntriesMapping, return on the first match
+		} else {
+			dst.OtelEntriesMapping = nil
+			return fmt.Errorf("Failed to unmarshal OtelPropertyMapping as OtelEntriesMapping: %s", err.Error())
+		}
 	}
 
-	return o.Target
-}
-
-// GetTargetOk returns a tuple with the Target field value
-// and a boolean to check if the value has been set.
-func (o *OtelPropertyMapping) GetTargetOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Target, true
-}
-
-// SetTarget sets field value
-func (o *OtelPropertyMapping) SetTarget(v string) {
-	o.Target = v
-}
-
-// GetPattern returns the Pattern field value if set, zero value otherwise.
-func (o *OtelPropertyMapping) GetPattern() string {
-	if o == nil || o.Pattern == nil {
-		var ret string
-		return ret
-	}
-	return *o.Pattern
-}
-
-// GetPatternOk returns a tuple with the Pattern field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OtelPropertyMapping) GetPatternOk() (*string, bool) {
-	if o == nil || o.Pattern == nil {
-		return nil, false
-	}
-	return o.Pattern, true
-}
-
-// HasPattern returns a boolean if a field has been set.
-func (o *OtelPropertyMapping) HasPattern() bool {
-	if o != nil && o.Pattern != nil {
-		return true
+	// check if the discriminator value is 'OtelValueMapping'
+	if jsonDict["kind"] == "OtelValueMapping" {
+		// try to unmarshal JSON data into OtelValueMapping
+		err = json.Unmarshal(data, &dst.OtelValueMapping)
+		if err == nil {
+			return nil // data stored in dst.OtelValueMapping, return on the first match
+		} else {
+			dst.OtelValueMapping = nil
+			return fmt.Errorf("Failed to unmarshal OtelPropertyMapping as OtelValueMapping: %s", err.Error())
+		}
 	}
 
-	return false
+	// check if the discriminator value is 'entries'
+	if jsonDict["kind"] == "entries" {
+		// try to unmarshal JSON data into OtelEntriesMapping
+		err = json.Unmarshal(data, &dst.OtelEntriesMapping)
+		if err == nil {
+			return nil // data stored in dst.OtelEntriesMapping, return on the first match
+		} else {
+			dst.OtelEntriesMapping = nil
+			return fmt.Errorf("Failed to unmarshal OtelPropertyMapping as OtelEntriesMapping: %s", err.Error())
+		}
+	}
+
+	// check if the discriminator value is 'value'
+	if jsonDict["kind"] == "value" {
+		// try to unmarshal JSON data into OtelValueMapping
+		err = json.Unmarshal(data, &dst.OtelValueMapping)
+		if err == nil {
+			return nil // data stored in dst.OtelValueMapping, return on the first match
+		} else {
+			dst.OtelValueMapping = nil
+			return fmt.Errorf("Failed to unmarshal OtelPropertyMapping as OtelValueMapping: %s", err.Error())
+		}
+	}
+
+	return nil
 }
 
-// SetPattern gets a reference to the given string and assigns it to the Pattern field.
-func (o *OtelPropertyMapping) SetPattern(v string) {
-	o.Pattern = &v
+// Marshal data from the first non-nil pointers in the struct to JSON
+func (src OtelPropertyMapping) MarshalJSON() ([]byte, error) {
+	if src.OtelEntriesMapping != nil {
+		return json.Marshal(&src.OtelEntriesMapping)
+	}
+
+	if src.OtelValueMapping != nil {
+		return json.Marshal(&src.OtelValueMapping)
+	}
+
+	return nil, nil // no data in oneOf schemas
 }
 
-func (o OtelPropertyMapping) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["source"] = o.Source
+// Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src OtelPropertyMapping) MarshalYAML() (interface{}, error) {
+	if src.OtelEntriesMapping != nil {
+		return src.OtelEntriesMapping, nil
 	}
-	if true {
-		toSerialize["target"] = o.Target
+
+	if src.OtelValueMapping != nil {
+		return src.OtelValueMapping, nil
 	}
-	if o.Pattern != nil {
-		toSerialize["pattern"] = o.Pattern
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *OtelPropertyMapping) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
 	}
-	return json.Marshal(toSerialize)
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
+func (obj *OtelPropertyMapping) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.OtelEntriesMapping != nil {
+		return obj.OtelEntriesMapping
+	}
+
+	if obj.OtelValueMapping != nil {
+		return obj.OtelValueMapping
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableOtelPropertyMapping struct {

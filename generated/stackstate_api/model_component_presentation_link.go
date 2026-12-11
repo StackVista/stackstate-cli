@@ -87,6 +87,32 @@ func (src ComponentPresentationLink) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src ComponentPresentationLink) MarshalYAML() (interface{}, error) {
+	if src.ErrorComponentPresentationLink != nil {
+		return src.ErrorComponentPresentationLink, nil
+	}
+
+	if src.ResolvedComponentPresentationLink != nil {
+		return src.ResolvedComponentPresentationLink, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *ComponentPresentationLink) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *ComponentPresentationLink) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

@@ -19095,18 +19095,20 @@ components:
           - null
           version: version
           properties:
-          - pattern: pattern
-            source: source
-            target: target
-          - pattern: pattern
-            source: source
-            target: target
+          - null
+          - null
           tags:
-          - pattern: pattern
+          - keyPattern: keyPattern
+            kind: value
+            pattern: pattern
             source: source
+            targetTemplate: targetTemplate
             target: target
-          - pattern: pattern
+          - keyPattern: keyPattern
+            kind: value
+            pattern: pattern
             source: source
+            targetTemplate: targetTemplate
             target: target
           status: status
         required:
@@ -19116,18 +19118,20 @@ components:
           - null
           version: version
           properties:
-          - pattern: pattern
-            source: source
-            target: target
-          - pattern: pattern
-            source: source
-            target: target
+          - null
+          - null
           tags:
-          - pattern: pattern
+          - keyPattern: keyPattern
+            kind: value
+            pattern: pattern
             source: source
+            targetTemplate: targetTemplate
             target: target
-          - pattern: pattern
+          - keyPattern: keyPattern
+            kind: value
+            pattern: pattern
             source: source
+            targetTemplate: targetTemplate
             target: target
           status: status
       properties:
@@ -19171,18 +19175,20 @@ components:
         - null
         version: version
         properties:
-        - pattern: pattern
-          source: source
-          target: target
-        - pattern: pattern
-          source: source
-          target: target
+        - null
+        - null
         tags:
-        - pattern: pattern
+        - keyPattern: keyPattern
+          kind: value
+          pattern: pattern
           source: source
+          targetTemplate: targetTemplate
           target: target
-        - pattern: pattern
+        - keyPattern: keyPattern
+          kind: value
+          pattern: pattern
           source: source
+          targetTemplate: targetTemplate
           target: target
         status: status
       properties:
@@ -19231,13 +19237,28 @@ components:
       x-stability: stable
       x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelTagMapping:
-      description: "Defines how a tag should be mapped from an input source to an\
-        \ output target, optionally using a regex pattern."
+      description: "Defines how tags are derived from the input. Tag mappings take\
+        \ the same `kind: value` and `kind: entries` forms as property mappings, with\
+        \ the same fields and behavior (see OtelValueMapping and OtelEntriesMapping).\
+        \ A mapping without `kind` uses the earlier `source`/`target`/`pattern` form,\
+        \ which is kept for compatibility: without a `pattern` it behaves as `kind:\
+        \ value`, with a `pattern` as `kind: entries` with the `pattern` as `keyPattern`\
+        \ and the `target` as `targetTemplate`. Write new mappings with `kind`.\n"
       example:
+        keyPattern: keyPattern
+        kind: value
         pattern: pattern
         source: source
+        targetTemplate: targetTemplate
         target: target
       properties:
+        kind:
+          description: "`value` or `entries`, see OtelValueMapping and OtelEntriesMapping.\
+            \ Omit only for the compatibility form."
+          enum:
+          - value
+          - entries
+          type: string
         source:
           description: "An expression that can produce any type. \nVariables use it\
             \ to store any type of value. For example, to store a boolean in a variable\
@@ -19248,15 +19269,23 @@ components:
           x-stability: stable
           x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         target:
-          description: Name of the target tag key to which the value should be mapped.
+          description: "For `kind: value` and the compatibility form, the tag key.\
+            \ Not used with `kind: entries`."
+          type: string
+        keyPattern:
+          description: "For `kind: entries`, see OtelEntriesMapping."
+          type: string
+        targetTemplate:
+          description: "For `kind: entries`, see OtelEntriesMapping."
           type: string
         pattern:
-          description: "Optional regex pattern applied to the source value. Capturing\
-            \ groups can be referenced in the target (e.g., ${1})."
+          deprecated: true
+          description: "Compatibility form only: regex applied to the keys of the\
+            \ source map. Capturing groups can be referenced in the target (e.g.,\
+            \ ${1}). Use `kind: entries` with a `keyPattern` instead.\n"
           type: string
       required:
       - source
-      - target
       type: object
       x-stability: stable
       x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
@@ -19270,13 +19299,26 @@ components:
       x-stability: stable
       x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
     OtelPropertyMapping:
-      description: "Defines how a property should be mapped from an input source to\
-        \ an output target, optionally using a regex pattern."
-      example:
-        pattern: pattern
-        source: source
-        target: target
+      description: "Defines how properties are derived from the input, the same way\
+        \ as tag mappings. `kind: value` maps one value to one property, `kind: entries`\
+        \ maps each entry of a map to a property.\n"
+      discriminator:
+        mapping:
+          value: '#/components/schemas/OtelValueMapping'
+          entries: '#/components/schemas/OtelEntriesMapping'
+        propertyName: kind
+      oneOf:
+      - $ref: '#/components/schemas/OtelValueMapping'
+      - $ref: '#/components/schemas/OtelEntriesMapping'
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
+    OtelValueMapping:
+      description: Maps the value of `source` to the key `target`.
       properties:
+        kind:
+          enum:
+          - value
+          type: string
         source:
           description: "An expression that can produce any type. \nVariables use it\
             \ to store any type of value. For example, to store a boolean in a variable\
@@ -19287,16 +19329,48 @@ components:
           x-stability: stable
           x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
         target:
-          description: Name of the target property key to which the value should be
-            mapped.
-          type: string
-        pattern:
-          description: "Optional regex pattern applied to the source value. Capturing\
-            \ groups can be referenced in the target (e.g., ${1})."
+          description: The key to store the value under.
           type: string
       required:
+      - kind
       - source
       - target
+      type: object
+      x-stability: stable
+      x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
+    OtelEntriesMapping:
+      description: "Maps each entry of the map returned by `source` to its own key.\
+        \ Values are converted to strings the same way as for `kind: value`. An entry\
+        \ never overwrites a key that is already set; when several entries map to\
+        \ the same key, the entry with the lowest source key wins.\n"
+      properties:
+        kind:
+          enum:
+          - entries
+          type: string
+        source:
+          description: "An expression that can produce any type. \nVariables use it\
+            \ to store any type of value. For example, to store a boolean in a variable\
+            \ named  `inTestNamespace` assign\nit the expression `resource.attributes['service.namespace']\
+            \ == 'test'`. The variable can now be used directly in the conditions\
+            \ like this: `vars.inTestNamespace`."
+          type: string
+          x-stability: stable
+          x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
+        keyPattern:
+          description: "Optional regex matched against each key of the map. Entries\
+            \ whose key does not match are skipped. Without a `keyPattern`, every\
+            \ entry is mapped.\n"
+          type: string
+        targetTemplate:
+          description: "Optional template for the target key. `${1}`, `${2}`, ...\
+            \ refer to capturing groups of the `keyPattern` and `${0}` to the whole\
+            \ match, which is the whole key when there is no `keyPattern`. Without\
+            \ a `targetTemplate`, the source key is used as is.\n"
+          type: string
+      required:
+      - kind
+      - source
       type: object
       x-stability: stable
       x-docs-url: https://documentation.suse.com/cloudnative/suse-observability/latest/en/setup/custom-integrations/otelmappings/schemas-ref.html
@@ -19353,18 +19427,20 @@ components:
             - null
             version: version
             properties:
-            - pattern: pattern
-              source: source
-              target: target
-            - pattern: pattern
-              source: source
-              target: target
+            - null
+            - null
             tags:
-            - pattern: pattern
+            - keyPattern: keyPattern
+              kind: value
+              pattern: pattern
               source: source
+              targetTemplate: targetTemplate
               target: target
-            - pattern: pattern
+            - keyPattern: keyPattern
+              kind: value
+              pattern: pattern
               source: source
+              targetTemplate: targetTemplate
               target: target
             status: status
           required:
@@ -19374,18 +19450,20 @@ components:
             - null
             version: version
             properties:
-            - pattern: pattern
-              source: source
-              target: target
-            - pattern: pattern
-              source: source
-              target: target
+            - null
+            - null
             tags:
-            - pattern: pattern
+            - keyPattern: keyPattern
+              kind: value
+              pattern: pattern
               source: source
+              targetTemplate: targetTemplate
               target: target
-            - pattern: pattern
+            - keyPattern: keyPattern
+              kind: value
+              pattern: pattern
               source: source
+              targetTemplate: targetTemplate
               target: target
             status: status
         identifier: identifier

@@ -159,6 +159,44 @@ func (src Chart) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src Chart) MarshalYAML() (interface{}, error) {
+	if src.BarChart != nil {
+		return src.BarChart, nil
+	}
+
+	if src.GaugeChart != nil {
+		return src.GaugeChart, nil
+	}
+
+	if src.PieChart != nil {
+		return src.PieChart, nil
+	}
+
+	if src.StatChart != nil {
+		return src.StatChart, nil
+	}
+
+	if src.TimeSeriesChart != nil {
+		return src.TimeSeriesChart, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *Chart) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *Chart) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

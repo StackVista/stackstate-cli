@@ -87,6 +87,32 @@ func (src TimelineSummaryRequestArguments) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src TimelineSummaryRequestArguments) MarshalYAML() (interface{}, error) {
+	if src.ComponentViewArguments != nil {
+		return src.ComponentViewArguments, nil
+	}
+
+	if src.QueryViewArguments != nil {
+		return src.QueryViewArguments, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *TimelineSummaryRequestArguments) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *TimelineSummaryRequestArguments) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

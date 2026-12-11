@@ -93,6 +93,32 @@ func (src PromSampleInner) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src PromSampleInner) MarshalYAML() (interface{}, error) {
+	if src.Float32 != nil {
+		return src.Float32, nil
+	}
+
+	if src.String != nil {
+		return src.String, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *PromSampleInner) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *PromSampleInner) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

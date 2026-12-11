@@ -303,6 +303,68 @@ func (src OtelValue) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src OtelValue) MarshalYAML() (interface{}, error) {
+	if src.OtelBoolValue != nil {
+		return src.OtelBoolValue, nil
+	}
+
+	if src.OtelBytesValue != nil {
+		return src.OtelBytesValue, nil
+	}
+
+	if src.OtelDurationValue != nil {
+		return src.OtelDurationValue, nil
+	}
+
+	if src.OtelEmptyValue != nil {
+		return src.OtelEmptyValue, nil
+	}
+
+	if src.OtelFloat64Value != nil {
+		return src.OtelFloat64Value, nil
+	}
+
+	if src.OtelHistogramValue != nil {
+		return src.OtelHistogramValue, nil
+	}
+
+	if src.OtelInt64Value != nil {
+		return src.OtelInt64Value, nil
+	}
+
+	if src.OtelNonFiniteFloat64Value != nil {
+		return src.OtelNonFiniteFloat64Value, nil
+	}
+
+	if src.OtelStructuredValue != nil {
+		return src.OtelStructuredValue, nil
+	}
+
+	if src.OtelTextValue != nil {
+		return src.OtelTextValue, nil
+	}
+
+	if src.OtelTimestampValue != nil {
+		return src.OtelTimestampValue, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *OtelValue) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *OtelValue) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

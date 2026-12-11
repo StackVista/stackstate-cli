@@ -87,6 +87,32 @@ func (src MonitorCheckStatusSilencingRule) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src MonitorCheckStatusSilencingRule) MarshalYAML() (interface{}, error) {
+	if src.MonitorCheckStatusConfiguredSilencingRule != nil {
+		return src.MonitorCheckStatusConfiguredSilencingRule, nil
+	}
+
+	if src.MonitorCheckStatusExternalSilencingRule != nil {
+		return src.MonitorCheckStatusExternalSilencingRule, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *MonitorCheckStatusSilencingRule) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *MonitorCheckStatusSilencingRule) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

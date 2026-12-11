@@ -159,6 +159,44 @@ func (src OverviewPageResponse) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src OverviewPageResponse) MarshalYAML() (interface{}, error) {
+	if src.OverviewDataUnavailable != nil {
+		return src.OverviewDataUnavailable, nil
+	}
+
+	if src.OverviewFetchTimeout != nil {
+		return src.OverviewFetchTimeout, nil
+	}
+
+	if src.OverviewPageResult != nil {
+		return src.OverviewPageResult, nil
+	}
+
+	if src.OverviewTooManyActiveQueries != nil {
+		return src.OverviewTooManyActiveQueries, nil
+	}
+
+	if src.OverviewTopologySizeOverflow != nil {
+		return src.OverviewTopologySizeOverflow, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *OverviewPageResponse) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *OverviewPageResponse) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

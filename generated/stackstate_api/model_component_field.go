@@ -303,6 +303,68 @@ func (src ComponentField) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src ComponentField) MarshalYAML() (interface{}, error) {
+	if src.ComponentLinkField != nil {
+		return src.ComponentLinkField, nil
+	}
+
+	if src.DurationField != nil {
+		return src.DurationField, nil
+	}
+
+	if src.ErrorField != nil {
+		return src.ErrorField, nil
+	}
+
+	if src.HealthField != nil {
+		return src.HealthField, nil
+	}
+
+	if src.LinkField != nil {
+		return src.LinkField, nil
+	}
+
+	if src.MapField != nil {
+		return src.MapField, nil
+	}
+
+	if src.MetricField != nil {
+		return src.MetricField, nil
+	}
+
+	if src.NumericField != nil {
+		return src.NumericField, nil
+	}
+
+	if src.RatioField != nil {
+		return src.RatioField, nil
+	}
+
+	if src.TagField != nil {
+		return src.TagField, nil
+	}
+
+	if src.TextField != nil {
+		return src.TextField, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *ComponentField) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *ComponentField) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

@@ -395,6 +395,7 @@ docs/OtelComponentMappingOutput.md
 docs/OtelComponentMappingRank.md
 docs/OtelDurationValue.md
 docs/OtelEmptyValue.md
+docs/OtelEntriesMapping.md
 docs/OtelFloat64Value.md
 docs/OtelHistogramBucket.md
 docs/OtelHistogramValue.md
@@ -462,6 +463,7 @@ docs/OtelTagMapping.md
 docs/OtelTextValue.md
 docs/OtelTimestampValue.md
 docs/OtelValue.md
+docs/OtelValueMapping.md
 docs/OtelValueType.md
 docs/OtelVariableMapping.md
 docs/OverviewApi.md
@@ -1071,6 +1073,7 @@ model_otel_component_mapping_output.go
 model_otel_component_mapping_rank.go
 model_otel_duration_value.go
 model_otel_empty_value.go
+model_otel_entries_mapping.go
 model_otel_float64_value.go
 model_otel_histogram_bucket.go
 model_otel_histogram_value.go
@@ -1136,6 +1139,7 @@ model_otel_tag_mapping.go
 model_otel_text_value.go
 model_otel_timestamp_value.go
 model_otel_value.go
+model_otel_value_mapping.go
 model_otel_value_type.go
 model_otel_variable_mapping.go
 model_overview_column_definition.go

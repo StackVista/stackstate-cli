@@ -111,6 +111,32 @@ func (src PromBatchResult) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src PromBatchResult) MarshalYAML() (interface{}, error) {
+	if src.PromBatchError != nil {
+		return src.PromBatchError, nil
+	}
+
+	if src.PromBatchSuccess != nil {
+		return src.PromBatchSuccess, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *PromBatchResult) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *PromBatchResult) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
