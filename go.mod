@@ -4,6 +4,7 @@ go 1.27.5
 
 require (
 	github.com/alecthomas/chroma v0.10.0
+	github.com/alecthomas/chroma/v3 v3.1.0
 	github.com/blang/semver/v4 v4.0.0
 	github.com/gookit/color v1.6.3
 	github.com/jedib0t/go-pretty/v6 v6.9.4
