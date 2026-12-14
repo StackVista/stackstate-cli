@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -19,6 +19,18 @@ import (
 type ComponentQuery struct {
 	// Set of key/value pairs providing extra contextual information. Keys are unique.
 	ResourceAttributes map[string]string `json:"resourceAttributes" yaml:"resourceAttributes"`
+	// Set of key/value pairs providing extra contextual information. Keys are unique.
+	SpanAttributes *map[string]string `json:"spanAttributes,omitempty" yaml:"spanAttributes,omitempty"`
+	// A description of the span's operation. For example, the name can be a qualified method name or a file name and a line number where the operation is called
+	SpanName   *string         `json:"spanName,omitempty" yaml:"spanName,omitempty"`
+	SpanKind   *SpanKind       `json:"spanKind,omitempty" yaml:"spanKind,omitempty"`
+	StatusCode *SpanStatusCode `json:"statusCode,omitempty" yaml:"statusCode,omitempty"`
+	// Human readable message for the status
+	StatusMessage *string `json:"statusMessage,omitempty" yaml:"statusMessage,omitempty"`
+	// The name of the instrumentation scope for the span https://opentelemetry.io/docs/specs/otel/glossary/#instrumentation-scope
+	ScopeName *string `json:"scopeName,omitempty" yaml:"scopeName,omitempty"`
+	// The version for the instrumentation scope for the span https://opentelemetry.io/docs/specs/otel/glossary/#instrumentation-scope
+	ScopeVersion *string `json:"scopeVersion,omitempty" yaml:"scopeVersion,omitempty"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
 	Instant *int32 `json:"instant,omitempty" yaml:"instant,omitempty"`
 }
@@ -65,6 +77,230 @@ func (o *ComponentQuery) SetResourceAttributes(v map[string]string) {
 	o.ResourceAttributes = v
 }
 
+// GetSpanAttributes returns the SpanAttributes field value if set, zero value otherwise.
+func (o *ComponentQuery) GetSpanAttributes() map[string]string {
+	if o == nil || o.SpanAttributes == nil {
+		var ret map[string]string
+		return ret
+	}
+	return *o.SpanAttributes
+}
+
+// GetSpanAttributesOk returns a tuple with the SpanAttributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComponentQuery) GetSpanAttributesOk() (*map[string]string, bool) {
+	if o == nil || o.SpanAttributes == nil {
+		return nil, false
+	}
+	return o.SpanAttributes, true
+}
+
+// HasSpanAttributes returns a boolean if a field has been set.
+func (o *ComponentQuery) HasSpanAttributes() bool {
+	if o != nil && o.SpanAttributes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSpanAttributes gets a reference to the given map[string]string and assigns it to the SpanAttributes field.
+func (o *ComponentQuery) SetSpanAttributes(v map[string]string) {
+	o.SpanAttributes = &v
+}
+
+// GetSpanName returns the SpanName field value if set, zero value otherwise.
+func (o *ComponentQuery) GetSpanName() string {
+	if o == nil || o.SpanName == nil {
+		var ret string
+		return ret
+	}
+	return *o.SpanName
+}
+
+// GetSpanNameOk returns a tuple with the SpanName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComponentQuery) GetSpanNameOk() (*string, bool) {
+	if o == nil || o.SpanName == nil {
+		return nil, false
+	}
+	return o.SpanName, true
+}
+
+// HasSpanName returns a boolean if a field has been set.
+func (o *ComponentQuery) HasSpanName() bool {
+	if o != nil && o.SpanName != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSpanName gets a reference to the given string and assigns it to the SpanName field.
+func (o *ComponentQuery) SetSpanName(v string) {
+	o.SpanName = &v
+}
+
+// GetSpanKind returns the SpanKind field value if set, zero value otherwise.
+func (o *ComponentQuery) GetSpanKind() SpanKind {
+	if o == nil || o.SpanKind == nil {
+		var ret SpanKind
+		return ret
+	}
+	return *o.SpanKind
+}
+
+// GetSpanKindOk returns a tuple with the SpanKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComponentQuery) GetSpanKindOk() (*SpanKind, bool) {
+	if o == nil || o.SpanKind == nil {
+		return nil, false
+	}
+	return o.SpanKind, true
+}
+
+// HasSpanKind returns a boolean if a field has been set.
+func (o *ComponentQuery) HasSpanKind() bool {
+	if o != nil && o.SpanKind != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSpanKind gets a reference to the given SpanKind and assigns it to the SpanKind field.
+func (o *ComponentQuery) SetSpanKind(v SpanKind) {
+	o.SpanKind = &v
+}
+
+// GetStatusCode returns the StatusCode field value if set, zero value otherwise.
+func (o *ComponentQuery) GetStatusCode() SpanStatusCode {
+	if o == nil || o.StatusCode == nil {
+		var ret SpanStatusCode
+		return ret
+	}
+	return *o.StatusCode
+}
+
+// GetStatusCodeOk returns a tuple with the StatusCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComponentQuery) GetStatusCodeOk() (*SpanStatusCode, bool) {
+	if o == nil || o.StatusCode == nil {
+		return nil, false
+	}
+	return o.StatusCode, true
+}
+
+// HasStatusCode returns a boolean if a field has been set.
+func (o *ComponentQuery) HasStatusCode() bool {
+	if o != nil && o.StatusCode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatusCode gets a reference to the given SpanStatusCode and assigns it to the StatusCode field.
+func (o *ComponentQuery) SetStatusCode(v SpanStatusCode) {
+	o.StatusCode = &v
+}
+
+// GetStatusMessage returns the StatusMessage field value if set, zero value otherwise.
+func (o *ComponentQuery) GetStatusMessage() string {
+	if o == nil || o.StatusMessage == nil {
+		var ret string
+		return ret
+	}
+	return *o.StatusMessage
+}
+
+// GetStatusMessageOk returns a tuple with the StatusMessage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComponentQuery) GetStatusMessageOk() (*string, bool) {
+	if o == nil || o.StatusMessage == nil {
+		return nil, false
+	}
+	return o.StatusMessage, true
+}
+
+// HasStatusMessage returns a boolean if a field has been set.
+func (o *ComponentQuery) HasStatusMessage() bool {
+	if o != nil && o.StatusMessage != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatusMessage gets a reference to the given string and assigns it to the StatusMessage field.
+func (o *ComponentQuery) SetStatusMessage(v string) {
+	o.StatusMessage = &v
+}
+
+// GetScopeName returns the ScopeName field value if set, zero value otherwise.
+func (o *ComponentQuery) GetScopeName() string {
+	if o == nil || o.ScopeName == nil {
+		var ret string
+		return ret
+	}
+	return *o.ScopeName
+}
+
+// GetScopeNameOk returns a tuple with the ScopeName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComponentQuery) GetScopeNameOk() (*string, bool) {
+	if o == nil || o.ScopeName == nil {
+		return nil, false
+	}
+	return o.ScopeName, true
+}
+
+// HasScopeName returns a boolean if a field has been set.
+func (o *ComponentQuery) HasScopeName() bool {
+	if o != nil && o.ScopeName != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetScopeName gets a reference to the given string and assigns it to the ScopeName field.
+func (o *ComponentQuery) SetScopeName(v string) {
+	o.ScopeName = &v
+}
+
+// GetScopeVersion returns the ScopeVersion field value if set, zero value otherwise.
+func (o *ComponentQuery) GetScopeVersion() string {
+	if o == nil || o.ScopeVersion == nil {
+		var ret string
+		return ret
+	}
+	return *o.ScopeVersion
+}
+
+// GetScopeVersionOk returns a tuple with the ScopeVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComponentQuery) GetScopeVersionOk() (*string, bool) {
+	if o == nil || o.ScopeVersion == nil {
+		return nil, false
+	}
+	return o.ScopeVersion, true
+}
+
+// HasScopeVersion returns a boolean if a field has been set.
+func (o *ComponentQuery) HasScopeVersion() bool {
+	if o != nil && o.ScopeVersion != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetScopeVersion gets a reference to the given string and assigns it to the ScopeVersion field.
+func (o *ComponentQuery) SetScopeVersion(v string) {
+	o.ScopeVersion = &v
+}
+
 // GetInstant returns the Instant field value if set, zero value otherwise.
 func (o *ComponentQuery) GetInstant() int32 {
 	if o == nil || o.Instant == nil {
@@ -101,6 +337,27 @@ func (o ComponentQuery) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["resourceAttributes"] = o.ResourceAttributes
+	}
+	if o.SpanAttributes != nil {
+		toSerialize["spanAttributes"] = o.SpanAttributes
+	}
+	if o.SpanName != nil {
+		toSerialize["spanName"] = o.SpanName
+	}
+	if o.SpanKind != nil {
+		toSerialize["spanKind"] = o.SpanKind
+	}
+	if o.StatusCode != nil {
+		toSerialize["statusCode"] = o.StatusCode
+	}
+	if o.StatusMessage != nil {
+		toSerialize["statusMessage"] = o.StatusMessage
+	}
+	if o.ScopeName != nil {
+		toSerialize["scopeName"] = o.ScopeName
+	}
+	if o.ScopeVersion != nil {
+		toSerialize["scopeVersion"] = o.ScopeVersion
 	}
 	if o.Instant != nil {
 		toSerialize["instant"] = o.Instant

@@ -24,6 +24,8 @@ openapi-generator-cli generate -i "$OPENAPIPATH/spec/openapi.yaml" -g go  -c sta
 rm "${OUTPUT_DIR}"/go.mod
 rm "${OUTPUT_DIR}"/go.sum
 
+./scripts/fix_generated_code.sh "${OUTPUT_DIR}"
+
 # format code and clear unused imports
 goimports -w $OUTPUT_DIR
 

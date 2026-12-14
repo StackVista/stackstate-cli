@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **LastUpdateTimestamp** | Pointer to **int64** |  | [optional] [readonly] 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**Token** | **string** |  | 
+**Token** | **string** | The token value. Returned only on generation. | 
 
 ## Methods
 

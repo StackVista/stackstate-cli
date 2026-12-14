@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Metadata** | [**OverviewMetadata**](OverviewMetadata.md) |  | 
 **Data** | [**[]OverviewRow**](OverviewRow.md) |  | 
 **Pagination** | [**PaginationResponse**](PaginationResponse.md) |  | 
+**ServedTopologyTime** | Pointer to **int32** | The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request. | [optional] 
 
 ## Methods
 
@@ -107,6 +108,31 @@ and a boolean to check if the value has been set.
 
 SetPagination sets Pagination field to given value.
 
+
+### GetServedTopologyTime
+
+`func (o *OverviewPageResult) GetServedTopologyTime() int32`
+
+GetServedTopologyTime returns the ServedTopologyTime field if non-nil, zero value otherwise.
+
+### GetServedTopologyTimeOk
+
+`func (o *OverviewPageResult) GetServedTopologyTimeOk() (*int32, bool)`
+
+GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServedTopologyTime
+
+`func (o *OverviewPageResult) SetServedTopologyTime(v int32)`
+
+SetServedTopologyTime sets ServedTopologyTime field to given value.
+
+### HasServedTopologyTime
+
+`func (o *OverviewPageResult) HasServedTopologyTime() bool`
+
+HasServedTopologyTime returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

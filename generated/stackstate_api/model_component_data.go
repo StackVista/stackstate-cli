@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -27,6 +27,7 @@ type ComponentData struct {
 	LayerName           *string           `json:"layerName,omitempty" yaml:"layerName,omitempty"`
 	DomainName          *string           `json:"domainName,omitempty" yaml:"domainName,omitempty"`
 	Health              *HealthStateValue `json:"health,omitempty" yaml:"health,omitempty"`
+	Silencing           *SilencingState   `json:"silencing,omitempty" yaml:"silencing,omitempty"`
 	LastUpdateTimestamp *int64            `json:"lastUpdateTimestamp,omitempty" yaml:"lastUpdateTimestamp,omitempty"`
 }
 
@@ -346,6 +347,38 @@ func (o *ComponentData) SetHealth(v HealthStateValue) {
 	o.Health = &v
 }
 
+// GetSilencing returns the Silencing field value if set, zero value otherwise.
+func (o *ComponentData) GetSilencing() SilencingState {
+	if o == nil || o.Silencing == nil {
+		var ret SilencingState
+		return ret
+	}
+	return *o.Silencing
+}
+
+// GetSilencingOk returns a tuple with the Silencing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComponentData) GetSilencingOk() (*SilencingState, bool) {
+	if o == nil || o.Silencing == nil {
+		return nil, false
+	}
+	return o.Silencing, true
+}
+
+// HasSilencing returns a boolean if a field has been set.
+func (o *ComponentData) HasSilencing() bool {
+	if o != nil && o.Silencing != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSilencing gets a reference to the given SilencingState and assigns it to the Silencing field.
+func (o *ComponentData) SetSilencing(v SilencingState) {
+	o.Silencing = &v
+}
+
 // GetLastUpdateTimestamp returns the LastUpdateTimestamp field value if set, zero value otherwise.
 func (o *ComponentData) GetLastUpdateTimestamp() int64 {
 	if o == nil || o.LastUpdateTimestamp == nil {
@@ -409,6 +442,9 @@ func (o ComponentData) MarshalJSON() ([]byte, error) {
 	}
 	if o.Health != nil {
 		toSerialize["health"] = o.Health
+	}
+	if o.Silencing != nil {
+		toSerialize["silencing"] = o.Silencing
 	}
 	if o.LastUpdateTimestamp != nil {
 		toSerialize["lastUpdateTimestamp"] = o.LastUpdateTimestamp

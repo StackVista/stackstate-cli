@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -17,27 +17,33 @@ import (
 
 // MonitorCheckStatus struct for MonitorCheckStatus
 type MonitorCheckStatus struct {
-	Id                   int64                       `json:"id" yaml:"id"`
-	Identifier           string                      `json:"identifier" yaml:"identifier"`
-	Message              string                      `json:"message" yaml:"message"`
-	Reason               *string                     `json:"reason,omitempty" yaml:"reason,omitempty"`
-	Health               HealthStateValue            `json:"health" yaml:"health"`
-	TriggeredTimestamp   int32                       `json:"triggeredTimestamp" yaml:"triggeredTimestamp"`
-	Metrics              []MonitorCheckStatusMetric  `json:"metrics" yaml:"metrics"`
-	Component            MonitorCheckStatusComponent `json:"component" yaml:"component"`
-	MonitorId            MonitorReferenceId          `json:"monitorId" yaml:"monitorId"`
-	MonitorName          string                      `json:"monitorName" yaml:"monitorName"`
-	MonitorDescription   *string                     `json:"monitorDescription,omitempty" yaml:"monitorDescription,omitempty"`
-	TroubleshootingSteps *string                     `json:"troubleshootingSteps,omitempty" yaml:"troubleshootingSteps,omitempty"`
-	TopologyTime         int32                       `json:"topologyTime" yaml:"topologyTime"`
-	Dummy                bool                        `json:"dummy" yaml:"dummy"`
+	Id                 int64                       `json:"id" yaml:"id"`
+	Identifier         string                      `json:"identifier" yaml:"identifier"`
+	Message            string                      `json:"message" yaml:"message"`
+	Reason             *string                     `json:"reason,omitempty" yaml:"reason,omitempty"`
+	Health             HealthStateValue            `json:"health" yaml:"health"`
+	TriggeredTimestamp int32                       `json:"triggeredTimestamp" yaml:"triggeredTimestamp"`
+	Metrics            []MonitorCheckStatusMetric  `json:"metrics" yaml:"metrics"`
+	Component          MonitorCheckStatusComponent `json:"component" yaml:"component"`
+	MonitorId          MonitorReferenceId          `json:"monitorId" yaml:"monitorId"`
+	// The check state id within the monitor's output.
+	CheckStateId string `json:"checkStateId" yaml:"checkStateId"`
+	// The sub-stream identifier (present for ExternalMonitors only).
+	SubStream            *string                           `json:"subStream,omitempty" yaml:"subStream,omitempty"`
+	MonitorName          string                            `json:"monitorName" yaml:"monitorName"`
+	MonitorDescription   *string                           `json:"monitorDescription,omitempty" yaml:"monitorDescription,omitempty"`
+	TroubleshootingSteps *string                           `json:"troubleshootingSteps,omitempty" yaml:"troubleshootingSteps,omitempty"`
+	TopologyTime         int32                             `json:"topologyTime" yaml:"topologyTime"`
+	Dummy                bool                              `json:"dummy" yaml:"dummy"`
+	Silenced             []SyncedSilencing                 `json:"silenced" yaml:"silenced"`
+	SilencingRules       []MonitorCheckStatusSilencingRule `json:"silencingRules" yaml:"silencingRules"`
 }
 
 // NewMonitorCheckStatus instantiates a new MonitorCheckStatus object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorCheckStatus(id int64, identifier string, message string, health HealthStateValue, triggeredTimestamp int32, metrics []MonitorCheckStatusMetric, component MonitorCheckStatusComponent, monitorId MonitorReferenceId, monitorName string, topologyTime int32, dummy bool) *MonitorCheckStatus {
+func NewMonitorCheckStatus(id int64, identifier string, message string, health HealthStateValue, triggeredTimestamp int32, metrics []MonitorCheckStatusMetric, component MonitorCheckStatusComponent, monitorId MonitorReferenceId, checkStateId string, monitorName string, topologyTime int32, dummy bool, silenced []SyncedSilencing, silencingRules []MonitorCheckStatusSilencingRule) *MonitorCheckStatus {
 	this := MonitorCheckStatus{}
 	this.Id = id
 	this.Identifier = identifier
@@ -47,9 +53,12 @@ func NewMonitorCheckStatus(id int64, identifier string, message string, health H
 	this.Metrics = metrics
 	this.Component = component
 	this.MonitorId = monitorId
+	this.CheckStateId = checkStateId
 	this.MonitorName = monitorName
 	this.TopologyTime = topologyTime
 	this.Dummy = dummy
+	this.Silenced = silenced
+	this.SilencingRules = silencingRules
 	return &this
 }
 
@@ -285,6 +294,62 @@ func (o *MonitorCheckStatus) SetMonitorId(v MonitorReferenceId) {
 	o.MonitorId = v
 }
 
+// GetCheckStateId returns the CheckStateId field value
+func (o *MonitorCheckStatus) GetCheckStateId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CheckStateId
+}
+
+// GetCheckStateIdOk returns a tuple with the CheckStateId field value
+// and a boolean to check if the value has been set.
+func (o *MonitorCheckStatus) GetCheckStateIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CheckStateId, true
+}
+
+// SetCheckStateId sets field value
+func (o *MonitorCheckStatus) SetCheckStateId(v string) {
+	o.CheckStateId = v
+}
+
+// GetSubStream returns the SubStream field value if set, zero value otherwise.
+func (o *MonitorCheckStatus) GetSubStream() string {
+	if o == nil || o.SubStream == nil {
+		var ret string
+		return ret
+	}
+	return *o.SubStream
+}
+
+// GetSubStreamOk returns a tuple with the SubStream field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MonitorCheckStatus) GetSubStreamOk() (*string, bool) {
+	if o == nil || o.SubStream == nil {
+		return nil, false
+	}
+	return o.SubStream, true
+}
+
+// HasSubStream returns a boolean if a field has been set.
+func (o *MonitorCheckStatus) HasSubStream() bool {
+	if o != nil && o.SubStream != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSubStream gets a reference to the given string and assigns it to the SubStream field.
+func (o *MonitorCheckStatus) SetSubStream(v string) {
+	o.SubStream = &v
+}
+
 // GetMonitorName returns the MonitorName field value
 func (o *MonitorCheckStatus) GetMonitorName() string {
 	if o == nil {
@@ -421,6 +486,54 @@ func (o *MonitorCheckStatus) SetDummy(v bool) {
 	o.Dummy = v
 }
 
+// GetSilenced returns the Silenced field value
+func (o *MonitorCheckStatus) GetSilenced() []SyncedSilencing {
+	if o == nil {
+		var ret []SyncedSilencing
+		return ret
+	}
+
+	return o.Silenced
+}
+
+// GetSilencedOk returns a tuple with the Silenced field value
+// and a boolean to check if the value has been set.
+func (o *MonitorCheckStatus) GetSilencedOk() ([]SyncedSilencing, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Silenced, true
+}
+
+// SetSilenced sets field value
+func (o *MonitorCheckStatus) SetSilenced(v []SyncedSilencing) {
+	o.Silenced = v
+}
+
+// GetSilencingRules returns the SilencingRules field value
+func (o *MonitorCheckStatus) GetSilencingRules() []MonitorCheckStatusSilencingRule {
+	if o == nil {
+		var ret []MonitorCheckStatusSilencingRule
+		return ret
+	}
+
+	return o.SilencingRules
+}
+
+// GetSilencingRulesOk returns a tuple with the SilencingRules field value
+// and a boolean to check if the value has been set.
+func (o *MonitorCheckStatus) GetSilencingRulesOk() ([]MonitorCheckStatusSilencingRule, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SilencingRules, true
+}
+
+// SetSilencingRules sets field value
+func (o *MonitorCheckStatus) SetSilencingRules(v []MonitorCheckStatusSilencingRule) {
+	o.SilencingRules = v
+}
+
 func (o MonitorCheckStatus) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -451,6 +564,12 @@ func (o MonitorCheckStatus) MarshalJSON() ([]byte, error) {
 		toSerialize["monitorId"] = o.MonitorId
 	}
 	if true {
+		toSerialize["checkStateId"] = o.CheckStateId
+	}
+	if o.SubStream != nil {
+		toSerialize["subStream"] = o.SubStream
+	}
+	if true {
 		toSerialize["monitorName"] = o.MonitorName
 	}
 	if o.MonitorDescription != nil {
@@ -464,6 +583,12 @@ func (o MonitorCheckStatus) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["dummy"] = o.Dummy
+	}
+	if true {
+		toSerialize["silenced"] = o.Silenced
+	}
+	if true {
+		toSerialize["silencingRules"] = o.SilencingRules
 	}
 	return json.Marshal(toSerialize)
 }

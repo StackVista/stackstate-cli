@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Type** | **string** | Discriminator field | 
 **ViewSnapshotResponse** | **map[string]interface{}** | The query result or error response. This is opaque at the API level but contains one of the following DTO types: - ViewSnapshot (success) - ViewSnapshotFetchTimeout (error) - ViewSnapshotTooManyActiveQueries (error) - ViewSnapshotTopologySizeOverflow (error) - ViewSnapshotDataUnavailable (error) Use the _type field to discriminate between types.  | 
 **ViewId** | Pointer to **int64** | View identifier that was provided in the ViewSnapshotRequest. Preserved for compatibility when this API got moved to OpenAPI. Not used for any processing. | [optional] 
+**ServedTopologyTime** | Pointer to **int32** | The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request. | [optional] 
 
 ## Methods
 
@@ -91,6 +92,31 @@ SetViewId sets ViewId field to given value.
 `func (o *QuerySnapshotResult) HasViewId() bool`
 
 HasViewId returns a boolean if a field has been set.
+
+### GetServedTopologyTime
+
+`func (o *QuerySnapshotResult) GetServedTopologyTime() int32`
+
+GetServedTopologyTime returns the ServedTopologyTime field if non-nil, zero value otherwise.
+
+### GetServedTopologyTimeOk
+
+`func (o *QuerySnapshotResult) GetServedTopologyTimeOk() (*int32, bool)`
+
+GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServedTopologyTime
+
+`func (o *QuerySnapshotResult) SetServedTopologyTime(v int32)`
+
+SetServedTopologyTime sets ServedTopologyTime field to given value.
+
+### HasServedTopologyTime
+
+`func (o *QuerySnapshotResult) HasServedTopologyTime() bool`
+
+HasServedTopologyTime returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

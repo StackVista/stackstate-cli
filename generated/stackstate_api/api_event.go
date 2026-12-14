@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -117,6 +117,8 @@ type ApiGetEventRequest struct {
 	eventId             string
 	startTimestampMs    *int32
 	endTimestampMs      *int32
+	xStsTimeMode        *string
+	xStsClientTime      *int64
 	playHeadTimestampMs *int32
 }
 
@@ -127,6 +129,18 @@ func (r ApiGetEventRequest) StartTimestampMs(startTimestampMs int32) ApiGetEvent
 
 func (r ApiGetEventRequest) EndTimestampMs(endTimestampMs int32) ApiGetEventRequest {
 	r.endTimestampMs = &endTimestampMs
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiGetEventRequest) XStsTimeMode(xStsTimeMode string) ApiGetEventRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiGetEventRequest) XStsClientTime(xStsClientTime int64) ApiGetEventRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -206,6 +220,12 @@ func (a *EventApiService) GetEventExecute(r ApiGetEventRequest) (*TopologyEvent,
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
 	}
 	if r.ctx != nil {
 		// API Key Authentication
@@ -322,6 +342,8 @@ type ApiGetEventSourcesRequest struct {
 	endTimestampMs             *int32
 	topologyQuery              *string
 	limit                      *int32
+	xStsTimeMode               *string
+	xStsClientTime             *int64
 	includeConnectedComponents *bool
 	playHeadTimestampMs        *int32
 	eventTypes                 *[]string
@@ -348,6 +370,18 @@ func (r ApiGetEventSourcesRequest) TopologyQuery(topologyQuery string) ApiGetEve
 
 func (r ApiGetEventSourcesRequest) Limit(limit int32) ApiGetEventSourcesRequest {
 	r.limit = &limit
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiGetEventSourcesRequest) XStsTimeMode(xStsTimeMode string) ApiGetEventSourcesRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiGetEventSourcesRequest) XStsClientTime(xStsClientTime int64) ApiGetEventSourcesRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -482,6 +516,12 @@ func (a *EventApiService) GetEventSourcesExecute(r ApiGetEventSourcesRequest) (*
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -587,6 +627,8 @@ type ApiGetEventTagsRequest struct {
 	endTimestampMs             *int32
 	topologyQuery              *string
 	limit                      *int32
+	xStsTimeMode               *string
+	xStsClientTime             *int64
 	includeConnectedComponents *bool
 	playHeadTimestampMs        *int32
 	eventTypes                 *[]string
@@ -613,6 +655,18 @@ func (r ApiGetEventTagsRequest) TopologyQuery(topologyQuery string) ApiGetEventT
 
 func (r ApiGetEventTagsRequest) Limit(limit int32) ApiGetEventTagsRequest {
 	r.limit = &limit
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiGetEventTagsRequest) XStsTimeMode(xStsTimeMode string) ApiGetEventTagsRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiGetEventTagsRequest) XStsClientTime(xStsClientTime int64) ApiGetEventTagsRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -747,6 +801,12 @@ func (a *EventApiService) GetEventTagsExecute(r ApiGetEventTagsRequest) (*String
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -852,6 +912,8 @@ type ApiGetEventTypesRequest struct {
 	endTimestampMs             *int32
 	topologyQuery              *string
 	limit                      *int32
+	xStsTimeMode               *string
+	xStsClientTime             *int64
 	includeConnectedComponents *bool
 	playHeadTimestampMs        *int32
 	eventTypes                 *[]string
@@ -878,6 +940,18 @@ func (r ApiGetEventTypesRequest) TopologyQuery(topologyQuery string) ApiGetEvent
 
 func (r ApiGetEventTypesRequest) Limit(limit int32) ApiGetEventTypesRequest {
 	r.limit = &limit
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiGetEventTypesRequest) XStsTimeMode(xStsTimeMode string) ApiGetEventTypesRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiGetEventTypesRequest) XStsClientTime(xStsClientTime int64) ApiGetEventTypesRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -1012,6 +1086,12 @@ func (a *EventApiService) GetEventTypesExecute(r ApiGetEventTypesRequest) (*Stri
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1114,10 +1194,24 @@ type ApiGetEventsRequest struct {
 	ctx              context.Context
 	ApiService       EventApi
 	eventListRequest *EventListRequest
+	xStsTimeMode     *string
+	xStsClientTime   *int64
 }
 
 func (r ApiGetEventsRequest) EventListRequest(eventListRequest EventListRequest) ApiGetEventsRequest {
 	r.eventListRequest = &eventListRequest
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiGetEventsRequest) XStsTimeMode(xStsTimeMode string) ApiGetEventsRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiGetEventsRequest) XStsClientTime(xStsClientTime int64) ApiGetEventsRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -1181,6 +1275,12 @@ func (a *EventApiService) GetEventsExecute(r ApiGetEventsRequest) (*EventItemsWi
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
 	}
 	// body params
 	localVarPostBody = r.eventListRequest
@@ -1286,10 +1386,24 @@ type ApiGetEventsHistogramRequest struct {
 	ctx                    context.Context
 	ApiService             EventApi
 	eventsHistogramRequest *EventsHistogramRequest
+	xStsTimeMode           *string
+	xStsClientTime         *int64
 }
 
 func (r ApiGetEventsHistogramRequest) EventsHistogramRequest(eventsHistogramRequest EventsHistogramRequest) ApiGetEventsHistogramRequest {
 	r.eventsHistogramRequest = &eventsHistogramRequest
+	return r
+}
+
+// The UI&#39;s timeframe mode. &#x60;live&#x60; answers with the latest topology the server has, and ignores the topology time in the request. &#x60;past&#x60; reads the topology exactly at the requested time, which is then required. Without the header the request is handled as before: an exact read when it has a topology time, the latest topology when it doesn&#39;t. Any other value is rejected with a 400.
+func (r ApiGetEventsHistogramRequest) XStsTimeMode(xStsTimeMode string) ApiGetEventsHistogramRequest {
+	r.xStsTimeMode = &xStsTimeMode
+	return r
+}
+
+// The client&#39;s clock in milliseconds since epoch when it sent the request. The server only uses it to report clock skew, and ignores it when it is not an integer.
+func (r ApiGetEventsHistogramRequest) XStsClientTime(xStsClientTime int64) ApiGetEventsHistogramRequest {
+	r.xStsClientTime = &xStsClientTime
 	return r
 }
 
@@ -1353,6 +1467,12 @@ func (a *EventApiService) GetEventsHistogramExecute(r ApiGetEventsHistogramReque
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xStsTimeMode != nil {
+		localVarHeaderParams["X-Sts-Time-Mode"] = parameterToString(*r.xStsTimeMode, "")
+	}
+	if r.xStsClientTime != nil {
+		localVarHeaderParams["X-Sts-Client-Time"] = parameterToString(*r.xStsClientTime, "")
 	}
 	// body params
 	localVarPostBody = r.eventsHistogramRequest
@@ -1500,6 +1620,8 @@ type GetEventCall struct {
 	PeventId             string
 	PstartTimestampMs    *int32
 	PendTimestampMs      *int32
+	PxStsTimeMode        *string
+	PxStsClientTime      *int64
 	PplayHeadTimestampMs *int32
 }
 
@@ -1516,6 +1638,8 @@ func (mock EventApiMock) GetEventExecute(r ApiGetEventRequest) (*TopologyEvent, 
 		PeventId:             r.eventId,
 		PstartTimestampMs:    r.startTimestampMs,
 		PendTimestampMs:      r.endTimestampMs,
+		PxStsTimeMode:        r.xStsTimeMode,
+		PxStsClientTime:      r.xStsClientTime,
 		PplayHeadTimestampMs: r.playHeadTimestampMs,
 	}
 	*mock.GetEventCalls = append(*mock.GetEventCalls, p)
@@ -1533,6 +1657,8 @@ type GetEventSourcesCall struct {
 	PendTimestampMs             *int32
 	PtopologyQuery              *string
 	Plimit                      *int32
+	PxStsTimeMode               *string
+	PxStsClientTime             *int64
 	PincludeConnectedComponents *bool
 	PplayHeadTimestampMs        *int32
 	PeventTypes                 *[]string
@@ -1555,6 +1681,8 @@ func (mock EventApiMock) GetEventSourcesExecute(r ApiGetEventSourcesRequest) (*S
 		PendTimestampMs:             r.endTimestampMs,
 		PtopologyQuery:              r.topologyQuery,
 		Plimit:                      r.limit,
+		PxStsTimeMode:               r.xStsTimeMode,
+		PxStsClientTime:             r.xStsClientTime,
 		PincludeConnectedComponents: r.includeConnectedComponents,
 		PplayHeadTimestampMs:        r.playHeadTimestampMs,
 		PeventTypes:                 r.eventTypes,
@@ -1578,6 +1706,8 @@ type GetEventTagsCall struct {
 	PendTimestampMs             *int32
 	PtopologyQuery              *string
 	Plimit                      *int32
+	PxStsTimeMode               *string
+	PxStsClientTime             *int64
 	PincludeConnectedComponents *bool
 	PplayHeadTimestampMs        *int32
 	PeventTypes                 *[]string
@@ -1600,6 +1730,8 @@ func (mock EventApiMock) GetEventTagsExecute(r ApiGetEventTagsRequest) (*StringI
 		PendTimestampMs:             r.endTimestampMs,
 		PtopologyQuery:              r.topologyQuery,
 		Plimit:                      r.limit,
+		PxStsTimeMode:               r.xStsTimeMode,
+		PxStsClientTime:             r.xStsClientTime,
 		PincludeConnectedComponents: r.includeConnectedComponents,
 		PplayHeadTimestampMs:        r.playHeadTimestampMs,
 		PeventTypes:                 r.eventTypes,
@@ -1623,6 +1755,8 @@ type GetEventTypesCall struct {
 	PendTimestampMs             *int32
 	PtopologyQuery              *string
 	Plimit                      *int32
+	PxStsTimeMode               *string
+	PxStsClientTime             *int64
 	PincludeConnectedComponents *bool
 	PplayHeadTimestampMs        *int32
 	PeventTypes                 *[]string
@@ -1645,6 +1779,8 @@ func (mock EventApiMock) GetEventTypesExecute(r ApiGetEventTypesRequest) (*Strin
 		PendTimestampMs:             r.endTimestampMs,
 		PtopologyQuery:              r.topologyQuery,
 		Plimit:                      r.limit,
+		PxStsTimeMode:               r.xStsTimeMode,
+		PxStsClientTime:             r.xStsClientTime,
 		PincludeConnectedComponents: r.includeConnectedComponents,
 		PplayHeadTimestampMs:        r.playHeadTimestampMs,
 		PeventTypes:                 r.eventTypes,
@@ -1665,6 +1801,8 @@ type GetEventsMockResponse struct {
 
 type GetEventsCall struct {
 	PeventListRequest *EventListRequest
+	PxStsTimeMode     *string
+	PxStsClientTime   *int64
 }
 
 func (mock EventApiMock) GetEvents(ctx context.Context) ApiGetEventsRequest {
@@ -1677,6 +1815,8 @@ func (mock EventApiMock) GetEvents(ctx context.Context) ApiGetEventsRequest {
 func (mock EventApiMock) GetEventsExecute(r ApiGetEventsRequest) (*EventItemsWithTotal, *http.Response, error) {
 	p := GetEventsCall{
 		PeventListRequest: r.eventListRequest,
+		PxStsTimeMode:     r.xStsTimeMode,
+		PxStsClientTime:   r.xStsClientTime,
 	}
 	*mock.GetEventsCalls = append(*mock.GetEventsCalls, p)
 	return &mock.GetEventsResponse.Result, mock.GetEventsResponse.Response, mock.GetEventsResponse.Error
@@ -1690,6 +1830,8 @@ type GetEventsHistogramMockResponse struct {
 
 type GetEventsHistogramCall struct {
 	PeventsHistogramRequest *EventsHistogramRequest
+	PxStsTimeMode           *string
+	PxStsClientTime         *int64
 }
 
 func (mock EventApiMock) GetEventsHistogram(ctx context.Context) ApiGetEventsHistogramRequest {
@@ -1702,6 +1844,8 @@ func (mock EventApiMock) GetEventsHistogram(ctx context.Context) ApiGetEventsHis
 func (mock EventApiMock) GetEventsHistogramExecute(r ApiGetEventsHistogramRequest) (*EventsHistogram, *http.Response, error) {
 	p := GetEventsHistogramCall{
 		PeventsHistogramRequest: r.eventsHistogramRequest,
+		PxStsTimeMode:           r.xStsTimeMode,
+		PxStsClientTime:         r.xStsClientTime,
 	}
 	*mock.GetEventsHistogramCalls = append(*mock.GetEventsHistogramCalls, p)
 	return &mock.GetEventsHistogramResponse.Result, mock.GetEventsHistogramResponse.Response, mock.GetEventsHistogramResponse.Error

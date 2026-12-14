@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -17,19 +17,23 @@ import (
 
 // TimelineSummary struct for TimelineSummary
 type TimelineSummary struct {
-	Buckets       []TimelineSummaryEventBucket  `json:"buckets" yaml:"buckets"`
-	HealthHistory []TimelineSummaryHealthChange `json:"healthHistory" yaml:"healthHistory"`
-	FromTime      int64                         `json:"fromTime" yaml:"fromTime"`
+	Buckets        []TimelineSummaryEventBucket  `json:"buckets" yaml:"buckets"`
+	HealthHistory  []TimelineSummaryHealthChange `json:"healthHistory" yaml:"healthHistory"`
+	MutedIntervals []MuteInterval                `json:"mutedIntervals" yaml:"mutedIntervals"`
+	FromTime       int64                         `json:"fromTime" yaml:"fromTime"`
+	// The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request.
+	ServedTopologyTime *int32 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
 }
 
 // NewTimelineSummary instantiates a new TimelineSummary object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimelineSummary(buckets []TimelineSummaryEventBucket, healthHistory []TimelineSummaryHealthChange, fromTime int64) *TimelineSummary {
+func NewTimelineSummary(buckets []TimelineSummaryEventBucket, healthHistory []TimelineSummaryHealthChange, mutedIntervals []MuteInterval, fromTime int64) *TimelineSummary {
 	this := TimelineSummary{}
 	this.Buckets = buckets
 	this.HealthHistory = healthHistory
+	this.MutedIntervals = mutedIntervals
 	this.FromTime = fromTime
 	return &this
 }
@@ -90,6 +94,30 @@ func (o *TimelineSummary) SetHealthHistory(v []TimelineSummaryHealthChange) {
 	o.HealthHistory = v
 }
 
+// GetMutedIntervals returns the MutedIntervals field value
+func (o *TimelineSummary) GetMutedIntervals() []MuteInterval {
+	if o == nil {
+		var ret []MuteInterval
+		return ret
+	}
+
+	return o.MutedIntervals
+}
+
+// GetMutedIntervalsOk returns a tuple with the MutedIntervals field value
+// and a boolean to check if the value has been set.
+func (o *TimelineSummary) GetMutedIntervalsOk() ([]MuteInterval, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MutedIntervals, true
+}
+
+// SetMutedIntervals sets field value
+func (o *TimelineSummary) SetMutedIntervals(v []MuteInterval) {
+	o.MutedIntervals = v
+}
+
 // GetFromTime returns the FromTime field value
 func (o *TimelineSummary) GetFromTime() int64 {
 	if o == nil {
@@ -114,6 +142,38 @@ func (o *TimelineSummary) SetFromTime(v int64) {
 	o.FromTime = v
 }
 
+// GetServedTopologyTime returns the ServedTopologyTime field value if set, zero value otherwise.
+func (o *TimelineSummary) GetServedTopologyTime() int32 {
+	if o == nil || o.ServedTopologyTime == nil {
+		var ret int32
+		return ret
+	}
+	return *o.ServedTopologyTime
+}
+
+// GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TimelineSummary) GetServedTopologyTimeOk() (*int32, bool) {
+	if o == nil || o.ServedTopologyTime == nil {
+		return nil, false
+	}
+	return o.ServedTopologyTime, true
+}
+
+// HasServedTopologyTime returns a boolean if a field has been set.
+func (o *TimelineSummary) HasServedTopologyTime() bool {
+	if o != nil && o.ServedTopologyTime != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetServedTopologyTime gets a reference to the given int32 and assigns it to the ServedTopologyTime field.
+func (o *TimelineSummary) SetServedTopologyTime(v int32) {
+	o.ServedTopologyTime = &v
+}
+
 func (o TimelineSummary) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -123,7 +183,13 @@ func (o TimelineSummary) MarshalJSON() ([]byte, error) {
 		toSerialize["healthHistory"] = o.HealthHistory
 	}
 	if true {
+		toSerialize["mutedIntervals"] = o.MutedIntervals
+	}
+	if true {
 		toSerialize["fromTime"] = o.FromTime
+	}
+	if o.ServedTopologyTime != nil {
+		toSerialize["servedTopologyTime"] = o.ServedTopologyTime
 	}
 	return json.Marshal(toSerialize)
 }
