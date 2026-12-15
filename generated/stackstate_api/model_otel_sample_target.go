@@ -23,7 +23,7 @@ type OtelSampleTarget struct {
 	Group []OtelSampleGroupValue `json:"group" yaml:"group"`
 	At    *OtelSampleTargetAt    `json:"at,omitempty" yaml:"at,omitempty"`
 	// Zero-based histogram bucket index; required for histogram measures and omitted otherwise.
-	Bucket *int32 `json:"bucket,omitempty" yaml:"bucket,omitempty"`
+	Bucket *int64 `json:"bucket,omitempty" yaml:"bucket,omitempty"`
 }
 
 // NewOtelSampleTarget instantiates a new OtelSampleTarget object
@@ -126,9 +126,9 @@ func (o *OtelSampleTarget) SetAt(v OtelSampleTargetAt) {
 }
 
 // GetBucket returns the Bucket field value if set, zero value otherwise.
-func (o *OtelSampleTarget) GetBucket() int32 {
+func (o *OtelSampleTarget) GetBucket() int64 {
 	if o == nil || o.Bucket == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Bucket
@@ -136,7 +136,7 @@ func (o *OtelSampleTarget) GetBucket() int32 {
 
 // GetBucketOk returns a tuple with the Bucket field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OtelSampleTarget) GetBucketOk() (*int32, bool) {
+func (o *OtelSampleTarget) GetBucketOk() (*int64, bool) {
 	if o == nil || o.Bucket == nil {
 		return nil, false
 	}
@@ -152,8 +152,8 @@ func (o *OtelSampleTarget) HasBucket() bool {
 	return false
 }
 
-// SetBucket gets a reference to the given int32 and assigns it to the Bucket field.
-func (o *OtelSampleTarget) SetBucket(v int32) {
+// SetBucket gets a reference to the given int64 and assigns it to the Bucket field.
+func (o *OtelSampleTarget) SetBucket(v int64) {
 	o.Bucket = &v
 }
 

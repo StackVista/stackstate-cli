@@ -45,18 +45,18 @@ type ApiGetProblemCausingEventsRequest struct {
 	ctx          context.Context
 	ApiService   ProblemApi
 	problemId    int64
-	topologyTime *int32
-	limit        *int32
+	topologyTime *int64
+	limit        *int64
 }
 
 // A timestamp at which resources will be queried. If not given the resources are queried for current time.
-func (r ApiGetProblemCausingEventsRequest) TopologyTime(topologyTime int32) ApiGetProblemCausingEventsRequest {
+func (r ApiGetProblemCausingEventsRequest) TopologyTime(topologyTime int64) ApiGetProblemCausingEventsRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
 
 // Maximum number of resources to be returned in result.
-func (r ApiGetProblemCausingEventsRequest) Limit(limit int32) ApiGetProblemCausingEventsRequest {
+func (r ApiGetProblemCausingEventsRequest) Limit(limit int64) ApiGetProblemCausingEventsRequest {
 	r.limit = &limit
 	return r
 }
@@ -270,8 +270,8 @@ type GetProblemCausingEventsMockResponse struct {
 
 type GetProblemCausingEventsCall struct {
 	PproblemId    int64
-	PtopologyTime *int32
-	Plimit        *int32
+	PtopologyTime *int64
+	Plimit        *int64
 }
 
 func (mock ProblemApiMock) GetProblemCausingEvents(ctx context.Context, problemId int64) ApiGetProblemCausingEventsRequest {

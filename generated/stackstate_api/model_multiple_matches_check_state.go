@@ -19,14 +19,14 @@ import (
 type MultipleMatchesCheckState struct {
 	CheckStateId              string `json:"checkStateId" yaml:"checkStateId"`
 	TopologyElementIdentifier string `json:"topologyElementIdentifier" yaml:"topologyElementIdentifier"`
-	MatchCount                int32  `json:"matchCount" yaml:"matchCount"`
+	MatchCount                int64  `json:"matchCount" yaml:"matchCount"`
 }
 
 // NewMultipleMatchesCheckState instantiates a new MultipleMatchesCheckState object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMultipleMatchesCheckState(checkStateId string, topologyElementIdentifier string, matchCount int32) *MultipleMatchesCheckState {
+func NewMultipleMatchesCheckState(checkStateId string, topologyElementIdentifier string, matchCount int64) *MultipleMatchesCheckState {
 	this := MultipleMatchesCheckState{}
 	this.CheckStateId = checkStateId
 	this.TopologyElementIdentifier = topologyElementIdentifier
@@ -91,9 +91,9 @@ func (o *MultipleMatchesCheckState) SetTopologyElementIdentifier(v string) {
 }
 
 // GetMatchCount returns the MatchCount field value
-func (o *MultipleMatchesCheckState) GetMatchCount() int32 {
+func (o *MultipleMatchesCheckState) GetMatchCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *MultipleMatchesCheckState) GetMatchCount() int32 {
 
 // GetMatchCountOk returns a tuple with the MatchCount field value
 // and a boolean to check if the value has been set.
-func (o *MultipleMatchesCheckState) GetMatchCountOk() (*int32, bool) {
+func (o *MultipleMatchesCheckState) GetMatchCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *MultipleMatchesCheckState) GetMatchCountOk() (*int32, bool) {
 }
 
 // SetMatchCount sets field value
-func (o *MultipleMatchesCheckState) SetMatchCount(v int32) {
+func (o *MultipleMatchesCheckState) SetMatchCount(v int64) {
 	o.MatchCount = v
 }
 

@@ -20,16 +20,16 @@ type GetKubernetesLogsHistogramInvalidTimeRange struct {
 	Type    string `json:"_type" yaml:"_type"`
 	Message string `json:"message" yaml:"message"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	From int32 `json:"from" yaml:"from"`
+	From int64 `json:"from" yaml:"from"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	To int32 `json:"to" yaml:"to"`
+	To int64 `json:"to" yaml:"to"`
 }
 
 // NewGetKubernetesLogsHistogramInvalidTimeRange instantiates a new GetKubernetesLogsHistogramInvalidTimeRange object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetKubernetesLogsHistogramInvalidTimeRange(type_ string, message string, from int32, to int32) *GetKubernetesLogsHistogramInvalidTimeRange {
+func NewGetKubernetesLogsHistogramInvalidTimeRange(type_ string, message string, from int64, to int64) *GetKubernetesLogsHistogramInvalidTimeRange {
 	this := GetKubernetesLogsHistogramInvalidTimeRange{}
 	this.Type = type_
 	this.Message = message
@@ -95,9 +95,9 @@ func (o *GetKubernetesLogsHistogramInvalidTimeRange) SetMessage(v string) {
 }
 
 // GetFrom returns the From field value
-func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetFrom() int32 {
+func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetFrom() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -106,7 +106,7 @@ func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetFrom() int32 {
 
 // GetFromOk returns a tuple with the From field value
 // and a boolean to check if the value has been set.
-func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetFromOk() (*int32, bool) {
+func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetFromOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -114,14 +114,14 @@ func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetFromOk() (*int32, bool) 
 }
 
 // SetFrom sets field value
-func (o *GetKubernetesLogsHistogramInvalidTimeRange) SetFrom(v int32) {
+func (o *GetKubernetesLogsHistogramInvalidTimeRange) SetFrom(v int64) {
 	o.From = v
 }
 
 // GetTo returns the To field value
-func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetTo() int32 {
+func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetTo() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -130,7 +130,7 @@ func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetTo() int32 {
 
 // GetToOk returns a tuple with the To field value
 // and a boolean to check if the value has been set.
-func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetToOk() (*int32, bool) {
+func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetToOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -138,7 +138,7 @@ func (o *GetKubernetesLogsHistogramInvalidTimeRange) GetToOk() (*int32, bool) {
 }
 
 // SetTo sets field value
-func (o *GetKubernetesLogsHistogramInvalidTimeRange) SetTo(v int32) {
+func (o *GetKubernetesLogsHistogramInvalidTimeRange) SetTo(v int64) {
 	o.To = v
 }
 

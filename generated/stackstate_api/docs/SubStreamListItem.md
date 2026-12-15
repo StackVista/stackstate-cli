@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **SubStreamId** | **string** |  | 
 **SubStreamState** | [**HealthSubStreamConsistencyState**](HealthSubStreamConsistencyState.md) |  | 
-**CheckStateCount** | **int32** |  | 
+**CheckStateCount** | **int64** |  | 
 
 ## Methods
 
 ### NewSubStreamListItem
 
-`func NewSubStreamListItem(subStreamId string, subStreamState HealthSubStreamConsistencyState, checkStateCount int32, ) *SubStreamListItem`
+`func NewSubStreamListItem(subStreamId string, subStreamState HealthSubStreamConsistencyState, checkStateCount int64, ) *SubStreamListItem`
 
 NewSubStreamListItem instantiates a new SubStreamListItem object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetSubStreamState sets SubStreamState field to given value.
 
 ### GetCheckStateCount
 
-`func (o *SubStreamListItem) GetCheckStateCount() int32`
+`func (o *SubStreamListItem) GetCheckStateCount() int64`
 
 GetCheckStateCount returns the CheckStateCount field if non-nil, zero value otherwise.
 
 ### GetCheckStateCountOk
 
-`func (o *SubStreamListItem) GetCheckStateCountOk() (*int32, bool)`
+`func (o *SubStreamListItem) GetCheckStateCountOk() (*int64, bool)`
 
 GetCheckStateCountOk returns a tuple with the CheckStateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCheckStateCount
 
-`func (o *SubStreamListItem) SetCheckStateCount(v int32)`
+`func (o *SubStreamListItem) SetCheckStateCount(v int64)`
 
 SetCheckStateCount sets CheckStateCount field to given value.
 

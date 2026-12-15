@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OkCount** | **int32** | Number of successful traces with a duration between (lowerNanos, upperNanos]. | 
-**ErrorCount** | **int32** | Number of erroneous traces with a duration between (lowerNanos, upperNanos]. | 
-**UnsetCount** | **int32** | Number of traces with unset status and a duration between (lowerNanos, upperNanos]. | 
+**OkCount** | **int64** | Number of successful traces with a duration between (lowerNanos, upperNanos]. | 
+**ErrorCount** | **int64** | Number of erroneous traces with a duration between (lowerNanos, upperNanos]. | 
+**UnsetCount** | **int64** | Number of traces with unset status and a duration between (lowerNanos, upperNanos]. | 
 **LowerNanos** | Pointer to **int64** | Lower limit on trace duration | [optional] 
 **UpperNanos** | Pointer to **int64** | Upper limit on trace duration | [optional] 
 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewDurationHistogramBucket
 
-`func NewDurationHistogramBucket(okCount int32, errorCount int32, unsetCount int32, ) *DurationHistogramBucket`
+`func NewDurationHistogramBucket(okCount int64, errorCount int64, unsetCount int64, ) *DurationHistogramBucket`
 
 NewDurationHistogramBucket instantiates a new DurationHistogramBucket object
 This constructor will assign default values to properties that have it defined,
@@ -31,60 +31,60 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetOkCount
 
-`func (o *DurationHistogramBucket) GetOkCount() int32`
+`func (o *DurationHistogramBucket) GetOkCount() int64`
 
 GetOkCount returns the OkCount field if non-nil, zero value otherwise.
 
 ### GetOkCountOk
 
-`func (o *DurationHistogramBucket) GetOkCountOk() (*int32, bool)`
+`func (o *DurationHistogramBucket) GetOkCountOk() (*int64, bool)`
 
 GetOkCountOk returns a tuple with the OkCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOkCount
 
-`func (o *DurationHistogramBucket) SetOkCount(v int32)`
+`func (o *DurationHistogramBucket) SetOkCount(v int64)`
 
 SetOkCount sets OkCount field to given value.
 
 
 ### GetErrorCount
 
-`func (o *DurationHistogramBucket) GetErrorCount() int32`
+`func (o *DurationHistogramBucket) GetErrorCount() int64`
 
 GetErrorCount returns the ErrorCount field if non-nil, zero value otherwise.
 
 ### GetErrorCountOk
 
-`func (o *DurationHistogramBucket) GetErrorCountOk() (*int32, bool)`
+`func (o *DurationHistogramBucket) GetErrorCountOk() (*int64, bool)`
 
 GetErrorCountOk returns a tuple with the ErrorCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetErrorCount
 
-`func (o *DurationHistogramBucket) SetErrorCount(v int32)`
+`func (o *DurationHistogramBucket) SetErrorCount(v int64)`
 
 SetErrorCount sets ErrorCount field to given value.
 
 
 ### GetUnsetCount
 
-`func (o *DurationHistogramBucket) GetUnsetCount() int32`
+`func (o *DurationHistogramBucket) GetUnsetCount() int64`
 
 GetUnsetCount returns the UnsetCount field if non-nil, zero value otherwise.
 
 ### GetUnsetCountOk
 
-`func (o *DurationHistogramBucket) GetUnsetCountOk() (*int32, bool)`
+`func (o *DurationHistogramBucket) GetUnsetCountOk() (*int64, bool)`
 
 GetUnsetCountOk returns a tuple with the UnsetCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUnsetCount
 
-`func (o *DurationHistogramBucket) SetUnsetCount(v int32)`
+`func (o *DurationHistogramBucket) SetUnsetCount(v int64)`
 
 SetUnsetCount sets UnsetCount field to given value.
 

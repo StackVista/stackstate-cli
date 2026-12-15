@@ -10,3 +10,5 @@ additionalProperties:
   # so we can more easily upgrade the templates lateron.
   stsCallApiHooks: true 
   stsGenerateMocks: true
+typeMappings:
+  integer: int64

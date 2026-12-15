@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Unit** | Pointer to **NullableString** |  | [optional] 
-**DecimalPlaces** | Pointer to **NullableInt32** |  | [optional] 
+**DecimalPlaces** | Pointer to **NullableInt64** |  | [optional] 
 **Sparkline** | Pointer to **NullableBool** |  | [optional] 
 **Locked** | **bool** |  | 
 **BoundMetricId** | Pointer to [**BoundMetricId**](BoundMetricId.md) |  | [optional] 
@@ -88,20 +88,20 @@ HasUnit returns a boolean if a field has been set.
 UnsetUnit ensures that no value is present for Unit, not even an explicit nil
 ### GetDecimalPlaces
 
-`func (o *OverviewColumnMetaDisplay) GetDecimalPlaces() int32`
+`func (o *OverviewColumnMetaDisplay) GetDecimalPlaces() int64`
 
 GetDecimalPlaces returns the DecimalPlaces field if non-nil, zero value otherwise.
 
 ### GetDecimalPlacesOk
 
-`func (o *OverviewColumnMetaDisplay) GetDecimalPlacesOk() (*int32, bool)`
+`func (o *OverviewColumnMetaDisplay) GetDecimalPlacesOk() (*int64, bool)`
 
 GetDecimalPlacesOk returns a tuple with the DecimalPlaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimalPlaces
 
-`func (o *OverviewColumnMetaDisplay) SetDecimalPlaces(v int32)`
+`func (o *OverviewColumnMetaDisplay) SetDecimalPlaces(v int64)`
 
 SetDecimalPlaces sets DecimalPlaces field to given value.
 

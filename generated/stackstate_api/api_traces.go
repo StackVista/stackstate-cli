@@ -480,26 +480,26 @@ func (a *TracesApiService) GetTraceExecute(r ApiGetTraceRequest) (*Trace, *http.
 type ApiQueryDurationRequest struct {
 	ctx          context.Context
 	ApiService   TracesApi
-	start        *int32
-	end          *int32
-	bucketsCount *int32
+	start        *int64
+	end          *int64
+	bucketsCount *int64
 	traceFilter  *TraceFilter
 }
 
 // Filter spans by start time &gt;&#x3D; value
-func (r ApiQueryDurationRequest) Start(start int32) ApiQueryDurationRequest {
+func (r ApiQueryDurationRequest) Start(start int64) ApiQueryDurationRequest {
 	r.start = &start
 	return r
 }
 
 // Filter spans by start time &lt; value
-func (r ApiQueryDurationRequest) End(end int32) ApiQueryDurationRequest {
+func (r ApiQueryDurationRequest) End(end int64) ApiQueryDurationRequest {
 	r.end = &end
 	return r
 }
 
 // The number of histogram buckets.
-func (r ApiQueryDurationRequest) BucketsCount(bucketsCount int32) ApiQueryDurationRequest {
+func (r ApiQueryDurationRequest) BucketsCount(bucketsCount int64) ApiQueryDurationRequest {
 	r.bucketsCount = &bucketsCount
 	return r
 }
@@ -686,21 +686,21 @@ func (a *TracesApiService) QueryDurationExecute(r ApiQueryDurationRequest) (*Dur
 type ApiQueryTracesRequest struct {
 	ctx        context.Context
 	ApiService TracesApi
-	start      *int32
-	end        *int32
+	start      *int64
+	end        *int64
 	traceQuery *TraceQuery
-	pageSize   *int32
-	page       *int32
+	pageSize   *int64
+	page       *int64
 }
 
 // Filter spans by start time &gt;&#x3D; value
-func (r ApiQueryTracesRequest) Start(start int32) ApiQueryTracesRequest {
+func (r ApiQueryTracesRequest) Start(start int64) ApiQueryTracesRequest {
 	r.start = &start
 	return r
 }
 
 // Filter spans by start time &lt; value
-func (r ApiQueryTracesRequest) End(end int32) ApiQueryTracesRequest {
+func (r ApiQueryTracesRequest) End(end int64) ApiQueryTracesRequest {
 	r.end = &end
 	return r
 }
@@ -712,13 +712,13 @@ func (r ApiQueryTracesRequest) TraceQuery(traceQuery TraceQuery) ApiQueryTracesR
 }
 
 // Number of spans in 1 page
-func (r ApiQueryTracesRequest) PageSize(pageSize int32) ApiQueryTracesRequest {
+func (r ApiQueryTracesRequest) PageSize(pageSize int64) ApiQueryTracesRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
 // Get the specified page (with pageSize # of spans), defaults to page 0
-func (r ApiQueryTracesRequest) Page(page int32) ApiQueryTracesRequest {
+func (r ApiQueryTracesRequest) Page(page int64) ApiQueryTracesRequest {
 	r.page = &page
 	return r
 }
@@ -1658,9 +1658,9 @@ type QueryDurationMockResponse struct {
 }
 
 type QueryDurationCall struct {
-	Pstart        *int32
-	Pend          *int32
-	PbucketsCount *int32
+	Pstart        *int64
+	Pend          *int64
+	PbucketsCount *int64
 	PtraceFilter  *TraceFilter
 }
 
@@ -1689,11 +1689,11 @@ type QueryTracesMockResponse struct {
 }
 
 type QueryTracesCall struct {
-	Pstart      *int32
-	Pend        *int32
+	Pstart      *int64
+	Pend        *int64
 	PtraceQuery *TraceQuery
-	PpageSize   *int32
-	Ppage       *int32
+	PpageSize   *int64
+	Ppage       *int64
 }
 
 func (mock TracesApiMock) QueryTraces(ctx context.Context) ApiQueryTracesRequest {

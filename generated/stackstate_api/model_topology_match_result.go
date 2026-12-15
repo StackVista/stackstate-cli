@@ -17,7 +17,7 @@ import (
 
 // TopologyMatchResult struct for TopologyMatchResult
 type TopologyMatchResult struct {
-	MatchedCheckStates         int32                       `json:"matchedCheckStates" yaml:"matchedCheckStates"`
+	MatchedCheckStates         int64                       `json:"matchedCheckStates" yaml:"matchedCheckStates"`
 	UnmatchedCheckStates       []UnmatchedCheckState       `json:"unmatchedCheckStates" yaml:"unmatchedCheckStates"`
 	MultipleMatchesCheckStates []MultipleMatchesCheckState `json:"multipleMatchesCheckStates" yaml:"multipleMatchesCheckStates"`
 }
@@ -26,7 +26,7 @@ type TopologyMatchResult struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTopologyMatchResult(matchedCheckStates int32, unmatchedCheckStates []UnmatchedCheckState, multipleMatchesCheckStates []MultipleMatchesCheckState) *TopologyMatchResult {
+func NewTopologyMatchResult(matchedCheckStates int64, unmatchedCheckStates []UnmatchedCheckState, multipleMatchesCheckStates []MultipleMatchesCheckState) *TopologyMatchResult {
 	this := TopologyMatchResult{}
 	this.MatchedCheckStates = matchedCheckStates
 	this.UnmatchedCheckStates = unmatchedCheckStates
@@ -43,9 +43,9 @@ func NewTopologyMatchResultWithDefaults() *TopologyMatchResult {
 }
 
 // GetMatchedCheckStates returns the MatchedCheckStates field value
-func (o *TopologyMatchResult) GetMatchedCheckStates() int32 {
+func (o *TopologyMatchResult) GetMatchedCheckStates() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -54,7 +54,7 @@ func (o *TopologyMatchResult) GetMatchedCheckStates() int32 {
 
 // GetMatchedCheckStatesOk returns a tuple with the MatchedCheckStates field value
 // and a boolean to check if the value has been set.
-func (o *TopologyMatchResult) GetMatchedCheckStatesOk() (*int32, bool) {
+func (o *TopologyMatchResult) GetMatchedCheckStatesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -62,7 +62,7 @@ func (o *TopologyMatchResult) GetMatchedCheckStatesOk() (*int32, bool) {
 }
 
 // SetMatchedCheckStates sets field value
-func (o *TopologyMatchResult) SetMatchedCheckStates(v int32) {
+func (o *TopologyMatchResult) SetMatchedCheckStates(v int64) {
 	o.MatchedCheckStates = v
 }
 

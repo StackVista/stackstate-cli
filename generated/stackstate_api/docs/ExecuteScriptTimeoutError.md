@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**TimeoutMs** | **int32** |  | 
+**TimeoutMs** | **int64** |  | 
 
 ## Methods
 
 ### NewExecuteScriptTimeoutError
 
-`func NewExecuteScriptTimeoutError(type_ string, message string, timeoutMs int32, ) *ExecuteScriptTimeoutError`
+`func NewExecuteScriptTimeoutError(type_ string, message string, timeoutMs int64, ) *ExecuteScriptTimeoutError`
 
 NewExecuteScriptTimeoutError instantiates a new ExecuteScriptTimeoutError object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetMessage sets Message field to given value.
 
 ### GetTimeoutMs
 
-`func (o *ExecuteScriptTimeoutError) GetTimeoutMs() int32`
+`func (o *ExecuteScriptTimeoutError) GetTimeoutMs() int64`
 
 GetTimeoutMs returns the TimeoutMs field if non-nil, zero value otherwise.
 
 ### GetTimeoutMsOk
 
-`func (o *ExecuteScriptTimeoutError) GetTimeoutMsOk() (*int32, bool)`
+`func (o *ExecuteScriptTimeoutError) GetTimeoutMsOk() (*int64, bool)`
 
 GetTimeoutMsOk returns a tuple with the TimeoutMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimeoutMs
 
-`func (o *ExecuteScriptTimeoutError) SetTimeoutMs(v int32)`
+`func (o *ExecuteScriptTimeoutError) SetTimeoutMs(v int64)`
 
 SetTimeoutMs sets TimeoutMs field to given value.
 

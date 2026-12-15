@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Order** | Pointer to **float64** |  | [optional] 
 **Query** | Pointer to **string** |  | [optional] 
 **Unit** | Pointer to **string** |  | [optional] 
-**DecimalPlaces** | Pointer to **int32** |  | [optional] 
+**DecimalPlaces** | Pointer to **int64** |  | [optional] 
 **MetricId** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -153,20 +153,20 @@ HasUnit returns a boolean if a field has been set.
 
 ### GetDecimalPlaces
 
-`func (o *PresentationSummaryMetric) GetDecimalPlaces() int32`
+`func (o *PresentationSummaryMetric) GetDecimalPlaces() int64`
 
 GetDecimalPlaces returns the DecimalPlaces field if non-nil, zero value otherwise.
 
 ### GetDecimalPlacesOk
 
-`func (o *PresentationSummaryMetric) GetDecimalPlacesOk() (*int32, bool)`
+`func (o *PresentationSummaryMetric) GetDecimalPlacesOk() (*int64, bool)`
 
 GetDecimalPlacesOk returns a tuple with the DecimalPlaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimalPlaces
 
-`func (o *PresentationSummaryMetric) SetDecimalPlaces(v int32)`
+`func (o *PresentationSummaryMetric) SetDecimalPlaces(v int64)`
 
 SetDecimalPlaces sets DecimalPlaces field to given value.
 

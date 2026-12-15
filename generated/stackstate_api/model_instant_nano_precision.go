@@ -18,16 +18,16 @@ import (
 // InstantNanoPrecision A custom representation for a date/time that needs better than milliseconds precision. Simply using nanoseconds since epoch results in integers that are too big to be represented correctly in Javascript (which is limited to 2^53-1). Instead this uses the standard representation of milliseconds since epoch with a nanosecond offset. Calculate nanoseconds since epoch like this `nanosSinceEpoch = timestamp * 1000000 + offsetNanos`.
 type InstantNanoPrecision struct {
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	Timestamp int32 `json:"timestamp" yaml:"timestamp"`
+	Timestamp int64 `json:"timestamp" yaml:"timestamp"`
 	// Offset in nanoseconds (relative to the timestamp). Especially useful when comparing start and/or end times of spans, for example when rendering a trace chart.
-	OffsetNanos int32 `json:"offsetNanos" yaml:"offsetNanos"`
+	OffsetNanos int64 `json:"offsetNanos" yaml:"offsetNanos"`
 }
 
 // NewInstantNanoPrecision instantiates a new InstantNanoPrecision object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInstantNanoPrecision(timestamp int32, offsetNanos int32) *InstantNanoPrecision {
+func NewInstantNanoPrecision(timestamp int64, offsetNanos int64) *InstantNanoPrecision {
 	this := InstantNanoPrecision{}
 	this.Timestamp = timestamp
 	this.OffsetNanos = offsetNanos
@@ -43,9 +43,9 @@ func NewInstantNanoPrecisionWithDefaults() *InstantNanoPrecision {
 }
 
 // GetTimestamp returns the Timestamp field value
-func (o *InstantNanoPrecision) GetTimestamp() int32 {
+func (o *InstantNanoPrecision) GetTimestamp() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -54,7 +54,7 @@ func (o *InstantNanoPrecision) GetTimestamp() int32 {
 
 // GetTimestampOk returns a tuple with the Timestamp field value
 // and a boolean to check if the value has been set.
-func (o *InstantNanoPrecision) GetTimestampOk() (*int32, bool) {
+func (o *InstantNanoPrecision) GetTimestampOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -62,14 +62,14 @@ func (o *InstantNanoPrecision) GetTimestampOk() (*int32, bool) {
 }
 
 // SetTimestamp sets field value
-func (o *InstantNanoPrecision) SetTimestamp(v int32) {
+func (o *InstantNanoPrecision) SetTimestamp(v int64) {
 	o.Timestamp = v
 }
 
 // GetOffsetNanos returns the OffsetNanos field value
-func (o *InstantNanoPrecision) GetOffsetNanos() int32 {
+func (o *InstantNanoPrecision) GetOffsetNanos() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -78,7 +78,7 @@ func (o *InstantNanoPrecision) GetOffsetNanos() int32 {
 
 // GetOffsetNanosOk returns a tuple with the OffsetNanos field value
 // and a boolean to check if the value has been set.
-func (o *InstantNanoPrecision) GetOffsetNanosOk() (*int32, bool) {
+func (o *InstantNanoPrecision) GetOffsetNanosOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -86,7 +86,7 @@ func (o *InstantNanoPrecision) GetOffsetNanosOk() (*int32, bool) {
 }
 
 // SetOffsetNanos sets field value
-func (o *InstantNanoPrecision) SetOffsetNanos(v int32) {
+func (o *InstantNanoPrecision) SetOffsetNanos(v int64) {
 	o.OffsetNanos = v
 }
 

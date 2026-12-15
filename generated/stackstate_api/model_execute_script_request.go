@@ -17,7 +17,7 @@ import (
 
 // ExecuteScriptRequest struct for ExecuteScriptRequest
 type ExecuteScriptRequest struct {
-	TimeoutMs       *int32  `json:"timeoutMs,omitempty" yaml:"timeoutMs,omitempty"`
+	TimeoutMs       *int64  `json:"timeoutMs,omitempty" yaml:"timeoutMs,omitempty"`
 	Script          string  `json:"script" yaml:"script"`
 	ArgumentsScript *string `json:"argumentsScript,omitempty" yaml:"argumentsScript,omitempty"`
 }
@@ -41,9 +41,9 @@ func NewExecuteScriptRequestWithDefaults() *ExecuteScriptRequest {
 }
 
 // GetTimeoutMs returns the TimeoutMs field value if set, zero value otherwise.
-func (o *ExecuteScriptRequest) GetTimeoutMs() int32 {
+func (o *ExecuteScriptRequest) GetTimeoutMs() int64 {
 	if o == nil || o.TimeoutMs == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.TimeoutMs
@@ -51,7 +51,7 @@ func (o *ExecuteScriptRequest) GetTimeoutMs() int32 {
 
 // GetTimeoutMsOk returns a tuple with the TimeoutMs field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ExecuteScriptRequest) GetTimeoutMsOk() (*int32, bool) {
+func (o *ExecuteScriptRequest) GetTimeoutMsOk() (*int64, bool) {
 	if o == nil || o.TimeoutMs == nil {
 		return nil, false
 	}
@@ -67,8 +67,8 @@ func (o *ExecuteScriptRequest) HasTimeoutMs() bool {
 	return false
 }
 
-// SetTimeoutMs gets a reference to the given int32 and assigns it to the TimeoutMs field.
-func (o *ExecuteScriptRequest) SetTimeoutMs(v int32) {
+// SetTimeoutMs gets a reference to the given int64 and assigns it to the TimeoutMs field.
+func (o *ExecuteScriptRequest) SetTimeoutMs(v int64) {
 	o.TimeoutMs = &v
 }
 

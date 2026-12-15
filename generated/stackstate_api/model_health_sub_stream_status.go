@@ -20,14 +20,14 @@ type HealthSubStreamStatus struct {
 	Errors          []HealthStreamError             `json:"errors,omitempty" yaml:"errors,omitempty"`
 	Metrics         HealthStreamMetrics             `json:"metrics" yaml:"metrics"`
 	SubStreamState  HealthSubStreamConsistencyState `json:"subStreamState" yaml:"subStreamState"`
-	CheckStateCount int32                           `json:"checkStateCount" yaml:"checkStateCount"`
+	CheckStateCount int64                           `json:"checkStateCount" yaml:"checkStateCount"`
 }
 
 // NewHealthSubStreamStatus instantiates a new HealthSubStreamStatus object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHealthSubStreamStatus(metrics HealthStreamMetrics, subStreamState HealthSubStreamConsistencyState, checkStateCount int32) *HealthSubStreamStatus {
+func NewHealthSubStreamStatus(metrics HealthStreamMetrics, subStreamState HealthSubStreamConsistencyState, checkStateCount int64) *HealthSubStreamStatus {
 	this := HealthSubStreamStatus{}
 	this.Metrics = metrics
 	this.SubStreamState = subStreamState
@@ -124,9 +124,9 @@ func (o *HealthSubStreamStatus) SetSubStreamState(v HealthSubStreamConsistencySt
 }
 
 // GetCheckStateCount returns the CheckStateCount field value
-func (o *HealthSubStreamStatus) GetCheckStateCount() int32 {
+func (o *HealthSubStreamStatus) GetCheckStateCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -135,7 +135,7 @@ func (o *HealthSubStreamStatus) GetCheckStateCount() int32 {
 
 // GetCheckStateCountOk returns a tuple with the CheckStateCount field value
 // and a boolean to check if the value has been set.
-func (o *HealthSubStreamStatus) GetCheckStateCountOk() (*int32, bool) {
+func (o *HealthSubStreamStatus) GetCheckStateCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -143,7 +143,7 @@ func (o *HealthSubStreamStatus) GetCheckStateCountOk() (*int32, bool) {
 }
 
 // SetCheckStateCount sets field value
-func (o *HealthSubStreamStatus) SetCheckStateCount(v int32) {
+func (o *HealthSubStreamStatus) SetCheckStateCount(v int64) {
 	o.CheckStateCount = v
 }
 

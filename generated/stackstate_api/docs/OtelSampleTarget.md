@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Measure** | **string** | Alias declared for the measure in stats, even if its output column is renamed. For stats count() as n followed by n as total, use n. The measure must remain in the query result. Min/max samples match the extreme value, including infinity; a NaN result selects NaN inputs. Quantile samples are recent valid contributing inputs, not records nearest the selected percentile. Distinct counts select one representative per distinct value, subject to count and byte limits. Histogram samples belong to the selected bucket. | 
 **Group** | [**[]OtelSampleGroupValue**](OtelSampleGroupValue.md) | Every field declared in by(...) and its value; empty for an ungrouped aggregate. Table group fields must remain in the query result, including through output renames. Series groups use their query field names; omitted by uses resource.identity. | 
 **At** | Pointer to [**OtelSampleTargetAt**](OtelSampleTargetAt.md) |  | [optional] 
-**Bucket** | Pointer to **int32** | Zero-based histogram bucket index; required for histogram measures and omitted otherwise. | [optional] 
+**Bucket** | Pointer to **int64** | Zero-based histogram bucket index; required for histogram measures and omitted otherwise. | [optional] 
 
 ## Methods
 
@@ -95,20 +95,20 @@ HasAt returns a boolean if a field has been set.
 
 ### GetBucket
 
-`func (o *OtelSampleTarget) GetBucket() int32`
+`func (o *OtelSampleTarget) GetBucket() int64`
 
 GetBucket returns the Bucket field if non-nil, zero value otherwise.
 
 ### GetBucketOk
 
-`func (o *OtelSampleTarget) GetBucketOk() (*int32, bool)`
+`func (o *OtelSampleTarget) GetBucketOk() (*int64, bool)`
 
 GetBucketOk returns a tuple with the Bucket field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBucket
 
-`func (o *OtelSampleTarget) SetBucket(v int32)`
+`func (o *OtelSampleTarget) SetBucket(v int64)`
 
 SetBucket sets Bucket field to given value.
 

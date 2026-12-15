@@ -23,14 +23,14 @@ type AgentRegistration struct {
 	RegisteredEpochMs int64      `json:"registeredEpochMs" yaml:"registeredEpochMs"`
 	AgentData         *AgentData `json:"agentData,omitempty" yaml:"agentData,omitempty"`
 	// The number of standard (4CPU, 16Gb) nodes this agent counts for
-	NodeBudgetCount int32 `json:"nodeBudgetCount" yaml:"nodeBudgetCount"`
+	NodeBudgetCount int64 `json:"nodeBudgetCount" yaml:"nodeBudgetCount"`
 }
 
 // NewAgentRegistration instantiates a new AgentRegistration object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAgentRegistration(agentId string, lease AgentLease, leaseUntilEpochMs int64, registeredEpochMs int64, nodeBudgetCount int32) *AgentRegistration {
+func NewAgentRegistration(agentId string, lease AgentLease, leaseUntilEpochMs int64, registeredEpochMs int64, nodeBudgetCount int64) *AgentRegistration {
 	this := AgentRegistration{}
 	this.AgentId = agentId
 	this.Lease = lease
@@ -177,9 +177,9 @@ func (o *AgentRegistration) SetAgentData(v AgentData) {
 }
 
 // GetNodeBudgetCount returns the NodeBudgetCount field value
-func (o *AgentRegistration) GetNodeBudgetCount() int32 {
+func (o *AgentRegistration) GetNodeBudgetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -188,7 +188,7 @@ func (o *AgentRegistration) GetNodeBudgetCount() int32 {
 
 // GetNodeBudgetCountOk returns a tuple with the NodeBudgetCount field value
 // and a boolean to check if the value has been set.
-func (o *AgentRegistration) GetNodeBudgetCountOk() (*int32, bool) {
+func (o *AgentRegistration) GetNodeBudgetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -196,7 +196,7 @@ func (o *AgentRegistration) GetNodeBudgetCountOk() (*int32, bool) {
 }
 
 // SetNodeBudgetCount sets field value
-func (o *AgentRegistration) SetNodeBudgetCount(v int32) {
+func (o *AgentRegistration) SetNodeBudgetCount(v int64) {
 	o.NodeBudgetCount = v
 }
 

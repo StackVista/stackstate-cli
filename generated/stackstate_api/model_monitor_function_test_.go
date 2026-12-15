@@ -18,14 +18,14 @@ import (
 // MonitorFunctionTest struct for MonitorFunctionTest
 type MonitorFunctionTest struct {
 	Arguments       []Argument `json:"arguments" yaml:"arguments"`
-	IntervalSeconds int32      `json:"intervalSeconds" yaml:"intervalSeconds"`
+	IntervalSeconds int64      `json:"intervalSeconds" yaml:"intervalSeconds"`
 }
 
 // NewMonitorFunctionTest instantiates a new MonitorFunctionTest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorFunctionTest(arguments []Argument, intervalSeconds int32) *MonitorFunctionTest {
+func NewMonitorFunctionTest(arguments []Argument, intervalSeconds int64) *MonitorFunctionTest {
 	this := MonitorFunctionTest{}
 	this.Arguments = arguments
 	this.IntervalSeconds = intervalSeconds
@@ -65,9 +65,9 @@ func (o *MonitorFunctionTest) SetArguments(v []Argument) {
 }
 
 // GetIntervalSeconds returns the IntervalSeconds field value
-func (o *MonitorFunctionTest) GetIntervalSeconds() int32 {
+func (o *MonitorFunctionTest) GetIntervalSeconds() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -76,7 +76,7 @@ func (o *MonitorFunctionTest) GetIntervalSeconds() int32 {
 
 // GetIntervalSecondsOk returns a tuple with the IntervalSeconds field value
 // and a boolean to check if the value has been set.
-func (o *MonitorFunctionTest) GetIntervalSecondsOk() (*int32, bool) {
+func (o *MonitorFunctionTest) GetIntervalSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,7 +84,7 @@ func (o *MonitorFunctionTest) GetIntervalSecondsOk() (*int32, bool) {
 }
 
 // SetIntervalSeconds sets field value
-func (o *MonitorFunctionTest) SetIntervalSeconds(v int32) {
+func (o *MonitorFunctionTest) SetIntervalSeconds(v int64) {
 	o.IntervalSeconds = v
 }
 

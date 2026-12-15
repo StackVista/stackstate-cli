@@ -70,7 +70,7 @@ type VersionTest struct {
 }
 
 func V(major int, minor int, patch int) stackstate_api.ServerVersion {
-	v := stackstate_api.NewServerVersion(int32(major), int32(minor), int32(patch), "", "", false)
+	v := stackstate_api.NewServerVersion(int64(major), int64(minor), int64(patch), "", "", false)
 	return *v
 }
 

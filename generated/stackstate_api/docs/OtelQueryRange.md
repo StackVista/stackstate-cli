@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**Start** | **int32** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
-**End** | **int32** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
+**Start** | **int64** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
+**End** | **int64** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
 **StepNanos** | **string** | Positive Int64 decimal string giving the distance between evaluations in nanoseconds; independent of an explicit query lookback window. | 
 
 ## Methods
 
 ### NewOtelQueryRange
 
-`func NewOtelQueryRange(type_ string, start int32, end int32, stepNanos string, ) *OtelQueryRange`
+`func NewOtelQueryRange(type_ string, start int64, end int64, stepNanos string, ) *OtelQueryRange`
 
 NewOtelQueryRange instantiates a new OtelQueryRange object
 This constructor will assign default values to properties that have it defined,
@@ -50,40 +50,40 @@ SetType sets Type field to given value.
 
 ### GetStart
 
-`func (o *OtelQueryRange) GetStart() int32`
+`func (o *OtelQueryRange) GetStart() int64`
 
 GetStart returns the Start field if non-nil, zero value otherwise.
 
 ### GetStartOk
 
-`func (o *OtelQueryRange) GetStartOk() (*int32, bool)`
+`func (o *OtelQueryRange) GetStartOk() (*int64, bool)`
 
 GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStart
 
-`func (o *OtelQueryRange) SetStart(v int32)`
+`func (o *OtelQueryRange) SetStart(v int64)`
 
 SetStart sets Start field to given value.
 
 
 ### GetEnd
 
-`func (o *OtelQueryRange) GetEnd() int32`
+`func (o *OtelQueryRange) GetEnd() int64`
 
 GetEnd returns the End field if non-nil, zero value otherwise.
 
 ### GetEndOk
 
-`func (o *OtelQueryRange) GetEndOk() (*int32, bool)`
+`func (o *OtelQueryRange) GetEndOk() (*int64, bool)`
 
 GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnd
 
-`func (o *OtelQueryRange) SetEnd(v int32)`
+`func (o *OtelQueryRange) SetEnd(v int64)`
 
 SetEnd sets End field to given value.
 

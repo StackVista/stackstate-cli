@@ -35,7 +35,7 @@ import (
 func main() {
     componentIdOrIdentifier := "componentIdOrIdentifier_example" // string | The id or identifier (urn) of a component
     boundMetricId := openapiclient.BoundMetricId{BoundMetricBindingId: openapiclient.NewBoundMetricBindingId("Type_example", "Identifier_example")} // BoundMetricId | 
-    topologyTime := int32(56) // int32 | A timestamp at which resources will be queried. If not given the resources are queried at current time. (optional)
+    topologyTime := int64(56) // int64 | A timestamp at which resources will be queried. If not given the resources are queried at current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **boundMetricId** | [**BoundMetricId**](BoundMetricId.md) |  | 
- **topologyTime** | **int32** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | 
+ **topologyTime** | **int64** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | 
 
 ### Return type
 
@@ -108,8 +108,8 @@ import (
 
 func main() {
     componentIdOrIdentifier := "componentIdOrIdentifier_example" // string | The id or identifier (urn) of a component
-    startTime := int32(56) // int32 | The start time of a time range to query resources.
-    endTime := int32(56) // int32 | The end time of a time range to query resources. If not given the endTime is set to current time. (optional)
+    startTime := int64(56) // int64 | The start time of a time range to query resources.
+    endTime := int64(56) // int64 | The end time of a time range to query resources. If not given the endTime is set to current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -139,8 +139,8 @@ Other parameters are passed through a pointer to a apiGetComponentCheckStatesReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **startTime** | **int32** | The start time of a time range to query resources. | 
- **endTime** | **int32** | The end time of a time range to query resources. If not given the endTime is set to current time. | 
+ **startTime** | **int64** | The start time of a time range to query resources. | 
+ **endTime** | **int64** | The end time of a time range to query resources. If not given the endTime is set to current time. | 
 
 ### Return type
 
@@ -182,8 +182,8 @@ import (
 
 func main() {
     componentIdOrIdentifier := "componentIdOrIdentifier_example" // string | The id or identifier (urn) of a component
-    startTime := int32(56) // int32 | The start time of a time range to query resources.
-    endTime := int32(56) // int32 | The end time of a time range to query resources. If not given the endTime is set to current time. (optional)
+    startTime := int64(56) // int64 | The start time of a time range to query resources.
+    endTime := int64(56) // int64 | The end time of a time range to query resources. If not given the endTime is set to current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -213,8 +213,8 @@ Other parameters are passed through a pointer to a apiGetComponentHealthHistoryR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **startTime** | **int32** | The start time of a time range to query resources. | 
- **endTime** | **int32** | The end time of a time range to query resources. If not given the endTime is set to current time. | 
+ **startTime** | **int64** | The start time of a time range to query resources. | 
+ **endTime** | **int64** | The end time of a time range to query resources. If not given the endTime is set to current time. | 
 
 ### Return type
 
@@ -256,7 +256,7 @@ import (
 
 func main() {
     componentIdOrIdentifier := "componentIdOrIdentifier_example" // string | The id or identifier (urn) of a component
-    topologyTime := int32(56) // int32 | A timestamp at which resources will be queried. If not given the resources are queried at current time. (optional)
+    topologyTime := int64(56) // int64 | A timestamp at which resources will be queried. If not given the resources are queried at current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -286,7 +286,7 @@ Other parameters are passed through a pointer to a apiGetFullComponentRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **topologyTime** | **int32** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | 
+ **topologyTime** | **int64** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | 
 
 ### Return type
 
@@ -328,9 +328,9 @@ import (
 
 func main() {
     componentIdOrIdentifier := "componentIdOrIdentifier_example" // string | The id or identifier (urn) of a component
-    startTime := int32(56) // int32 | The start time of a time range to query resources.
-    endTime := int32(56) // int32 | The end time of a time range to query resources.
-    topologyTime := int32(56) // int32 | A timestamp at which resources will be queried. If not given the resources are queried at current time. (optional)
+    startTime := int64(56) // int64 | The start time of a time range to query resources.
+    endTime := int64(56) // int64 | The end time of a time range to query resources.
+    topologyTime := int64(56) // int64 | A timestamp at which resources will be queried. If not given the resources are queried at current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -360,9 +360,9 @@ Other parameters are passed through a pointer to a apiGetMetricPerspectiveDataRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **startTime** | **int32** | The start time of a time range to query resources. | 
- **endTime** | **int32** | The end time of a time range to query resources. | 
- **topologyTime** | **int32** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | 
+ **startTime** | **int64** | The start time of a time range to query resources. | 
+ **endTime** | **int64** | The end time of a time range to query resources. | 
+ **topologyTime** | **int64** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | 
 
 ### Return type
 

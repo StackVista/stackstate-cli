@@ -20,14 +20,14 @@ type OtelSamplesRequestAllOf struct {
 	Input  OtelQueryInput   `json:"input" yaml:"input"`
 	Target OtelSampleTarget `json:"target" yaml:"target"`
 	// Maximum requested records; server count and byte limits also apply.
-	MaxRecords int32 `json:"maxRecords" yaml:"maxRecords"`
+	MaxRecords int64 `json:"maxRecords" yaml:"maxRecords"`
 }
 
 // NewOtelSamplesRequestAllOf instantiates a new OtelSamplesRequestAllOf object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOtelSamplesRequestAllOf(input OtelQueryInput, target OtelSampleTarget, maxRecords int32) *OtelSamplesRequestAllOf {
+func NewOtelSamplesRequestAllOf(input OtelQueryInput, target OtelSampleTarget, maxRecords int64) *OtelSamplesRequestAllOf {
 	this := OtelSamplesRequestAllOf{}
 	this.Input = input
 	this.Target = target
@@ -92,9 +92,9 @@ func (o *OtelSamplesRequestAllOf) SetTarget(v OtelSampleTarget) {
 }
 
 // GetMaxRecords returns the MaxRecords field value
-func (o *OtelSamplesRequestAllOf) GetMaxRecords() int32 {
+func (o *OtelSamplesRequestAllOf) GetMaxRecords() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -103,7 +103,7 @@ func (o *OtelSamplesRequestAllOf) GetMaxRecords() int32 {
 
 // GetMaxRecordsOk returns a tuple with the MaxRecords field value
 // and a boolean to check if the value has been set.
-func (o *OtelSamplesRequestAllOf) GetMaxRecordsOk() (*int32, bool) {
+func (o *OtelSamplesRequestAllOf) GetMaxRecordsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -111,7 +111,7 @@ func (o *OtelSamplesRequestAllOf) GetMaxRecordsOk() (*int32, bool) {
 }
 
 // SetMaxRecords sets field value
-func (o *OtelSamplesRequestAllOf) SetMaxRecords(v int32) {
+func (o *OtelSamplesRequestAllOf) SetMaxRecords(v int64) {
 	o.MaxRecords = v
 }
 

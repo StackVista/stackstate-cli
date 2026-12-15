@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **StatusMessage** | Pointer to **string** | Human readable message for the status | [optional] 
 **ScopeName** | Pointer to **string** | The name of the instrumentation scope for the span https://opentelemetry.io/docs/specs/otel/glossary/#instrumentation-scope | [optional] 
 **ScopeVersion** | Pointer to **string** | The version for the instrumentation scope for the span https://opentelemetry.io/docs/specs/otel/glossary/#instrumentation-scope | [optional] 
-**Instant** | Pointer to **int32** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | [optional] 
+**Instant** | Pointer to **int64** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | [optional] 
 
 ## Methods
 
@@ -230,20 +230,20 @@ HasScopeVersion returns a boolean if a field has been set.
 
 ### GetInstant
 
-`func (o *ComponentQuery) GetInstant() int32`
+`func (o *ComponentQuery) GetInstant() int64`
 
 GetInstant returns the Instant field if non-nil, zero value otherwise.
 
 ### GetInstantOk
 
-`func (o *ComponentQuery) GetInstantOk() (*int32, bool)`
+`func (o *ComponentQuery) GetInstantOk() (*int64, bool)`
 
 GetInstantOk returns a tuple with the Instant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInstant
 
-`func (o *ComponentQuery) SetInstant(v int32)`
+`func (o *ComponentQuery) SetInstant(v int64)`
 
 SetInstant sets Instant field to given value.
 

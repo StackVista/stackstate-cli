@@ -19,14 +19,14 @@ import (
 type SubStreamListItem struct {
 	SubStreamId     string                          `json:"subStreamId" yaml:"subStreamId"`
 	SubStreamState  HealthSubStreamConsistencyState `json:"subStreamState" yaml:"subStreamState"`
-	CheckStateCount int32                           `json:"checkStateCount" yaml:"checkStateCount"`
+	CheckStateCount int64                           `json:"checkStateCount" yaml:"checkStateCount"`
 }
 
 // NewSubStreamListItem instantiates a new SubStreamListItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSubStreamListItem(subStreamId string, subStreamState HealthSubStreamConsistencyState, checkStateCount int32) *SubStreamListItem {
+func NewSubStreamListItem(subStreamId string, subStreamState HealthSubStreamConsistencyState, checkStateCount int64) *SubStreamListItem {
 	this := SubStreamListItem{}
 	this.SubStreamId = subStreamId
 	this.SubStreamState = subStreamState
@@ -91,9 +91,9 @@ func (o *SubStreamListItem) SetSubStreamState(v HealthSubStreamConsistencyState)
 }
 
 // GetCheckStateCount returns the CheckStateCount field value
-func (o *SubStreamListItem) GetCheckStateCount() int32 {
+func (o *SubStreamListItem) GetCheckStateCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *SubStreamListItem) GetCheckStateCount() int32 {
 
 // GetCheckStateCountOk returns a tuple with the CheckStateCount field value
 // and a boolean to check if the value has been set.
-func (o *SubStreamListItem) GetCheckStateCountOk() (*int32, bool) {
+func (o *SubStreamListItem) GetCheckStateCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *SubStreamListItem) GetCheckStateCountOk() (*int32, bool) {
 }
 
 // SetCheckStateCount sets field value
-func (o *SubStreamListItem) SetCheckStateCount(v int32) {
+func (o *SubStreamListItem) SetCheckStateCount(v int64) {
 	o.CheckStateCount = v
 }
 

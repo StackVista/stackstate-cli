@@ -30,7 +30,7 @@ import (
 
 func main() {
     relationId := int64(789) // int64 | The id of a relation
-    topologyTime := int32(56) // int32 | A timestamp at which resources will be queried. If not given the resources are queried at current time. (optional)
+    topologyTime := int64(56) // int64 | A timestamp at which resources will be queried. If not given the resources are queried at current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -60,7 +60,7 @@ Other parameters are passed through a pointer to a apiGetFullRelationRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **topologyTime** | **int32** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | 
+ **topologyTime** | **int64** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | 
 
 ### Return type
 

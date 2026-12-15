@@ -14,7 +14,7 @@ import (
 type ScriptRunArgs struct {
 	Script          string
 	ArgumentsScript string
-	TimeoutMs       int32
+	TimeoutMs       int64
 	ScriptFile      string
 }
 
@@ -42,7 +42,7 @@ sts script run --script "x+y" --arguments-script "[x: 1, y: 2]"`,
 	cmd.Flags().StringVar(&args.ArgumentsScript, ArgumentsScriptFlag, "",
 		"An extra script that generates arguments to be used as variables when the main script is executed, return format: java.util.Map",
 	)
-	cmd.Flags().Int32VarP(&args.TimeoutMs, TimeoutFlag, "t", 0, "Timeout in milli-seconds for script execution")
+	cmd.Flags().Int64VarP(&args.TimeoutMs, TimeoutFlag, "t", 0, "Timeout in milli-seconds for script execution")
 	common.AddFileFlagVar(cmd, &args.ScriptFile, "Path to a file containing the script to run")
 	stscobra.MarkMutexFlags(cmd, []string{ScriptFlag, common.FileFlag}, "input", true)
 
@@ -68,7 +68,7 @@ func RunScriptRunCommand(args *ScriptRunArgs) di.CmdWithApiFn {
 
 		// execute script
 		scriptRequest := stackstate_api.ExecuteScriptRequest{
-			TimeoutMs:       util.Int32NilP(args.TimeoutMs),
+			TimeoutMs:       util.Int64NilP(args.TimeoutMs),
 			Script:          script,
 			ArgumentsScript: util.StringNilP(args.ArgumentsScript),
 		}

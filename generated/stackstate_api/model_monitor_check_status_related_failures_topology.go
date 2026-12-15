@@ -17,7 +17,7 @@ import (
 
 // MonitorCheckStatusRelatedFailuresTopology struct for MonitorCheckStatusRelatedFailuresTopology
 type MonitorCheckStatusRelatedFailuresTopology struct {
-	Distance int32  `json:"distance" yaml:"distance"`
+	Distance int64  `json:"distance" yaml:"distance"`
 	Relation string `json:"relation" yaml:"relation"`
 }
 
@@ -25,7 +25,7 @@ type MonitorCheckStatusRelatedFailuresTopology struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorCheckStatusRelatedFailuresTopology(distance int32, relation string) *MonitorCheckStatusRelatedFailuresTopology {
+func NewMonitorCheckStatusRelatedFailuresTopology(distance int64, relation string) *MonitorCheckStatusRelatedFailuresTopology {
 	this := MonitorCheckStatusRelatedFailuresTopology{}
 	this.Distance = distance
 	this.Relation = relation
@@ -41,9 +41,9 @@ func NewMonitorCheckStatusRelatedFailuresTopologyWithDefaults() *MonitorCheckSta
 }
 
 // GetDistance returns the Distance field value
-func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistance() int32 {
+func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistance() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -52,7 +52,7 @@ func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistance() int32 {
 
 // GetDistanceOk returns a tuple with the Distance field value
 // and a boolean to check if the value has been set.
-func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistanceOk() (*int32, bool) {
+func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistanceOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -60,7 +60,7 @@ func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistanceOk() (*int32, boo
 }
 
 // SetDistance sets field value
-func (o *MonitorCheckStatusRelatedFailuresTopology) SetDistance(v int32) {
+func (o *MonitorCheckStatusRelatedFailuresTopology) SetDistance(v int64) {
 	o.Distance = v
 }
 

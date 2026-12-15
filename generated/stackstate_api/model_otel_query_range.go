@@ -19,9 +19,9 @@ import (
 type OtelQueryRange struct {
 	Type string `json:"_type" yaml:"_type"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	Start int32 `json:"start" yaml:"start"`
+	Start int64 `json:"start" yaml:"start"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	End int32 `json:"end" yaml:"end"`
+	End int64 `json:"end" yaml:"end"`
 	// Positive Int64 decimal string giving the distance between evaluations in nanoseconds; independent of an explicit query lookback window.
 	StepNanos string `json:"stepNanos" yaml:"stepNanos"`
 }
@@ -30,7 +30,7 @@ type OtelQueryRange struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOtelQueryRange(type_ string, start int32, end int32, stepNanos string) *OtelQueryRange {
+func NewOtelQueryRange(type_ string, start int64, end int64, stepNanos string) *OtelQueryRange {
 	this := OtelQueryRange{}
 	this.Type = type_
 	this.Start = start
@@ -72,9 +72,9 @@ func (o *OtelQueryRange) SetType(v string) {
 }
 
 // GetStart returns the Start field value
-func (o *OtelQueryRange) GetStart() int32 {
+func (o *OtelQueryRange) GetStart() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -83,7 +83,7 @@ func (o *OtelQueryRange) GetStart() int32 {
 
 // GetStartOk returns a tuple with the Start field value
 // and a boolean to check if the value has been set.
-func (o *OtelQueryRange) GetStartOk() (*int32, bool) {
+func (o *OtelQueryRange) GetStartOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,14 +91,14 @@ func (o *OtelQueryRange) GetStartOk() (*int32, bool) {
 }
 
 // SetStart sets field value
-func (o *OtelQueryRange) SetStart(v int32) {
+func (o *OtelQueryRange) SetStart(v int64) {
 	o.Start = v
 }
 
 // GetEnd returns the End field value
-func (o *OtelQueryRange) GetEnd() int32 {
+func (o *OtelQueryRange) GetEnd() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -107,7 +107,7 @@ func (o *OtelQueryRange) GetEnd() int32 {
 
 // GetEndOk returns a tuple with the End field value
 // and a boolean to check if the value has been set.
-func (o *OtelQueryRange) GetEndOk() (*int32, bool) {
+func (o *OtelQueryRange) GetEndOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -115,7 +115,7 @@ func (o *OtelQueryRange) GetEndOk() (*int32, bool) {
 }
 
 // SetEnd sets field value
-func (o *OtelQueryRange) SetEnd(v int32) {
+func (o *OtelQueryRange) SetEnd(v int64) {
 	o.End = v
 }
 

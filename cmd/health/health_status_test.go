@@ -39,19 +39,19 @@ var (
 
 	ExpectedErrorsJson = []map[string]interface{}{
 		{
-			"count":   int32(0),
+			"count":   int64(0),
 			"message": ":shrug:",
 		},
 		{
-			"count":   int32(0),
+			"count":   int64(0),
 			"message": "health stream error",
 		},
 	}
 	ExpectedErrorsTable = printer.TableData{
 		Header: []string{"Message", "Count"},
 		Data: [][]interface{}{
-			{":shrug:", int32(0)},
-			{"health stream error", int32(0)},
+			{":shrug:", int64(0)},
+			{"health stream error", int64(0)},
 		},
 		MissingTableDataMsg: printer.NotFoundMsg{Types: "errors"},
 	}
@@ -152,7 +152,7 @@ func TestHealthStatusTopologyPrintToTable(t *testing.T) {
 	expectedTableCall := []printer.TableData{
 		{
 			Header:              []string{"Check state id", "Topology element identifier", "Number of matched topology elements"},
-			Data:                [][]interface{}{{"1", "id", int32(12)}},
+			Data:                [][]interface{}{{"1", "id", int64(12)}},
 			MissingTableDataMsg: printer.NotFoundMsg{Types: "health status"},
 		},
 	}
@@ -165,7 +165,7 @@ func TestHealthStatusTopologyPrintToJson(t *testing.T) {
 	di.ExecuteCommandWithContextUnsafe(&cli.Deps, cmd, "status", "--urn", "test:urn", "--topology-matches", "dummy", "-o", "json")
 	assert.Equal(t,
 		[]map[string]interface{}{{
-			"status": [][]interface{}{{"1", "id", int32(12)}},
+			"status": [][]interface{}{{"1", "id", int64(12)}},
 		}},
 		*cli.MockPrinter.PrintJsonCalls,
 	)
@@ -201,10 +201,10 @@ func TestHealthStatusWithSubStreamPrintToJson(t *testing.T) {
 	di.ExecuteCommandWithContextUnsafe(&cli.Deps, cmd, "status", "--urn", "test:urn", "--sub-stream-urn", "dummy-sub-stream", "-o", "json")
 	assert.Equal(t, []map[string]interface{}{
 		{
-			"check-state-count": int32(12),
+			"check-state-count": int64(12),
 			"consistency-state": map[string]interface{}{
-				"expiry-interval": int32(2000),
-				"repeat-interval": int32(2000),
+				"expiry-interval": int64(2000),
+				"repeat-interval": int64(2000),
 			},
 			"errors":  ExpectedErrorsJson,
 			"metrics": ExpectedMetricsJson,
@@ -250,10 +250,10 @@ func TestHealthStatusStreamPrintToJson(t *testing.T) {
 		{
 			"consistency-model": "stream consistency model",
 			"main-stream": map[string]interface{}{
-				"check-state-count": int32(2),
+				"check-state-count": int64(2),
 				"consistency-state": map[string]interface{}{
-					"expiry-interval": int32(2000),
-					"repeat-interval": int32(2000),
+					"expiry-interval": int64(2000),
+					"repeat-interval": int64(2000),
 				},
 				"errors":  ExpectedErrorsJson,
 				"metrics": ExpectedMetricsJson,

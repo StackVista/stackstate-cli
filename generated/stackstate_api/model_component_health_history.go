@@ -17,8 +17,8 @@ import (
 
 // ComponentHealthHistory struct for ComponentHealthHistory
 type ComponentHealthHistory struct {
-	StartTime int32 `json:"startTime" yaml:"startTime"`
-	EndTime   int32 `json:"endTime" yaml:"endTime"`
+	StartTime int64 `json:"startTime" yaml:"startTime"`
+	EndTime   int64 `json:"endTime" yaml:"endTime"`
 	// List of health state changes ordered from most recent to oldest.
 	HealthStateChanges []ComponentHealthChange `json:"healthStateChanges" yaml:"healthStateChanges"`
 	MuteIntervals      []MuteInterval          `json:"muteIntervals" yaml:"muteIntervals"`
@@ -28,7 +28,7 @@ type ComponentHealthHistory struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewComponentHealthHistory(startTime int32, endTime int32, healthStateChanges []ComponentHealthChange, muteIntervals []MuteInterval) *ComponentHealthHistory {
+func NewComponentHealthHistory(startTime int64, endTime int64, healthStateChanges []ComponentHealthChange, muteIntervals []MuteInterval) *ComponentHealthHistory {
 	this := ComponentHealthHistory{}
 	this.StartTime = startTime
 	this.EndTime = endTime
@@ -46,9 +46,9 @@ func NewComponentHealthHistoryWithDefaults() *ComponentHealthHistory {
 }
 
 // GetStartTime returns the StartTime field value
-func (o *ComponentHealthHistory) GetStartTime() int32 {
+func (o *ComponentHealthHistory) GetStartTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *ComponentHealthHistory) GetStartTime() int32 {
 
 // GetStartTimeOk returns a tuple with the StartTime field value
 // and a boolean to check if the value has been set.
-func (o *ComponentHealthHistory) GetStartTimeOk() (*int32, bool) {
+func (o *ComponentHealthHistory) GetStartTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,14 +65,14 @@ func (o *ComponentHealthHistory) GetStartTimeOk() (*int32, bool) {
 }
 
 // SetStartTime sets field value
-func (o *ComponentHealthHistory) SetStartTime(v int32) {
+func (o *ComponentHealthHistory) SetStartTime(v int64) {
 	o.StartTime = v
 }
 
 // GetEndTime returns the EndTime field value
-func (o *ComponentHealthHistory) GetEndTime() int32 {
+func (o *ComponentHealthHistory) GetEndTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -81,7 +81,7 @@ func (o *ComponentHealthHistory) GetEndTime() int32 {
 
 // GetEndTimeOk returns a tuple with the EndTime field value
 // and a boolean to check if the value has been set.
-func (o *ComponentHealthHistory) GetEndTimeOk() (*int32, bool) {
+func (o *ComponentHealthHistory) GetEndTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -89,7 +89,7 @@ func (o *ComponentHealthHistory) GetEndTimeOk() (*int32, bool) {
 }
 
 // SetEndTime sets field value
-func (o *ComponentHealthHistory) SetEndTime(v int32) {
+func (o *ComponentHealthHistory) SetEndTime(v int64) {
 	o.EndTime = v
 }
 

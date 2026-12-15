@@ -19,15 +19,15 @@ import (
 type GetKubernetesLogsInvalidPagination struct {
 	Type     string `json:"_type" yaml:"_type"`
 	Message  string `json:"message" yaml:"message"`
-	PageSize int32  `json:"pageSize" yaml:"pageSize"`
-	Page     int32  `json:"page" yaml:"page"`
+	PageSize int64  `json:"pageSize" yaml:"pageSize"`
+	Page     int64  `json:"page" yaml:"page"`
 }
 
 // NewGetKubernetesLogsInvalidPagination instantiates a new GetKubernetesLogsInvalidPagination object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetKubernetesLogsInvalidPagination(type_ string, message string, pageSize int32, page int32) *GetKubernetesLogsInvalidPagination {
+func NewGetKubernetesLogsInvalidPagination(type_ string, message string, pageSize int64, page int64) *GetKubernetesLogsInvalidPagination {
 	this := GetKubernetesLogsInvalidPagination{}
 	this.Type = type_
 	this.Message = message
@@ -93,9 +93,9 @@ func (o *GetKubernetesLogsInvalidPagination) SetMessage(v string) {
 }
 
 // GetPageSize returns the PageSize field value
-func (o *GetKubernetesLogsInvalidPagination) GetPageSize() int32 {
+func (o *GetKubernetesLogsInvalidPagination) GetPageSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -104,7 +104,7 @@ func (o *GetKubernetesLogsInvalidPagination) GetPageSize() int32 {
 
 // GetPageSizeOk returns a tuple with the PageSize field value
 // and a boolean to check if the value has been set.
-func (o *GetKubernetesLogsInvalidPagination) GetPageSizeOk() (*int32, bool) {
+func (o *GetKubernetesLogsInvalidPagination) GetPageSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -112,14 +112,14 @@ func (o *GetKubernetesLogsInvalidPagination) GetPageSizeOk() (*int32, bool) {
 }
 
 // SetPageSize sets field value
-func (o *GetKubernetesLogsInvalidPagination) SetPageSize(v int32) {
+func (o *GetKubernetesLogsInvalidPagination) SetPageSize(v int64) {
 	o.PageSize = v
 }
 
 // GetPage returns the Page field value
-func (o *GetKubernetesLogsInvalidPagination) GetPage() int32 {
+func (o *GetKubernetesLogsInvalidPagination) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -128,7 +128,7 @@ func (o *GetKubernetesLogsInvalidPagination) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *GetKubernetesLogsInvalidPagination) GetPageOk() (*int32, bool) {
+func (o *GetKubernetesLogsInvalidPagination) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -136,7 +136,7 @@ func (o *GetKubernetesLogsInvalidPagination) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *GetKubernetesLogsInvalidPagination) SetPage(v int32) {
+func (o *GetKubernetesLogsInvalidPagination) SetPage(v int64) {
 	o.Page = v
 }
 

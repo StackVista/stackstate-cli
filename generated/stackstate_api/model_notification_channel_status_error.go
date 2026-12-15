@@ -18,16 +18,16 @@ import (
 // NotificationChannelStatusError struct for NotificationChannelStatusError
 type NotificationChannelStatusError struct {
 	Category    string `json:"category" yaml:"category"`
-	Count       int32  `json:"count" yaml:"count"`
+	Count       int64  `json:"count" yaml:"count"`
 	Message     string `json:"message" yaml:"message"`
-	FirstSeenMs int32  `json:"firstSeenMs" yaml:"firstSeenMs"`
+	FirstSeenMs int64  `json:"firstSeenMs" yaml:"firstSeenMs"`
 }
 
 // NewNotificationChannelStatusError instantiates a new NotificationChannelStatusError object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNotificationChannelStatusError(category string, count int32, message string, firstSeenMs int32) *NotificationChannelStatusError {
+func NewNotificationChannelStatusError(category string, count int64, message string, firstSeenMs int64) *NotificationChannelStatusError {
 	this := NotificationChannelStatusError{}
 	this.Category = category
 	this.Count = count
@@ -69,9 +69,9 @@ func (o *NotificationChannelStatusError) SetCategory(v string) {
 }
 
 // GetCount returns the Count field value
-func (o *NotificationChannelStatusError) GetCount() int32 {
+func (o *NotificationChannelStatusError) GetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -80,7 +80,7 @@ func (o *NotificationChannelStatusError) GetCount() int32 {
 
 // GetCountOk returns a tuple with the Count field value
 // and a boolean to check if the value has been set.
-func (o *NotificationChannelStatusError) GetCountOk() (*int32, bool) {
+func (o *NotificationChannelStatusError) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -88,7 +88,7 @@ func (o *NotificationChannelStatusError) GetCountOk() (*int32, bool) {
 }
 
 // SetCount sets field value
-func (o *NotificationChannelStatusError) SetCount(v int32) {
+func (o *NotificationChannelStatusError) SetCount(v int64) {
 	o.Count = v
 }
 
@@ -117,9 +117,9 @@ func (o *NotificationChannelStatusError) SetMessage(v string) {
 }
 
 // GetFirstSeenMs returns the FirstSeenMs field value
-func (o *NotificationChannelStatusError) GetFirstSeenMs() int32 {
+func (o *NotificationChannelStatusError) GetFirstSeenMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -128,7 +128,7 @@ func (o *NotificationChannelStatusError) GetFirstSeenMs() int32 {
 
 // GetFirstSeenMsOk returns a tuple with the FirstSeenMs field value
 // and a boolean to check if the value has been set.
-func (o *NotificationChannelStatusError) GetFirstSeenMsOk() (*int32, bool) {
+func (o *NotificationChannelStatusError) GetFirstSeenMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -136,7 +136,7 @@ func (o *NotificationChannelStatusError) GetFirstSeenMsOk() (*int32, bool) {
 }
 
 // SetFirstSeenMs sets field value
-func (o *NotificationChannelStatusError) SetFirstSeenMs(v int32) {
+func (o *NotificationChannelStatusError) SetFirstSeenMs(v int64) {
 	o.FirstSeenMs = v
 }
 

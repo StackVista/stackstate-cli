@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MetricQuery** | **string** |  | 
 **ComponentTypeName** | **string** |  | 
-**TopN** | Pointer to **int32** |  | [optional] 
+**TopN** | Pointer to **int64** |  | [optional] 
 **Overrides** | Pointer to [**MonitorIdentifierLookupOverrides**](MonitorIdentifierLookupOverrides.md) |  | [optional] 
 
 ## Methods
@@ -70,20 +70,20 @@ SetComponentTypeName sets ComponentTypeName field to given value.
 
 ### GetTopN
 
-`func (o *MonitorIdentifierLookup) GetTopN() int32`
+`func (o *MonitorIdentifierLookup) GetTopN() int64`
 
 GetTopN returns the TopN field if non-nil, zero value otherwise.
 
 ### GetTopNOk
 
-`func (o *MonitorIdentifierLookup) GetTopNOk() (*int32, bool)`
+`func (o *MonitorIdentifierLookup) GetTopNOk() (*int64, bool)`
 
 GetTopNOk returns a tuple with the TopN field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTopN
 
-`func (o *MonitorIdentifierLookup) SetTopN(v int32)`
+`func (o *MonitorIdentifierLookup) SetTopN(v int64)`
 
 SetTopN sets TopN field to given value.
 

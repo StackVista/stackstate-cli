@@ -32,7 +32,7 @@ type ComponentQuery struct {
 	// The version for the instrumentation scope for the span https://opentelemetry.io/docs/specs/otel/glossary/#instrumentation-scope
 	ScopeVersion *string `json:"scopeVersion,omitempty" yaml:"scopeVersion,omitempty"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	Instant *int32 `json:"instant,omitempty" yaml:"instant,omitempty"`
+	Instant *int64 `json:"instant,omitempty" yaml:"instant,omitempty"`
 }
 
 // NewComponentQuery instantiates a new ComponentQuery object
@@ -302,9 +302,9 @@ func (o *ComponentQuery) SetScopeVersion(v string) {
 }
 
 // GetInstant returns the Instant field value if set, zero value otherwise.
-func (o *ComponentQuery) GetInstant() int32 {
+func (o *ComponentQuery) GetInstant() int64 {
 	if o == nil || o.Instant == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Instant
@@ -312,7 +312,7 @@ func (o *ComponentQuery) GetInstant() int32 {
 
 // GetInstantOk returns a tuple with the Instant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ComponentQuery) GetInstantOk() (*int32, bool) {
+func (o *ComponentQuery) GetInstantOk() (*int64, bool) {
 	if o == nil || o.Instant == nil {
 		return nil, false
 	}
@@ -328,8 +328,8 @@ func (o *ComponentQuery) HasInstant() bool {
 	return false
 }
 
-// SetInstant gets a reference to the given int32 and assigns it to the Instant field.
-func (o *ComponentQuery) SetInstant(v int32) {
+// SetInstant gets a reference to the given int64 and assigns it to the Instant field.
+func (o *ComponentQuery) SetInstant(v int64) {
 	o.Instant = &v
 }
 

@@ -18,7 +18,7 @@ import (
 // Message struct for Message
 type Message struct {
 	Key       string                 `json:"key" yaml:"key"`
-	Partition int32                  `json:"partition" yaml:"partition"`
+	Partition int64                  `json:"partition" yaml:"partition"`
 	Offset    int64                  `json:"offset" yaml:"offset"`
 	Message   map[string]interface{} `json:"message" yaml:"message"`
 }
@@ -27,7 +27,7 @@ type Message struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMessage(key string, partition int32, offset int64, message map[string]interface{}) *Message {
+func NewMessage(key string, partition int64, offset int64, message map[string]interface{}) *Message {
 	this := Message{}
 	this.Key = key
 	this.Partition = partition
@@ -69,9 +69,9 @@ func (o *Message) SetKey(v string) {
 }
 
 // GetPartition returns the Partition field value
-func (o *Message) GetPartition() int32 {
+func (o *Message) GetPartition() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -80,7 +80,7 @@ func (o *Message) GetPartition() int32 {
 
 // GetPartitionOk returns a tuple with the Partition field value
 // and a boolean to check if the value has been set.
-func (o *Message) GetPartitionOk() (*int32, bool) {
+func (o *Message) GetPartitionOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -88,7 +88,7 @@ func (o *Message) GetPartitionOk() (*int32, bool) {
 }
 
 // SetPartition sets field value
-func (o *Message) SetPartition(v int32) {
+func (o *Message) SetPartition(v int64) {
 	o.Partition = v
 }
 

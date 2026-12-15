@@ -18,13 +18,13 @@ import (
 // PersesGridItem struct for PersesGridItem
 type PersesGridItem struct {
 	// The x-coordinate of the item in the grid.
-	X int32 `json:"x" yaml:"x"`
+	X int64 `json:"x" yaml:"x"`
 	// The y-coordinate of the item in the grid.
-	Y int32 `json:"y" yaml:"y"`
+	Y int64 `json:"y" yaml:"y"`
 	// The width of the item in the grid.
-	Width int32 `json:"width" yaml:"width"`
+	Width int64 `json:"width" yaml:"width"`
 	// The height of the item in the grid.
-	Height  int32         `json:"height" yaml:"height"`
+	Height  int64         `json:"height" yaml:"height"`
 	Content PersesJSONRef `json:"content" yaml:"content"`
 }
 
@@ -32,7 +32,7 @@ type PersesGridItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPersesGridItem(x int32, y int32, width int32, height int32, content PersesJSONRef) *PersesGridItem {
+func NewPersesGridItem(x int64, y int64, width int64, height int64, content PersesJSONRef) *PersesGridItem {
 	this := PersesGridItem{}
 	this.X = x
 	this.Y = y
@@ -51,9 +51,9 @@ func NewPersesGridItemWithDefaults() *PersesGridItem {
 }
 
 // GetX returns the X field value
-func (o *PersesGridItem) GetX() int32 {
+func (o *PersesGridItem) GetX() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -62,7 +62,7 @@ func (o *PersesGridItem) GetX() int32 {
 
 // GetXOk returns a tuple with the X field value
 // and a boolean to check if the value has been set.
-func (o *PersesGridItem) GetXOk() (*int32, bool) {
+func (o *PersesGridItem) GetXOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,14 +70,14 @@ func (o *PersesGridItem) GetXOk() (*int32, bool) {
 }
 
 // SetX sets field value
-func (o *PersesGridItem) SetX(v int32) {
+func (o *PersesGridItem) SetX(v int64) {
 	o.X = v
 }
 
 // GetY returns the Y field value
-func (o *PersesGridItem) GetY() int32 {
+func (o *PersesGridItem) GetY() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -86,7 +86,7 @@ func (o *PersesGridItem) GetY() int32 {
 
 // GetYOk returns a tuple with the Y field value
 // and a boolean to check if the value has been set.
-func (o *PersesGridItem) GetYOk() (*int32, bool) {
+func (o *PersesGridItem) GetYOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -94,14 +94,14 @@ func (o *PersesGridItem) GetYOk() (*int32, bool) {
 }
 
 // SetY sets field value
-func (o *PersesGridItem) SetY(v int32) {
+func (o *PersesGridItem) SetY(v int64) {
 	o.Y = v
 }
 
 // GetWidth returns the Width field value
-func (o *PersesGridItem) GetWidth() int32 {
+func (o *PersesGridItem) GetWidth() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -110,7 +110,7 @@ func (o *PersesGridItem) GetWidth() int32 {
 
 // GetWidthOk returns a tuple with the Width field value
 // and a boolean to check if the value has been set.
-func (o *PersesGridItem) GetWidthOk() (*int32, bool) {
+func (o *PersesGridItem) GetWidthOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,14 +118,14 @@ func (o *PersesGridItem) GetWidthOk() (*int32, bool) {
 }
 
 // SetWidth sets field value
-func (o *PersesGridItem) SetWidth(v int32) {
+func (o *PersesGridItem) SetWidth(v int64) {
 	o.Width = v
 }
 
 // GetHeight returns the Height field value
-func (o *PersesGridItem) GetHeight() int32 {
+func (o *PersesGridItem) GetHeight() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *PersesGridItem) GetHeight() int32 {
 
 // GetHeightOk returns a tuple with the Height field value
 // and a boolean to check if the value has been set.
-func (o *PersesGridItem) GetHeightOk() (*int32, bool) {
+func (o *PersesGridItem) GetHeightOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *PersesGridItem) GetHeightOk() (*int32, bool) {
 }
 
 // SetHeight sets field value
-func (o *PersesGridItem) SetHeight(v int32) {
+func (o *PersesGridItem) SetHeight(v int64) {
 	o.Height = v
 }
 

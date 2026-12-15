@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Arguments** | Pointer to [**[]Argument**](Argument.md) |  | [optional] 
-**IntervalSeconds** | Pointer to **int32** |  | [optional] 
+**IntervalSeconds** | Pointer to **int64** |  | [optional] 
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasArguments returns a boolean if a field has been set.
 
 ### GetIntervalSeconds
 
-`func (o *MonitorPreview) GetIntervalSeconds() int32`
+`func (o *MonitorPreview) GetIntervalSeconds() int64`
 
 GetIntervalSeconds returns the IntervalSeconds field if non-nil, zero value otherwise.
 
 ### GetIntervalSecondsOk
 
-`func (o *MonitorPreview) GetIntervalSecondsOk() (*int32, bool)`
+`func (o *MonitorPreview) GetIntervalSecondsOk() (*int64, bool)`
 
 GetIntervalSecondsOk returns a tuple with the IntervalSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntervalSeconds
 
-`func (o *MonitorPreview) SetIntervalSeconds(v int32)`
+`func (o *MonitorPreview) SetIntervalSeconds(v int64)`
 
 SetIntervalSeconds sets IntervalSeconds field to given value.
 

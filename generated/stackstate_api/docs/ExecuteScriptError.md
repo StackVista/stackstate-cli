@@ -11,14 +11,14 @@ Name | Type | Description | Notes
 **Reason** | **string** |  | 
 **ActualReturnType** | **string** |  | 
 **ExpectedReturnType** | **string** |  | 
-**TimeoutMs** | **int32** |  | 
+**TimeoutMs** | **int64** |  | 
 **Error** | [**ExecuteScriptError**](ExecuteScriptError.md) |  | 
 
 ## Methods
 
 ### NewExecuteScriptError
 
-`func NewExecuteScriptError(type_ string, message string, errors []ExecuteScriptSyntaxErrorsErrorsInner, reason string, actualReturnType string, expectedReturnType string, timeoutMs int32, error_ ExecuteScriptError, ) *ExecuteScriptError`
+`func NewExecuteScriptError(type_ string, message string, errors []ExecuteScriptSyntaxErrorsErrorsInner, reason string, actualReturnType string, expectedReturnType string, timeoutMs int64, error_ ExecuteScriptError, ) *ExecuteScriptError`
 
 NewExecuteScriptError instantiates a new ExecuteScriptError object
 This constructor will assign default values to properties that have it defined,
@@ -180,20 +180,20 @@ SetExpectedReturnType sets ExpectedReturnType field to given value.
 
 ### GetTimeoutMs
 
-`func (o *ExecuteScriptError) GetTimeoutMs() int32`
+`func (o *ExecuteScriptError) GetTimeoutMs() int64`
 
 GetTimeoutMs returns the TimeoutMs field if non-nil, zero value otherwise.
 
 ### GetTimeoutMsOk
 
-`func (o *ExecuteScriptError) GetTimeoutMsOk() (*int32, bool)`
+`func (o *ExecuteScriptError) GetTimeoutMsOk() (*int64, bool)`
 
 GetTimeoutMsOk returns a tuple with the TimeoutMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimeoutMs
 
-`func (o *ExecuteScriptError) SetTimeoutMs(v int32)`
+`func (o *ExecuteScriptError) SetTimeoutMs(v int64)`
 
 SetTimeoutMs sets TimeoutMs field to given value.
 

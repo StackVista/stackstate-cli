@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Type** | **string** |  | 
 **Query** | **string** | Individual metric query that returns a timeseries for a specific cell. | 
 **Unit** | Pointer to **string** |  | [optional] 
-**DecimalPlaces** | Pointer to **int32** |  | [optional] 
+**DecimalPlaces** | Pointer to **int64** |  | [optional] 
 **Sparkline** | Pointer to **bool** |  | [optional] 
 **MetricId** | Pointer to **string** |  | [optional] 
 
@@ -97,20 +97,20 @@ HasUnit returns a boolean if a field has been set.
 
 ### GetDecimalPlaces
 
-`func (o *MetricProjection) GetDecimalPlaces() int32`
+`func (o *MetricProjection) GetDecimalPlaces() int64`
 
 GetDecimalPlaces returns the DecimalPlaces field if non-nil, zero value otherwise.
 
 ### GetDecimalPlacesOk
 
-`func (o *MetricProjection) GetDecimalPlacesOk() (*int32, bool)`
+`func (o *MetricProjection) GetDecimalPlacesOk() (*int64, bool)`
 
 GetDecimalPlacesOk returns a tuple with the DecimalPlaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimalPlaces
 
-`func (o *MetricProjection) SetDecimalPlaces(v int32)`
+`func (o *MetricProjection) SetDecimalPlaces(v int64)`
 
 SetDecimalPlaces sets DecimalPlaces field to given value.
 

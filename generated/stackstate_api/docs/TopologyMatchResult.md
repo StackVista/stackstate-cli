@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MatchedCheckStates** | **int32** |  | 
+**MatchedCheckStates** | **int64** |  | 
 **UnmatchedCheckStates** | [**[]UnmatchedCheckState**](UnmatchedCheckState.md) |  | 
 **MultipleMatchesCheckStates** | [**[]MultipleMatchesCheckState**](MultipleMatchesCheckState.md) |  | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewTopologyMatchResult
 
-`func NewTopologyMatchResult(matchedCheckStates int32, unmatchedCheckStates []UnmatchedCheckState, multipleMatchesCheckStates []MultipleMatchesCheckState, ) *TopologyMatchResult`
+`func NewTopologyMatchResult(matchedCheckStates int64, unmatchedCheckStates []UnmatchedCheckState, multipleMatchesCheckStates []MultipleMatchesCheckState, ) *TopologyMatchResult`
 
 NewTopologyMatchResult instantiates a new TopologyMatchResult object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetMatchedCheckStates
 
-`func (o *TopologyMatchResult) GetMatchedCheckStates() int32`
+`func (o *TopologyMatchResult) GetMatchedCheckStates() int64`
 
 GetMatchedCheckStates returns the MatchedCheckStates field if non-nil, zero value otherwise.
 
 ### GetMatchedCheckStatesOk
 
-`func (o *TopologyMatchResult) GetMatchedCheckStatesOk() (*int32, bool)`
+`func (o *TopologyMatchResult) GetMatchedCheckStatesOk() (*int64, bool)`
 
 GetMatchedCheckStatesOk returns a tuple with the MatchedCheckStates field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMatchedCheckStates
 
-`func (o *TopologyMatchResult) SetMatchedCheckStates(v int32)`
+`func (o *TopologyMatchResult) SetMatchedCheckStates(v int64)`
 
 SetMatchedCheckStates sets MatchedCheckStates field to given value.
 

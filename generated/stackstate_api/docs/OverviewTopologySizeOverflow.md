@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**MaxSize** | **int32** | Maximum allowed topology size. | 
+**MaxSize** | **int64** | Maximum allowed topology size. | 
 
 ## Methods
 
 ### NewOverviewTopologySizeOverflow
 
-`func NewOverviewTopologySizeOverflow(type_ string, maxSize int32, ) *OverviewTopologySizeOverflow`
+`func NewOverviewTopologySizeOverflow(type_ string, maxSize int64, ) *OverviewTopologySizeOverflow`
 
 NewOverviewTopologySizeOverflow instantiates a new OverviewTopologySizeOverflow object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetType sets Type field to given value.
 
 ### GetMaxSize
 
-`func (o *OverviewTopologySizeOverflow) GetMaxSize() int32`
+`func (o *OverviewTopologySizeOverflow) GetMaxSize() int64`
 
 GetMaxSize returns the MaxSize field if non-nil, zero value otherwise.
 
 ### GetMaxSizeOk
 
-`func (o *OverviewTopologySizeOverflow) GetMaxSizeOk() (*int32, bool)`
+`func (o *OverviewTopologySizeOverflow) GetMaxSizeOk() (*int64, bool)`
 
 GetMaxSizeOk returns a tuple with the MaxSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxSize
 
-`func (o *OverviewTopologySizeOverflow) SetMaxSize(v int32)`
+`func (o *OverviewTopologySizeOverflow) SetMaxSize(v int64)`
 
 SetMaxSize sets MaxSize field to given value.
 

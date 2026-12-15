@@ -29,17 +29,17 @@ import (
 )
 
 func main() {
-    from := int32(56) // int32 | Logs initial timestamp.
-    to := int32(56) // int32 | Logs last timestamp.
+    from := int64(56) // int64 | Logs initial timestamp.
+    to := int64(56) // int64 | Logs last timestamp.
     podUID := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Find only logs for the given pod UID.
     cluster := "cluster_example" // string | Cluster name which identifies the scope of the RBAC data
-    pageSize := int32(56) // int32 | Maximum number of the log lines in the result. (optional) (default to 25)
-    page := int32(56) // int32 | The page for which the log lines of pageSize must be returned. (optional) (default to 1)
+    pageSize := int64(56) // int64 | Maximum number of the log lines in the result. (optional) (default to 25)
+    page := int64(56) // int64 | The page for which the log lines of pageSize must be returned. (optional) (default to 1)
     query := "query_example" // string | Find only logs containing query text. (optional)
     containerNames := []string{"Inner_example"} // []string | Find only logs for the given container names. (optional)
     direction := openapiclient.LogsDirection("NEWEST") // LogsDirection | Fetch Oldest or Newest first. (optional) (default to "NEWEST")
     severity := []openapiclient.LogSeverity{openapiclient.LogSeverity("WARNING")} // []LogSeverity | Search a specific log severity WARN, ERROR, OTHER. (optional)
-    topologyTime := int32(56) // int32 | A timestamp at which the pod existed. If not given the pod is queried at current time. (optional)
+    topologyTime := int64(56) // int64 | A timestamp at which the pod existed. If not given the pod is queried at current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -64,17 +64,17 @@ Other parameters are passed through a pointer to a apiGetKubernetesLogsRequest s
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **from** | **int32** | Logs initial timestamp. | 
- **to** | **int32** | Logs last timestamp. | 
+ **from** | **int64** | Logs initial timestamp. | 
+ **to** | **int64** | Logs last timestamp. | 
  **podUID** | **string** | Find only logs for the given pod UID. | 
  **cluster** | **string** | Cluster name which identifies the scope of the RBAC data | 
- **pageSize** | **int32** | Maximum number of the log lines in the result. | [default to 25]
- **page** | **int32** | The page for which the log lines of pageSize must be returned. | [default to 1]
+ **pageSize** | **int64** | Maximum number of the log lines in the result. | [default to 25]
+ **page** | **int64** | The page for which the log lines of pageSize must be returned. | [default to 1]
  **query** | **string** | Find only logs containing query text. | 
  **containerNames** | **[]string** | Find only logs for the given container names. | 
  **direction** | [**LogsDirection**](LogsDirection.md) | Fetch Oldest or Newest first. | [default to &quot;NEWEST&quot;]
  **severity** | [**[]LogSeverity**](LogSeverity.md) | Search a specific log severity WARN, ERROR, OTHER. | 
- **topologyTime** | **int32** | A timestamp at which the pod existed. If not given the pod is queried at current time. | 
+ **topologyTime** | **int64** | A timestamp at which the pod existed. If not given the pod is queried at current time. | 
 
 ### Return type
 
@@ -113,11 +113,11 @@ import (
 )
 
 func main() {
-    from := int32(56) // int32 | Logs initial timestamp.
-    to := int32(56) // int32 | Logs last timestamp.
+    from := int64(56) // int64 | Logs initial timestamp.
+    to := int64(56) // int64 | Logs last timestamp.
     podUID := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Find only logs for the given pod UID.
     cluster := "cluster_example" // string | Cluster name which identifies the scope of the RBAC data
-    topologyTime := int32(56) // int32 | A timestamp at which the pod existed. If not given the pod is queried at current time. (optional)
+    topologyTime := int64(56) // int64 | A timestamp at which the pod existed. If not given the pod is queried at current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -142,11 +142,11 @@ Other parameters are passed through a pointer to a apiGetKubernetesLogsAutocompl
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **from** | **int32** | Logs initial timestamp. | 
- **to** | **int32** | Logs last timestamp. | 
+ **from** | **int64** | Logs initial timestamp. | 
+ **to** | **int64** | Logs last timestamp. | 
  **podUID** | **string** | Find only logs for the given pod UID. | 
  **cluster** | **string** | Cluster name which identifies the scope of the RBAC data | 
- **topologyTime** | **int32** | A timestamp at which the pod existed. If not given the pod is queried at current time. | 
+ **topologyTime** | **int64** | A timestamp at which the pod existed. If not given the pod is queried at current time. | 
 
 ### Return type
 
@@ -185,15 +185,15 @@ import (
 )
 
 func main() {
-    from := int32(56) // int32 | Logs initial timestamp.
-    to := int32(56) // int32 | Logs last timestamp.
+    from := int64(56) // int64 | Logs initial timestamp.
+    to := int64(56) // int64 | Logs last timestamp.
     podUID := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Find only logs for the given pod UID.
     cluster := "cluster_example" // string | Cluster name which identifies the scope of the RBAC data
-    bucketsCount := int32(56) // int32 | The number of histogram buckets.
+    bucketsCount := int64(56) // int64 | The number of histogram buckets.
     query := "query_example" // string | Find only logs containing query text. (optional)
     containerNames := []string{"Inner_example"} // []string | Find only logs for the given container names. (optional)
     severity := []openapiclient.LogSeverity{openapiclient.LogSeverity("WARNING")} // []LogSeverity | Search a specific log severity WARN, ERROR, OTHER. (optional)
-    topologyTime := int32(56) // int32 | A timestamp at which the pod existed. If not given the pod is queried at current time. (optional)
+    topologyTime := int64(56) // int64 | A timestamp at which the pod existed. If not given the pod is queried at current time. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -218,15 +218,15 @@ Other parameters are passed through a pointer to a apiGetKubernetesLogsHistogram
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **from** | **int32** | Logs initial timestamp. | 
- **to** | **int32** | Logs last timestamp. | 
+ **from** | **int64** | Logs initial timestamp. | 
+ **to** | **int64** | Logs last timestamp. | 
  **podUID** | **string** | Find only logs for the given pod UID. | 
  **cluster** | **string** | Cluster name which identifies the scope of the RBAC data | 
- **bucketsCount** | **int32** | The number of histogram buckets. | 
+ **bucketsCount** | **int64** | The number of histogram buckets. | 
  **query** | **string** | Find only logs containing query text. | 
  **containerNames** | **[]string** | Find only logs for the given container names. | 
  **severity** | [**[]LogSeverity**](LogSeverity.md) | Search a specific log severity WARN, ERROR, OTHER. | 
- **topologyTime** | **int32** | A timestamp at which the pod existed. If not given the pod is queried at current time. | 
+ **topologyTime** | **int64** | A timestamp at which the pod existed. If not given the pod is queried at current time. | 
 
 ### Return type
 

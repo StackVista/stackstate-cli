@@ -17,7 +17,7 @@ import (
 
 // HealthStreamMetrics struct for HealthStreamMetrics
 type HealthStreamMetrics struct {
-	BucketSizeSeconds int32               `json:"bucketSizeSeconds" yaml:"bucketSizeSeconds"`
+	BucketSizeSeconds int64               `json:"bucketSizeSeconds" yaml:"bucketSizeSeconds"`
 	LatencySeconds    []MetricBucketValue `json:"latencySeconds,omitempty" yaml:"latencySeconds,omitempty"`
 	MessagePerSecond  []MetricBucketValue `json:"messagePerSecond,omitempty" yaml:"messagePerSecond,omitempty"`
 	CreatesPerSecond  []MetricBucketValue `json:"createsPerSecond,omitempty" yaml:"createsPerSecond,omitempty"`
@@ -29,7 +29,7 @@ type HealthStreamMetrics struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHealthStreamMetrics(bucketSizeSeconds int32) *HealthStreamMetrics {
+func NewHealthStreamMetrics(bucketSizeSeconds int64) *HealthStreamMetrics {
 	this := HealthStreamMetrics{}
 	this.BucketSizeSeconds = bucketSizeSeconds
 	return &this
@@ -44,9 +44,9 @@ func NewHealthStreamMetricsWithDefaults() *HealthStreamMetrics {
 }
 
 // GetBucketSizeSeconds returns the BucketSizeSeconds field value
-func (o *HealthStreamMetrics) GetBucketSizeSeconds() int32 {
+func (o *HealthStreamMetrics) GetBucketSizeSeconds() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -55,7 +55,7 @@ func (o *HealthStreamMetrics) GetBucketSizeSeconds() int32 {
 
 // GetBucketSizeSecondsOk returns a tuple with the BucketSizeSeconds field value
 // and a boolean to check if the value has been set.
-func (o *HealthStreamMetrics) GetBucketSizeSecondsOk() (*int32, bool) {
+func (o *HealthStreamMetrics) GetBucketSizeSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -63,7 +63,7 @@ func (o *HealthStreamMetrics) GetBucketSizeSecondsOk() (*int32, bool) {
 }
 
 // SetBucketSizeSeconds sets field value
-func (o *HealthStreamMetrics) SetBucketSizeSeconds(v int32) {
+func (o *HealthStreamMetrics) SetBucketSizeSeconds(v int64) {
 	o.BucketSizeSeconds = v
 }
 

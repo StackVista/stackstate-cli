@@ -9,7 +9,7 @@ func SafeIntPointerToString(number *int64) string {
 	return fmt.Sprintf("%d", *number)
 }
 
-func Int32NilP(nr int32) *int32 {
+func Int64NilP(nr int64) *int64 {
 	if nr == 0 {
 		return nil
 	}

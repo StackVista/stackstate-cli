@@ -19,7 +19,7 @@ import (
 type MonitorIdentifierLookup struct {
 	MetricQuery       string                            `json:"metricQuery" yaml:"metricQuery"`
 	ComponentTypeName string                            `json:"componentTypeName" yaml:"componentTypeName"`
-	TopN              *int32                            `json:"topN,omitempty" yaml:"topN,omitempty"`
+	TopN              *int64                            `json:"topN,omitempty" yaml:"topN,omitempty"`
 	Overrides         *MonitorIdentifierLookupOverrides `json:"overrides,omitempty" yaml:"overrides,omitempty"`
 }
 
@@ -91,9 +91,9 @@ func (o *MonitorIdentifierLookup) SetComponentTypeName(v string) {
 }
 
 // GetTopN returns the TopN field value if set, zero value otherwise.
-func (o *MonitorIdentifierLookup) GetTopN() int32 {
+func (o *MonitorIdentifierLookup) GetTopN() int64 {
 	if o == nil || o.TopN == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.TopN
@@ -101,7 +101,7 @@ func (o *MonitorIdentifierLookup) GetTopN() int32 {
 
 // GetTopNOk returns a tuple with the TopN field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorIdentifierLookup) GetTopNOk() (*int32, bool) {
+func (o *MonitorIdentifierLookup) GetTopNOk() (*int64, bool) {
 	if o == nil || o.TopN == nil {
 		return nil, false
 	}
@@ -117,8 +117,8 @@ func (o *MonitorIdentifierLookup) HasTopN() bool {
 	return false
 }
 
-// SetTopN gets a reference to the given int32 and assigns it to the TopN field.
-func (o *MonitorIdentifierLookup) SetTopN(v int32) {
+// SetTopN gets a reference to the given int64 and assigns it to the TopN field.
+func (o *MonitorIdentifierLookup) SetTopN(v int64) {
 	o.TopN = &v
 }
 

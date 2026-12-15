@@ -20,9 +20,9 @@ type EventBucket struct {
 	// Total logs record count in the bucket.
 	Count int64 `json:"count" yaml:"count"`
 	// The bucket initial timestamp.
-	StartTime int32 `json:"startTime" yaml:"startTime"`
+	StartTime int64 `json:"startTime" yaml:"startTime"`
 	// The bucket final timestamp.
-	EndTime         int32                 `json:"endTime" yaml:"endTime"`
+	EndTime         int64                 `json:"endTime" yaml:"endTime"`
 	CategoryBuckets []EventCategoryBucket `json:"categoryBuckets" yaml:"categoryBuckets"`
 }
 
@@ -30,7 +30,7 @@ type EventBucket struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEventBucket(count int64, startTime int32, endTime int32, categoryBuckets []EventCategoryBucket) *EventBucket {
+func NewEventBucket(count int64, startTime int64, endTime int64, categoryBuckets []EventCategoryBucket) *EventBucket {
 	this := EventBucket{}
 	this.Count = count
 	this.StartTime = startTime
@@ -72,9 +72,9 @@ func (o *EventBucket) SetCount(v int64) {
 }
 
 // GetStartTime returns the StartTime field value
-func (o *EventBucket) GetStartTime() int32 {
+func (o *EventBucket) GetStartTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -83,7 +83,7 @@ func (o *EventBucket) GetStartTime() int32 {
 
 // GetStartTimeOk returns a tuple with the StartTime field value
 // and a boolean to check if the value has been set.
-func (o *EventBucket) GetStartTimeOk() (*int32, bool) {
+func (o *EventBucket) GetStartTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,14 +91,14 @@ func (o *EventBucket) GetStartTimeOk() (*int32, bool) {
 }
 
 // SetStartTime sets field value
-func (o *EventBucket) SetStartTime(v int32) {
+func (o *EventBucket) SetStartTime(v int64) {
 	o.StartTime = v
 }
 
 // GetEndTime returns the EndTime field value
-func (o *EventBucket) GetEndTime() int32 {
+func (o *EventBucket) GetEndTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -107,7 +107,7 @@ func (o *EventBucket) GetEndTime() int32 {
 
 // GetEndTimeOk returns a tuple with the EndTime field value
 // and a boolean to check if the value has been set.
-func (o *EventBucket) GetEndTimeOk() (*int32, bool) {
+func (o *EventBucket) GetEndTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -115,7 +115,7 @@ func (o *EventBucket) GetEndTimeOk() (*int32, bool) {
 }
 
 // SetEndTime sets field value
-func (o *EventBucket) SetEndTime(v int32) {
+func (o *EventBucket) SetEndTime(v int64) {
 	o.EndTime = v
 }
 

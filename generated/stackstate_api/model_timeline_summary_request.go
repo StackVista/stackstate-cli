@@ -19,10 +19,10 @@ import (
 type TimelineSummaryRequest struct {
 	Arguments TimelineSummaryRequestArguments `json:"arguments" yaml:"arguments"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	StartTime int32 `json:"startTime" yaml:"startTime"`
+	StartTime int64 `json:"startTime" yaml:"startTime"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	EndTime              *int32        `json:"endTime,omitempty" yaml:"endTime,omitempty"`
-	HistogramBucketCount int32         `json:"histogramBucketCount" yaml:"histogramBucketCount"`
+	EndTime              *int64        `json:"endTime,omitempty" yaml:"endTime,omitempty"`
+	HistogramBucketCount int64         `json:"histogramBucketCount" yaml:"histogramBucketCount"`
 	EventFilters         *EventFilters `json:"eventFilters,omitempty" yaml:"eventFilters,omitempty"`
 }
 
@@ -30,7 +30,7 @@ type TimelineSummaryRequest struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimelineSummaryRequest(arguments TimelineSummaryRequestArguments, startTime int32, histogramBucketCount int32) *TimelineSummaryRequest {
+func NewTimelineSummaryRequest(arguments TimelineSummaryRequestArguments, startTime int64, histogramBucketCount int64) *TimelineSummaryRequest {
 	this := TimelineSummaryRequest{}
 	this.Arguments = arguments
 	this.StartTime = startTime
@@ -71,9 +71,9 @@ func (o *TimelineSummaryRequest) SetArguments(v TimelineSummaryRequestArguments)
 }
 
 // GetStartTime returns the StartTime field value
-func (o *TimelineSummaryRequest) GetStartTime() int32 {
+func (o *TimelineSummaryRequest) GetStartTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *TimelineSummaryRequest) GetStartTime() int32 {
 
 // GetStartTimeOk returns a tuple with the StartTime field value
 // and a boolean to check if the value has been set.
-func (o *TimelineSummaryRequest) GetStartTimeOk() (*int32, bool) {
+func (o *TimelineSummaryRequest) GetStartTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,14 +90,14 @@ func (o *TimelineSummaryRequest) GetStartTimeOk() (*int32, bool) {
 }
 
 // SetStartTime sets field value
-func (o *TimelineSummaryRequest) SetStartTime(v int32) {
+func (o *TimelineSummaryRequest) SetStartTime(v int64) {
 	o.StartTime = v
 }
 
 // GetEndTime returns the EndTime field value if set, zero value otherwise.
-func (o *TimelineSummaryRequest) GetEndTime() int32 {
+func (o *TimelineSummaryRequest) GetEndTime() int64 {
 	if o == nil || o.EndTime == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.EndTime
@@ -105,7 +105,7 @@ func (o *TimelineSummaryRequest) GetEndTime() int32 {
 
 // GetEndTimeOk returns a tuple with the EndTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TimelineSummaryRequest) GetEndTimeOk() (*int32, bool) {
+func (o *TimelineSummaryRequest) GetEndTimeOk() (*int64, bool) {
 	if o == nil || o.EndTime == nil {
 		return nil, false
 	}
@@ -121,15 +121,15 @@ func (o *TimelineSummaryRequest) HasEndTime() bool {
 	return false
 }
 
-// SetEndTime gets a reference to the given int32 and assigns it to the EndTime field.
-func (o *TimelineSummaryRequest) SetEndTime(v int32) {
+// SetEndTime gets a reference to the given int64 and assigns it to the EndTime field.
+func (o *TimelineSummaryRequest) SetEndTime(v int64) {
 	o.EndTime = &v
 }
 
 // GetHistogramBucketCount returns the HistogramBucketCount field value
-func (o *TimelineSummaryRequest) GetHistogramBucketCount() int32 {
+func (o *TimelineSummaryRequest) GetHistogramBucketCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -138,7 +138,7 @@ func (o *TimelineSummaryRequest) GetHistogramBucketCount() int32 {
 
 // GetHistogramBucketCountOk returns a tuple with the HistogramBucketCount field value
 // and a boolean to check if the value has been set.
-func (o *TimelineSummaryRequest) GetHistogramBucketCountOk() (*int32, bool) {
+func (o *TimelineSummaryRequest) GetHistogramBucketCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -146,7 +146,7 @@ func (o *TimelineSummaryRequest) GetHistogramBucketCountOk() (*int32, bool) {
 }
 
 // SetHistogramBucketCount sets field value
-func (o *TimelineSummaryRequest) SetHistogramBucketCount(v int32) {
+func (o *TimelineSummaryRequest) SetHistogramBucketCount(v int64) {
 	o.HistogramBucketCount = v
 }
 

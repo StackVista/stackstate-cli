@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Identifier** | **string** |  | 
-**TopologyTime** | **int32** |  | 
+**TopologyTime** | **int64** |  | 
 **CheckStatuses** | [**[]MonitorCheckStatusRelatedFailuresCheckStatus**](MonitorCheckStatusRelatedFailuresCheckStatus.md) |  | 
 
 ## Methods
 
 ### NewMonitorCheckStatusRelatedFailures
 
-`func NewMonitorCheckStatusRelatedFailures(identifier string, topologyTime int32, checkStatuses []MonitorCheckStatusRelatedFailuresCheckStatus, ) *MonitorCheckStatusRelatedFailures`
+`func NewMonitorCheckStatusRelatedFailures(identifier string, topologyTime int64, checkStatuses []MonitorCheckStatusRelatedFailuresCheckStatus, ) *MonitorCheckStatusRelatedFailures`
 
 NewMonitorCheckStatusRelatedFailures instantiates a new MonitorCheckStatusRelatedFailures object
 This constructor will assign default values to properties that have it defined,
@@ -49,20 +49,20 @@ SetIdentifier sets Identifier field to given value.
 
 ### GetTopologyTime
 
-`func (o *MonitorCheckStatusRelatedFailures) GetTopologyTime() int32`
+`func (o *MonitorCheckStatusRelatedFailures) GetTopologyTime() int64`
 
 GetTopologyTime returns the TopologyTime field if non-nil, zero value otherwise.
 
 ### GetTopologyTimeOk
 
-`func (o *MonitorCheckStatusRelatedFailures) GetTopologyTimeOk() (*int32, bool)`
+`func (o *MonitorCheckStatusRelatedFailures) GetTopologyTimeOk() (*int64, bool)`
 
 GetTopologyTimeOk returns a tuple with the TopologyTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTopologyTime
 
-`func (o *MonitorCheckStatusRelatedFailures) SetTopologyTime(v int32)`
+`func (o *MonitorCheckStatusRelatedFailures) SetTopologyTime(v int64)`
 
 SetTopologyTime sets TopologyTime field to given value.
 

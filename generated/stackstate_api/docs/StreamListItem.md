@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Urn** | **string** |  | 
 **ConsistencyModel** | **string** |  | 
-**SubStreams** | **int32** |  | 
+**SubStreams** | **int64** |  | 
 
 ## Methods
 
 ### NewStreamListItem
 
-`func NewStreamListItem(urn string, consistencyModel string, subStreams int32, ) *StreamListItem`
+`func NewStreamListItem(urn string, consistencyModel string, subStreams int64, ) *StreamListItem`
 
 NewStreamListItem instantiates a new StreamListItem object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetConsistencyModel sets ConsistencyModel field to given value.
 
 ### GetSubStreams
 
-`func (o *StreamListItem) GetSubStreams() int32`
+`func (o *StreamListItem) GetSubStreams() int64`
 
 GetSubStreams returns the SubStreams field if non-nil, zero value otherwise.
 
 ### GetSubStreamsOk
 
-`func (o *StreamListItem) GetSubStreamsOk() (*int32, bool)`
+`func (o *StreamListItem) GetSubStreamsOk() (*int64, bool)`
 
 GetSubStreamsOk returns a tuple with the SubStreams field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSubStreams
 
-`func (o *StreamListItem) SetSubStreams(v int32)`
+`func (o *StreamListItem) SetSubStreams(v int64)`
 
 SetSubStreams sets SubStreams field to given value.
 

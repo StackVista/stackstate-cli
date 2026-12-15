@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BucketSizeSeconds** | **int32** |  | 
+**BucketSizeSeconds** | **int64** |  | 
 **LatencySeconds** | Pointer to [**[]MetricBucketValue**](MetricBucketValue.md) |  | [optional] 
 
 ## Methods
 
 ### NewOtelMappingMetrics
 
-`func NewOtelMappingMetrics(bucketSizeSeconds int32, ) *OtelMappingMetrics`
+`func NewOtelMappingMetrics(bucketSizeSeconds int64, ) *OtelMappingMetrics`
 
 NewOtelMappingMetrics instantiates a new OtelMappingMetrics object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetBucketSizeSeconds
 
-`func (o *OtelMappingMetrics) GetBucketSizeSeconds() int32`
+`func (o *OtelMappingMetrics) GetBucketSizeSeconds() int64`
 
 GetBucketSizeSeconds returns the BucketSizeSeconds field if non-nil, zero value otherwise.
 
 ### GetBucketSizeSecondsOk
 
-`func (o *OtelMappingMetrics) GetBucketSizeSecondsOk() (*int32, bool)`
+`func (o *OtelMappingMetrics) GetBucketSizeSecondsOk() (*int64, bool)`
 
 GetBucketSizeSecondsOk returns a tuple with the BucketSizeSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBucketSizeSeconds
 
-`func (o *OtelMappingMetrics) SetBucketSizeSeconds(v int32)`
+`func (o *OtelMappingMetrics) SetBucketSizeSeconds(v int64)`
 
 SetBucketSizeSeconds sets BucketSizeSeconds field to given value.
 

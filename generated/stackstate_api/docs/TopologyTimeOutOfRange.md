@@ -6,15 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**TopologyTimeMs** | **int32** |  | 
-**LowerBoundMs** | **int32** |  | 
+**TopologyTimeMs** | **int64** |  | 
+**LowerBoundMs** | **int64** |  | 
 **UpperBound** | **string** |  | 
 
 ## Methods
 
 ### NewTopologyTimeOutOfRange
 
-`func NewTopologyTimeOutOfRange(type_ string, message string, topologyTimeMs int32, lowerBoundMs int32, upperBound string, ) *TopologyTimeOutOfRange`
+`func NewTopologyTimeOutOfRange(type_ string, message string, topologyTimeMs int64, lowerBoundMs int64, upperBound string, ) *TopologyTimeOutOfRange`
 
 NewTopologyTimeOutOfRange instantiates a new TopologyTimeOutOfRange object
 This constructor will assign default values to properties that have it defined,
@@ -71,40 +71,40 @@ SetMessage sets Message field to given value.
 
 ### GetTopologyTimeMs
 
-`func (o *TopologyTimeOutOfRange) GetTopologyTimeMs() int32`
+`func (o *TopologyTimeOutOfRange) GetTopologyTimeMs() int64`
 
 GetTopologyTimeMs returns the TopologyTimeMs field if non-nil, zero value otherwise.
 
 ### GetTopologyTimeMsOk
 
-`func (o *TopologyTimeOutOfRange) GetTopologyTimeMsOk() (*int32, bool)`
+`func (o *TopologyTimeOutOfRange) GetTopologyTimeMsOk() (*int64, bool)`
 
 GetTopologyTimeMsOk returns a tuple with the TopologyTimeMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTopologyTimeMs
 
-`func (o *TopologyTimeOutOfRange) SetTopologyTimeMs(v int32)`
+`func (o *TopologyTimeOutOfRange) SetTopologyTimeMs(v int64)`
 
 SetTopologyTimeMs sets TopologyTimeMs field to given value.
 
 
 ### GetLowerBoundMs
 
-`func (o *TopologyTimeOutOfRange) GetLowerBoundMs() int32`
+`func (o *TopologyTimeOutOfRange) GetLowerBoundMs() int64`
 
 GetLowerBoundMs returns the LowerBoundMs field if non-nil, zero value otherwise.
 
 ### GetLowerBoundMsOk
 
-`func (o *TopologyTimeOutOfRange) GetLowerBoundMsOk() (*int32, bool)`
+`func (o *TopologyTimeOutOfRange) GetLowerBoundMsOk() (*int64, bool)`
 
 GetLowerBoundMsOk returns a tuple with the LowerBoundMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLowerBoundMs
 
-`func (o *TopologyTimeOutOfRange) SetLowerBoundMs(v int32)`
+`func (o *TopologyTimeOutOfRange) SetLowerBoundMs(v int64)`
 
 SetLowerBoundMs sets LowerBoundMs field to given value.
 

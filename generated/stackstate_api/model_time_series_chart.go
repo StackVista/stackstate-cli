@@ -19,7 +19,7 @@ import (
 type TimeSeriesChart struct {
 	Type         string           `json:"_type" yaml:"_type"`
 	Unit         *string          `json:"unit,omitempty" yaml:"unit,omitempty"`
-	Decimals     *int32           `json:"decimals,omitempty" yaml:"decimals,omitempty"`
+	Decimals     *int64           `json:"decimals,omitempty" yaml:"decimals,omitempty"`
 	Min          *float64         `json:"min,omitempty" yaml:"min,omitempty"`
 	Max          *float64         `json:"max,omitempty" yaml:"max,omitempty"`
 	ConnectNulls *bool            `json:"connectNulls,omitempty" yaml:"connectNulls,omitempty"`
@@ -101,9 +101,9 @@ func (o *TimeSeriesChart) SetUnit(v string) {
 }
 
 // GetDecimals returns the Decimals field value if set, zero value otherwise.
-func (o *TimeSeriesChart) GetDecimals() int32 {
+func (o *TimeSeriesChart) GetDecimals() int64 {
 	if o == nil || o.Decimals == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Decimals
@@ -111,7 +111,7 @@ func (o *TimeSeriesChart) GetDecimals() int32 {
 
 // GetDecimalsOk returns a tuple with the Decimals field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TimeSeriesChart) GetDecimalsOk() (*int32, bool) {
+func (o *TimeSeriesChart) GetDecimalsOk() (*int64, bool) {
 	if o == nil || o.Decimals == nil {
 		return nil, false
 	}
@@ -127,8 +127,8 @@ func (o *TimeSeriesChart) HasDecimals() bool {
 	return false
 }
 
-// SetDecimals gets a reference to the given int32 and assigns it to the Decimals field.
-func (o *TimeSeriesChart) SetDecimals(v int32) {
+// SetDecimals gets a reference to the given int64 and assigns it to the Decimals field.
+func (o *TimeSeriesChart) SetDecimals(v int64) {
 	o.Decimals = &v
 }
 

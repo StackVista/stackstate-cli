@@ -19,14 +19,14 @@ import (
 type TraceApiInvalidPagination struct {
 	Type     string `json:"_type" yaml:"_type"`
 	Message  string `json:"message" yaml:"message"`
-	PageSize int32  `json:"pageSize" yaml:"pageSize"`
+	PageSize int64  `json:"pageSize" yaml:"pageSize"`
 }
 
 // NewTraceApiInvalidPagination instantiates a new TraceApiInvalidPagination object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTraceApiInvalidPagination(type_ string, message string, pageSize int32) *TraceApiInvalidPagination {
+func NewTraceApiInvalidPagination(type_ string, message string, pageSize int64) *TraceApiInvalidPagination {
 	this := TraceApiInvalidPagination{}
 	this.Type = type_
 	this.Message = message
@@ -91,9 +91,9 @@ func (o *TraceApiInvalidPagination) SetMessage(v string) {
 }
 
 // GetPageSize returns the PageSize field value
-func (o *TraceApiInvalidPagination) GetPageSize() int32 {
+func (o *TraceApiInvalidPagination) GetPageSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *TraceApiInvalidPagination) GetPageSize() int32 {
 
 // GetPageSizeOk returns a tuple with the PageSize field value
 // and a boolean to check if the value has been set.
-func (o *TraceApiInvalidPagination) GetPageSizeOk() (*int32, bool) {
+func (o *TraceApiInvalidPagination) GetPageSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *TraceApiInvalidPagination) GetPageSizeOk() (*int32, bool) {
 }
 
 // SetPageSize sets field value
-func (o *TraceApiInvalidPagination) SetPageSize(v int32) {
+func (o *TraceApiInvalidPagination) SetPageSize(v int64) {
 	o.PageSize = v
 }
 

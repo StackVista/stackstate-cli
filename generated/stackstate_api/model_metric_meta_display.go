@@ -19,7 +19,7 @@ import (
 type MetricMetaDisplay struct {
 	Type          string         `json:"_type" yaml:"_type"`
 	Unit          NullableString `json:"unit,omitempty" yaml:"unit,omitempty"`
-	DecimalPlaces NullableInt32  `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
+	DecimalPlaces NullableInt64  `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
 	Sparkline     NullableBool   `json:"sparkline,omitempty" yaml:"sparkline,omitempty"`
 	Locked        bool           `json:"locked" yaml:"locked"`
 	BoundMetricId *BoundMetricId `json:"boundMetricId,omitempty" yaml:"boundMetricId,omitempty"`
@@ -112,9 +112,9 @@ func (o *MetricMetaDisplay) UnsetUnit() {
 }
 
 // GetDecimalPlaces returns the DecimalPlaces field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MetricMetaDisplay) GetDecimalPlaces() int32 {
+func (o *MetricMetaDisplay) GetDecimalPlaces() int64 {
 	if o == nil || o.DecimalPlaces.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DecimalPlaces.Get()
@@ -123,7 +123,7 @@ func (o *MetricMetaDisplay) GetDecimalPlaces() int32 {
 // GetDecimalPlacesOk returns a tuple with the DecimalPlaces field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MetricMetaDisplay) GetDecimalPlacesOk() (*int32, bool) {
+func (o *MetricMetaDisplay) GetDecimalPlacesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -139,8 +139,8 @@ func (o *MetricMetaDisplay) HasDecimalPlaces() bool {
 	return false
 }
 
-// SetDecimalPlaces gets a reference to the given NullableInt32 and assigns it to the DecimalPlaces field.
-func (o *MetricMetaDisplay) SetDecimalPlaces(v int32) {
+// SetDecimalPlaces gets a reference to the given NullableInt64 and assigns it to the DecimalPlaces field.
+func (o *MetricMetaDisplay) SetDecimalPlaces(v int64) {
 	o.DecimalPlaces.Set(&v)
 }
 

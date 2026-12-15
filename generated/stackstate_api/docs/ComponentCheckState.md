@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Identifier** | **string** |  | 
 **IdOrIdentifier** | **string** |  | 
-**StartTime** | **int32** |  | 
-**EndTime** | **int32** |  | 
+**StartTime** | **int64** |  | 
+**EndTime** | **int64** |  | 
 
 ## Methods
 
 ### NewComponentCheckState
 
-`func NewComponentCheckState(identifier string, idOrIdentifier string, startTime int32, endTime int32, ) *ComponentCheckState`
+`func NewComponentCheckState(identifier string, idOrIdentifier string, startTime int64, endTime int64, ) *ComponentCheckState`
 
 NewComponentCheckState instantiates a new ComponentCheckState object
 This constructor will assign default values to properties that have it defined,
@@ -70,40 +70,40 @@ SetIdOrIdentifier sets IdOrIdentifier field to given value.
 
 ### GetStartTime
 
-`func (o *ComponentCheckState) GetStartTime() int32`
+`func (o *ComponentCheckState) GetStartTime() int64`
 
 GetStartTime returns the StartTime field if non-nil, zero value otherwise.
 
 ### GetStartTimeOk
 
-`func (o *ComponentCheckState) GetStartTimeOk() (*int32, bool)`
+`func (o *ComponentCheckState) GetStartTimeOk() (*int64, bool)`
 
 GetStartTimeOk returns a tuple with the StartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartTime
 
-`func (o *ComponentCheckState) SetStartTime(v int32)`
+`func (o *ComponentCheckState) SetStartTime(v int64)`
 
 SetStartTime sets StartTime field to given value.
 
 
 ### GetEndTime
 
-`func (o *ComponentCheckState) GetEndTime() int32`
+`func (o *ComponentCheckState) GetEndTime() int64`
 
 GetEndTime returns the EndTime field if non-nil, zero value otherwise.
 
 ### GetEndTimeOk
 
-`func (o *ComponentCheckState) GetEndTimeOk() (*int32, bool)`
+`func (o *ComponentCheckState) GetEndTimeOk() (*int64, bool)`
 
 GetEndTimeOk returns a tuple with the EndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndTime
 
-`func (o *ComponentCheckState) SetEndTime(v int32)`
+`func (o *ComponentCheckState) SetEndTime(v int64)`
 
 SetEndTime sets EndTime field to given value.
 

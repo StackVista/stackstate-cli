@@ -18,16 +18,16 @@ import (
 // MonitorPreviewComponentCount struct for MonitorPreviewComponentCount
 type MonitorPreviewComponentCount struct {
 	// The number of unique identifiers for the total health state count. Only available when there non-empty identifiers.
-	UniqueIdentifiers int32 `json:"uniqueIdentifiers" yaml:"uniqueIdentifiers"`
+	UniqueIdentifiers int64 `json:"uniqueIdentifiers" yaml:"uniqueIdentifiers"`
 	// The number of components for the identifiers: matchingComponents <= uniqueIdentifiers. Only available when there non-empty identifiers.
-	MatchingComponents int32 `json:"matchingComponents" yaml:"matchingComponents"`
+	MatchingComponents int64 `json:"matchingComponents" yaml:"matchingComponents"`
 }
 
 // NewMonitorPreviewComponentCount instantiates a new MonitorPreviewComponentCount object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorPreviewComponentCount(uniqueIdentifiers int32, matchingComponents int32) *MonitorPreviewComponentCount {
+func NewMonitorPreviewComponentCount(uniqueIdentifiers int64, matchingComponents int64) *MonitorPreviewComponentCount {
 	this := MonitorPreviewComponentCount{}
 	this.UniqueIdentifiers = uniqueIdentifiers
 	this.MatchingComponents = matchingComponents
@@ -43,9 +43,9 @@ func NewMonitorPreviewComponentCountWithDefaults() *MonitorPreviewComponentCount
 }
 
 // GetUniqueIdentifiers returns the UniqueIdentifiers field value
-func (o *MonitorPreviewComponentCount) GetUniqueIdentifiers() int32 {
+func (o *MonitorPreviewComponentCount) GetUniqueIdentifiers() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -54,7 +54,7 @@ func (o *MonitorPreviewComponentCount) GetUniqueIdentifiers() int32 {
 
 // GetUniqueIdentifiersOk returns a tuple with the UniqueIdentifiers field value
 // and a boolean to check if the value has been set.
-func (o *MonitorPreviewComponentCount) GetUniqueIdentifiersOk() (*int32, bool) {
+func (o *MonitorPreviewComponentCount) GetUniqueIdentifiersOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -62,14 +62,14 @@ func (o *MonitorPreviewComponentCount) GetUniqueIdentifiersOk() (*int32, bool) {
 }
 
 // SetUniqueIdentifiers sets field value
-func (o *MonitorPreviewComponentCount) SetUniqueIdentifiers(v int32) {
+func (o *MonitorPreviewComponentCount) SetUniqueIdentifiers(v int64) {
 	o.UniqueIdentifiers = v
 }
 
 // GetMatchingComponents returns the MatchingComponents field value
-func (o *MonitorPreviewComponentCount) GetMatchingComponents() int32 {
+func (o *MonitorPreviewComponentCount) GetMatchingComponents() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -78,7 +78,7 @@ func (o *MonitorPreviewComponentCount) GetMatchingComponents() int32 {
 
 // GetMatchingComponentsOk returns a tuple with the MatchingComponents field value
 // and a boolean to check if the value has been set.
-func (o *MonitorPreviewComponentCount) GetMatchingComponentsOk() (*int32, bool) {
+func (o *MonitorPreviewComponentCount) GetMatchingComponentsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -86,7 +86,7 @@ func (o *MonitorPreviewComponentCount) GetMatchingComponentsOk() (*int32, bool) 
 }
 
 // SetMatchingComponents sets field value
-func (o *MonitorPreviewComponentCount) SetMatchingComponents(v int32) {
+func (o *MonitorPreviewComponentCount) SetMatchingComponents(v int64) {
 	o.MatchingComponents = v
 }
 

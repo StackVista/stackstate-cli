@@ -18,7 +18,7 @@ import (
 // AgentData struct for AgentData
 type AgentData struct {
 	Platform      string `json:"platform" yaml:"platform"`
-	CoreCount     int32  `json:"coreCount" yaml:"coreCount"`
+	CoreCount     int64  `json:"coreCount" yaml:"coreCount"`
 	MemoryBytes   int64  `json:"memoryBytes" yaml:"memoryBytes"`
 	KernelVersion string `json:"kernelVersion" yaml:"kernelVersion"`
 }
@@ -27,7 +27,7 @@ type AgentData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAgentData(platform string, coreCount int32, memoryBytes int64, kernelVersion string) *AgentData {
+func NewAgentData(platform string, coreCount int64, memoryBytes int64, kernelVersion string) *AgentData {
 	this := AgentData{}
 	this.Platform = platform
 	this.CoreCount = coreCount
@@ -69,9 +69,9 @@ func (o *AgentData) SetPlatform(v string) {
 }
 
 // GetCoreCount returns the CoreCount field value
-func (o *AgentData) GetCoreCount() int32 {
+func (o *AgentData) GetCoreCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -80,7 +80,7 @@ func (o *AgentData) GetCoreCount() int32 {
 
 // GetCoreCountOk returns a tuple with the CoreCount field value
 // and a boolean to check if the value has been set.
-func (o *AgentData) GetCoreCountOk() (*int32, bool) {
+func (o *AgentData) GetCoreCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -88,7 +88,7 @@ func (o *AgentData) GetCoreCountOk() (*int32, bool) {
 }
 
 // SetCoreCount sets field value
-func (o *AgentData) SetCoreCount(v int32) {
+func (o *AgentData) SetCoreCount(v int64) {
 	o.CoreCount = v
 }
 

@@ -17,7 +17,7 @@ import (
 
 // MonitorInvalidIntervalError struct for MonitorInvalidIntervalError
 type MonitorInvalidIntervalError struct {
-	IntervalSeconds int32  `json:"intervalSeconds" yaml:"intervalSeconds"`
+	IntervalSeconds int64  `json:"intervalSeconds" yaml:"intervalSeconds"`
 	Type            string `json:"_type" yaml:"_type"`
 }
 
@@ -25,7 +25,7 @@ type MonitorInvalidIntervalError struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorInvalidIntervalError(intervalSeconds int32, type_ string) *MonitorInvalidIntervalError {
+func NewMonitorInvalidIntervalError(intervalSeconds int64, type_ string) *MonitorInvalidIntervalError {
 	this := MonitorInvalidIntervalError{}
 	this.IntervalSeconds = intervalSeconds
 	this.Type = type_
@@ -41,9 +41,9 @@ func NewMonitorInvalidIntervalErrorWithDefaults() *MonitorInvalidIntervalError {
 }
 
 // GetIntervalSeconds returns the IntervalSeconds field value
-func (o *MonitorInvalidIntervalError) GetIntervalSeconds() int32 {
+func (o *MonitorInvalidIntervalError) GetIntervalSeconds() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -52,7 +52,7 @@ func (o *MonitorInvalidIntervalError) GetIntervalSeconds() int32 {
 
 // GetIntervalSecondsOk returns a tuple with the IntervalSeconds field value
 // and a boolean to check if the value has been set.
-func (o *MonitorInvalidIntervalError) GetIntervalSecondsOk() (*int32, bool) {
+func (o *MonitorInvalidIntervalError) GetIntervalSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -60,7 +60,7 @@ func (o *MonitorInvalidIntervalError) GetIntervalSecondsOk() (*int32, bool) {
 }
 
 // SetIntervalSeconds sets field value
-func (o *MonitorInvalidIntervalError) SetIntervalSeconds(v int32) {
+func (o *MonitorInvalidIntervalError) SetIntervalSeconds(v int64) {
 	o.IntervalSeconds = v
 }
 

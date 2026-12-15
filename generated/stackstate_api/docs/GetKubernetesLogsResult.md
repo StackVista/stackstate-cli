@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Logs** | [**[]KubernetesLogRecord**](KubernetesLogRecord.md) | List of log records ordered by timestamps in ascending order. | 
-**PageSize** | **int32** | Maximum number of the log lines in the result. | 
-**Page** | **int32** | The requested logs page. | 
+**PageSize** | **int64** | Maximum number of the log lines in the result. | 
+**Page** | **int64** | The requested logs page. | 
 **MatchesTotal** | **int64** | The total amount of matching logs for the requested search criteria. | 
 
 ## Methods
 
 ### NewGetKubernetesLogsResult
 
-`func NewGetKubernetesLogsResult(logs []KubernetesLogRecord, pageSize int32, page int32, matchesTotal int64, ) *GetKubernetesLogsResult`
+`func NewGetKubernetesLogsResult(logs []KubernetesLogRecord, pageSize int64, page int64, matchesTotal int64, ) *GetKubernetesLogsResult`
 
 NewGetKubernetesLogsResult instantiates a new GetKubernetesLogsResult object
 This constructor will assign default values to properties that have it defined,
@@ -50,40 +50,40 @@ SetLogs sets Logs field to given value.
 
 ### GetPageSize
 
-`func (o *GetKubernetesLogsResult) GetPageSize() int32`
+`func (o *GetKubernetesLogsResult) GetPageSize() int64`
 
 GetPageSize returns the PageSize field if non-nil, zero value otherwise.
 
 ### GetPageSizeOk
 
-`func (o *GetKubernetesLogsResult) GetPageSizeOk() (*int32, bool)`
+`func (o *GetKubernetesLogsResult) GetPageSizeOk() (*int64, bool)`
 
 GetPageSizeOk returns a tuple with the PageSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageSize
 
-`func (o *GetKubernetesLogsResult) SetPageSize(v int32)`
+`func (o *GetKubernetesLogsResult) SetPageSize(v int64)`
 
 SetPageSize sets PageSize field to given value.
 
 
 ### GetPage
 
-`func (o *GetKubernetesLogsResult) GetPage() int32`
+`func (o *GetKubernetesLogsResult) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *GetKubernetesLogsResult) GetPageOk() (*int32, bool)`
+`func (o *GetKubernetesLogsResult) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *GetKubernetesLogsResult) SetPage(v int32)`
+`func (o *GetKubernetesLogsResult) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 

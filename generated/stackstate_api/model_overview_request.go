@@ -20,7 +20,7 @@ type OverviewRequest struct {
 	// STQL query string to retrieve and project using the presentationOrViewUrn (helpful for related resources)
 	Query *string `json:"query,omitempty" yaml:"query,omitempty"`
 	// A timestamp at which resources will be queried. If not given the resources are queried at current time.
-	TopologyTime *int32                     `json:"topologyTime,omitempty" yaml:"topologyTime,omitempty"`
+	TopologyTime *int64                     `json:"topologyTime,omitempty" yaml:"topologyTime,omitempty"`
 	Filters      *OverviewFilters           `json:"filters,omitempty" yaml:"filters,omitempty"`
 	Pagination   *OverviewPaginationRequest `json:"pagination,omitempty" yaml:"pagination,omitempty"`
 	Sorting      []OverviewSorting          `json:"sorting,omitempty" yaml:"sorting,omitempty"`
@@ -76,9 +76,9 @@ func (o *OverviewRequest) SetQuery(v string) {
 }
 
 // GetTopologyTime returns the TopologyTime field value if set, zero value otherwise.
-func (o *OverviewRequest) GetTopologyTime() int32 {
+func (o *OverviewRequest) GetTopologyTime() int64 {
 	if o == nil || o.TopologyTime == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.TopologyTime
@@ -86,7 +86,7 @@ func (o *OverviewRequest) GetTopologyTime() int32 {
 
 // GetTopologyTimeOk returns a tuple with the TopologyTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OverviewRequest) GetTopologyTimeOk() (*int32, bool) {
+func (o *OverviewRequest) GetTopologyTimeOk() (*int64, bool) {
 	if o == nil || o.TopologyTime == nil {
 		return nil, false
 	}
@@ -102,8 +102,8 @@ func (o *OverviewRequest) HasTopologyTime() bool {
 	return false
 }
 
-// SetTopologyTime gets a reference to the given int32 and assigns it to the TopologyTime field.
-func (o *OverviewRequest) SetTopologyTime(v int32) {
+// SetTopologyTime gets a reference to the given int64 and assigns it to the TopologyTime field.
+func (o *OverviewRequest) SetTopologyTime(v int64) {
 	o.TopologyTime = &v
 }
 

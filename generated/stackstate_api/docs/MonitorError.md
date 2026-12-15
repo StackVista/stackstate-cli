@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Error** | **string** |  | 
-**Count** | **int32** |  | 
+**Count** | **int64** |  | 
 **Level** | [**MessageLevel**](MessageLevel.md) |  | 
 
 ## Methods
 
 ### NewMonitorError
 
-`func NewMonitorError(error_ string, count int32, level MessageLevel, ) *MonitorError`
+`func NewMonitorError(error_ string, count int64, level MessageLevel, ) *MonitorError`
 
 NewMonitorError instantiates a new MonitorError object
 This constructor will assign default values to properties that have it defined,
@@ -49,20 +49,20 @@ SetError sets Error field to given value.
 
 ### GetCount
 
-`func (o *MonitorError) GetCount() int32`
+`func (o *MonitorError) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *MonitorError) GetCountOk() (*int32, bool)`
+`func (o *MonitorError) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *MonitorError) SetCount(v int32)`
+`func (o *MonitorError) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 
