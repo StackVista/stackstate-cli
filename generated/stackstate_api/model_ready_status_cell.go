@@ -18,8 +18,8 @@ import (
 // ReadyStatusCell struct for ReadyStatusCell
 type ReadyStatusCell struct {
 	Type   string            `json:"_type" yaml:"_type"`
-	Ready  *int32            `json:"ready,omitempty" yaml:"ready,omitempty"`
-	Total  *int32            `json:"total,omitempty" yaml:"total,omitempty"`
+	Ready  *int64            `json:"ready,omitempty" yaml:"ready,omitempty"`
+	Total  *int64            `json:"total,omitempty" yaml:"total,omitempty"`
 	Status *HealthStateValue `json:"status,omitempty" yaml:"status,omitempty"`
 }
 
@@ -66,9 +66,9 @@ func (o *ReadyStatusCell) SetType(v string) {
 }
 
 // GetReady returns the Ready field value if set, zero value otherwise.
-func (o *ReadyStatusCell) GetReady() int32 {
+func (o *ReadyStatusCell) GetReady() int64 {
 	if o == nil || o.Ready == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Ready
@@ -76,7 +76,7 @@ func (o *ReadyStatusCell) GetReady() int32 {
 
 // GetReadyOk returns a tuple with the Ready field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ReadyStatusCell) GetReadyOk() (*int32, bool) {
+func (o *ReadyStatusCell) GetReadyOk() (*int64, bool) {
 	if o == nil || o.Ready == nil {
 		return nil, false
 	}
@@ -92,15 +92,15 @@ func (o *ReadyStatusCell) HasReady() bool {
 	return false
 }
 
-// SetReady gets a reference to the given int32 and assigns it to the Ready field.
-func (o *ReadyStatusCell) SetReady(v int32) {
+// SetReady gets a reference to the given int64 and assigns it to the Ready field.
+func (o *ReadyStatusCell) SetReady(v int64) {
 	o.Ready = &v
 }
 
 // GetTotal returns the Total field value if set, zero value otherwise.
-func (o *ReadyStatusCell) GetTotal() int32 {
+func (o *ReadyStatusCell) GetTotal() int64 {
 	if o == nil || o.Total == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Total
@@ -108,7 +108,7 @@ func (o *ReadyStatusCell) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ReadyStatusCell) GetTotalOk() (*int32, bool) {
+func (o *ReadyStatusCell) GetTotalOk() (*int64, bool) {
 	if o == nil || o.Total == nil {
 		return nil, false
 	}
@@ -124,8 +124,8 @@ func (o *ReadyStatusCell) HasTotal() bool {
 	return false
 }
 
-// SetTotal gets a reference to the given int32 and assigns it to the Total field.
-func (o *ReadyStatusCell) SetTotal(v int32) {
+// SetTotal gets a reference to the given int64 and assigns it to the Total field.
+func (o *ReadyStatusCell) SetTotal(v int64) {
 	o.Total = &v
 }
 

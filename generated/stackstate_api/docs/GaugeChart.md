@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Unit** | Pointer to **string** |  | [optional] 
-**Decimals** | Pointer to **int32** |  | [optional] 
+**Decimals** | Pointer to **int64** |  | [optional] 
 **Max** | Pointer to **float64** |  | [optional] 
 **Calculation** | Pointer to [**ChartCalculation**](ChartCalculation.md) |  | [optional] 
 **Thresholds** | Pointer to [**ChartThresholds**](ChartThresholds.md) |  | [optional] 
@@ -77,20 +77,20 @@ HasUnit returns a boolean if a field has been set.
 
 ### GetDecimals
 
-`func (o *GaugeChart) GetDecimals() int32`
+`func (o *GaugeChart) GetDecimals() int64`
 
 GetDecimals returns the Decimals field if non-nil, zero value otherwise.
 
 ### GetDecimalsOk
 
-`func (o *GaugeChart) GetDecimalsOk() (*int32, bool)`
+`func (o *GaugeChart) GetDecimalsOk() (*int64, bool)`
 
 GetDecimalsOk returns a tuple with the Decimals field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimals
 
-`func (o *GaugeChart) SetDecimals(v int32)`
+`func (o *GaugeChart) SetDecimals(v int64)`
 
 SetDecimals sets Decimals field to given value.
 

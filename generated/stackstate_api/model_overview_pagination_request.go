@@ -18,7 +18,7 @@ import (
 // OverviewPaginationRequest struct for OverviewPaginationRequest
 type OverviewPaginationRequest struct {
 	Cursor *OverviewPaginationCursor `json:"cursor,omitempty" yaml:"cursor,omitempty"`
-	Limit  *int32                    `json:"limit,omitempty" yaml:"limit,omitempty"`
+	Limit  *int64                    `json:"limit,omitempty" yaml:"limit,omitempty"`
 }
 
 // NewOverviewPaginationRequest instantiates a new OverviewPaginationRequest object
@@ -27,7 +27,7 @@ type OverviewPaginationRequest struct {
 // will change when the set of required properties is changed
 func NewOverviewPaginationRequest() *OverviewPaginationRequest {
 	this := OverviewPaginationRequest{}
-	var limit int32 = 50
+	var limit int64 = 50
 	this.Limit = &limit
 	return &this
 }
@@ -37,7 +37,7 @@ func NewOverviewPaginationRequest() *OverviewPaginationRequest {
 // but it doesn't guarantee that properties required by API are set
 func NewOverviewPaginationRequestWithDefaults() *OverviewPaginationRequest {
 	this := OverviewPaginationRequest{}
-	var limit int32 = 50
+	var limit int64 = 50
 	this.Limit = &limit
 	return &this
 }
@@ -75,9 +75,9 @@ func (o *OverviewPaginationRequest) SetCursor(v OverviewPaginationCursor) {
 }
 
 // GetLimit returns the Limit field value if set, zero value otherwise.
-func (o *OverviewPaginationRequest) GetLimit() int32 {
+func (o *OverviewPaginationRequest) GetLimit() int64 {
 	if o == nil || o.Limit == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Limit
@@ -85,7 +85,7 @@ func (o *OverviewPaginationRequest) GetLimit() int32 {
 
 // GetLimitOk returns a tuple with the Limit field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OverviewPaginationRequest) GetLimitOk() (*int32, bool) {
+func (o *OverviewPaginationRequest) GetLimitOk() (*int64, bool) {
 	if o == nil || o.Limit == nil {
 		return nil, false
 	}
@@ -101,8 +101,8 @@ func (o *OverviewPaginationRequest) HasLimit() bool {
 	return false
 }
 
-// SetLimit gets a reference to the given int32 and assigns it to the Limit field.
-func (o *OverviewPaginationRequest) SetLimit(v int32) {
+// SetLimit gets a reference to the given int64 and assigns it to the Limit field.
+func (o *OverviewPaginationRequest) SetLimit(v int64) {
 	o.Limit = &v
 }
 

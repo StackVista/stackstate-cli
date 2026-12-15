@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Type** | **string** |  | 
 **Query** | **string** | The frontend can use the query to refresh the metrics (at interval). Allows to keep the current behaviour of making individual calls for each row. | 
 **Unit** | Pointer to **string** |  | [optional] 
-**DecimalPlaces** | Pointer to **int32** |  | [optional] 
+**DecimalPlaces** | Pointer to **int64** |  | [optional] 
 
 ## Methods
 
@@ -95,20 +95,20 @@ HasUnit returns a boolean if a field has been set.
 
 ### GetDecimalPlaces
 
-`func (o *MetricFieldAllOf) GetDecimalPlaces() int32`
+`func (o *MetricFieldAllOf) GetDecimalPlaces() int64`
 
 GetDecimalPlaces returns the DecimalPlaces field if non-nil, zero value otherwise.
 
 ### GetDecimalPlacesOk
 
-`func (o *MetricFieldAllOf) GetDecimalPlacesOk() (*int32, bool)`
+`func (o *MetricFieldAllOf) GetDecimalPlacesOk() (*int64, bool)`
 
 GetDecimalPlacesOk returns a tuple with the DecimalPlaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimalPlaces
 
-`func (o *MetricFieldAllOf) SetDecimalPlaces(v int32)`
+`func (o *MetricFieldAllOf) SetDecimalPlaces(v int64)`
 
 SetDecimalPlaces sets DecimalPlaces field to given value.
 

@@ -12,17 +12,17 @@ Name | Type | Description | Notes
 **State** | [**HealthStateValue**](HealthStateValue.md) |  | 
 **Silencing** | Pointer to [**SilencingState**](SilencingState.md) |  | [optional] 
 **Value** | **float32** |  | 
-**StartDate** | **int32** |  | 
-**EndDate** | Pointer to **NullableInt32** |  | [optional] 
-**Ready** | Pointer to **int32** |  | [optional] 
-**Total** | Pointer to **int32** |  | [optional] 
+**StartDate** | **int64** |  | 
+**EndDate** | Pointer to **NullableInt64** |  | [optional] 
+**Ready** | Pointer to **int64** |  | [optional] 
+**Total** | Pointer to **int64** |  | [optional] 
 **Status** | Pointer to [**HealthStateValue**](HealthStateValue.md) |  | [optional] 
 
 ## Methods
 
 ### NewCellValue
 
-`func NewCellValue(type_ string, individualQuery string, name string, url string, state HealthStateValue, value float32, startDate int32, ) *CellValue`
+`func NewCellValue(type_ string, individualQuery string, name string, url string, state HealthStateValue, value float32, startDate int64, ) *CellValue`
 
 NewCellValue instantiates a new CellValue object
 This constructor will assign default values to properties that have it defined,
@@ -209,40 +209,40 @@ SetValue sets Value field to given value.
 
 ### GetStartDate
 
-`func (o *CellValue) GetStartDate() int32`
+`func (o *CellValue) GetStartDate() int64`
 
 GetStartDate returns the StartDate field if non-nil, zero value otherwise.
 
 ### GetStartDateOk
 
-`func (o *CellValue) GetStartDateOk() (*int32, bool)`
+`func (o *CellValue) GetStartDateOk() (*int64, bool)`
 
 GetStartDateOk returns a tuple with the StartDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartDate
 
-`func (o *CellValue) SetStartDate(v int32)`
+`func (o *CellValue) SetStartDate(v int64)`
 
 SetStartDate sets StartDate field to given value.
 
 
 ### GetEndDate
 
-`func (o *CellValue) GetEndDate() int32`
+`func (o *CellValue) GetEndDate() int64`
 
 GetEndDate returns the EndDate field if non-nil, zero value otherwise.
 
 ### GetEndDateOk
 
-`func (o *CellValue) GetEndDateOk() (*int32, bool)`
+`func (o *CellValue) GetEndDateOk() (*int64, bool)`
 
 GetEndDateOk returns a tuple with the EndDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndDate
 
-`func (o *CellValue) SetEndDate(v int32)`
+`func (o *CellValue) SetEndDate(v int64)`
 
 SetEndDate sets EndDate field to given value.
 
@@ -264,20 +264,20 @@ HasEndDate returns a boolean if a field has been set.
 UnsetEndDate ensures that no value is present for EndDate, not even an explicit nil
 ### GetReady
 
-`func (o *CellValue) GetReady() int32`
+`func (o *CellValue) GetReady() int64`
 
 GetReady returns the Ready field if non-nil, zero value otherwise.
 
 ### GetReadyOk
 
-`func (o *CellValue) GetReadyOk() (*int32, bool)`
+`func (o *CellValue) GetReadyOk() (*int64, bool)`
 
 GetReadyOk returns a tuple with the Ready field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReady
 
-`func (o *CellValue) SetReady(v int32)`
+`func (o *CellValue) SetReady(v int64)`
 
 SetReady sets Ready field to given value.
 
@@ -289,20 +289,20 @@ HasReady returns a boolean if a field has been set.
 
 ### GetTotal
 
-`func (o *CellValue) GetTotal() int32`
+`func (o *CellValue) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *CellValue) GetTotalOk() (*int32, bool)`
+`func (o *CellValue) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *CellValue) SetTotal(v int32)`
+`func (o *CellValue) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 

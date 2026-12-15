@@ -30,8 +30,8 @@ import (
 
 func main() {
     problemId := int64(789) // int64 | The problem id number.
-    topologyTime := int32(56) // int32 | A timestamp at which resources will be queried. If not given the resources are queried for current time. (optional)
-    limit := int32(56) // int32 | Maximum number of resources to be returned in result. (optional)
+    topologyTime := int64(56) // int64 | A timestamp at which resources will be queried. If not given the resources are queried for current time. (optional)
+    limit := int64(56) // int64 | Maximum number of resources to be returned in result. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -61,8 +61,8 @@ Other parameters are passed through a pointer to a apiGetProblemCausingEventsReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **topologyTime** | **int32** | A timestamp at which resources will be queried. If not given the resources are queried for current time. | 
- **limit** | **int32** | Maximum number of resources to be returned in result. | 
+ **topologyTime** | **int64** | A timestamp at which resources will be queried. If not given the resources are queried for current time. | 
+ **limit** | **int64** | Maximum number of resources to be returned in result. | 
 
 ### Return type
 

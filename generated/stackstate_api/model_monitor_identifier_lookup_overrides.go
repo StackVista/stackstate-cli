@@ -17,15 +17,15 @@ import (
 
 // MonitorIdentifierLookupOverrides struct for MonitorIdentifierLookupOverrides
 type MonitorIdentifierLookupOverrides struct {
-	Components int32 `json:"components" yaml:"components"`
-	TimeSeries int32 `json:"timeSeries" yaml:"timeSeries"`
+	Components int64 `json:"components" yaml:"components"`
+	TimeSeries int64 `json:"timeSeries" yaml:"timeSeries"`
 }
 
 // NewMonitorIdentifierLookupOverrides instantiates a new MonitorIdentifierLookupOverrides object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorIdentifierLookupOverrides(components int32, timeSeries int32) *MonitorIdentifierLookupOverrides {
+func NewMonitorIdentifierLookupOverrides(components int64, timeSeries int64) *MonitorIdentifierLookupOverrides {
 	this := MonitorIdentifierLookupOverrides{}
 	this.Components = components
 	this.TimeSeries = timeSeries
@@ -41,9 +41,9 @@ func NewMonitorIdentifierLookupOverridesWithDefaults() *MonitorIdentifierLookupO
 }
 
 // GetComponents returns the Components field value
-func (o *MonitorIdentifierLookupOverrides) GetComponents() int32 {
+func (o *MonitorIdentifierLookupOverrides) GetComponents() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -52,7 +52,7 @@ func (o *MonitorIdentifierLookupOverrides) GetComponents() int32 {
 
 // GetComponentsOk returns a tuple with the Components field value
 // and a boolean to check if the value has been set.
-func (o *MonitorIdentifierLookupOverrides) GetComponentsOk() (*int32, bool) {
+func (o *MonitorIdentifierLookupOverrides) GetComponentsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -60,14 +60,14 @@ func (o *MonitorIdentifierLookupOverrides) GetComponentsOk() (*int32, bool) {
 }
 
 // SetComponents sets field value
-func (o *MonitorIdentifierLookupOverrides) SetComponents(v int32) {
+func (o *MonitorIdentifierLookupOverrides) SetComponents(v int64) {
 	o.Components = v
 }
 
 // GetTimeSeries returns the TimeSeries field value
-func (o *MonitorIdentifierLookupOverrides) GetTimeSeries() int32 {
+func (o *MonitorIdentifierLookupOverrides) GetTimeSeries() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -76,7 +76,7 @@ func (o *MonitorIdentifierLookupOverrides) GetTimeSeries() int32 {
 
 // GetTimeSeriesOk returns a tuple with the TimeSeries field value
 // and a boolean to check if the value has been set.
-func (o *MonitorIdentifierLookupOverrides) GetTimeSeriesOk() (*int32, bool) {
+func (o *MonitorIdentifierLookupOverrides) GetTimeSeriesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,7 +84,7 @@ func (o *MonitorIdentifierLookupOverrides) GetTimeSeriesOk() (*int32, bool) {
 }
 
 // SetTimeSeries sets field value
-func (o *MonitorIdentifierLookupOverrides) SetTimeSeries(v int32) {
+func (o *MonitorIdentifierLookupOverrides) SetTimeSeries(v int64) {
 	o.TimeSeries = v
 }
 

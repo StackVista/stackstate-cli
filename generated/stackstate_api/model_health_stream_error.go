@@ -20,14 +20,14 @@ type HealthStreamError struct {
 	ErrorCode string `json:"errorCode" yaml:"errorCode"`
 	Level     string `json:"level" yaml:"level"`
 	Error     string `json:"error" yaml:"error"`
-	Count     int32  `json:"count" yaml:"count"`
+	Count     int64  `json:"count" yaml:"count"`
 }
 
 // NewHealthStreamError instantiates a new HealthStreamError object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHealthStreamError(errorCode string, level string, error_ string, count int32) *HealthStreamError {
+func NewHealthStreamError(errorCode string, level string, error_ string, count int64) *HealthStreamError {
 	this := HealthStreamError{}
 	this.ErrorCode = errorCode
 	this.Level = level
@@ -117,9 +117,9 @@ func (o *HealthStreamError) SetError(v string) {
 }
 
 // GetCount returns the Count field value
-func (o *HealthStreamError) GetCount() int32 {
+func (o *HealthStreamError) GetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -128,7 +128,7 @@ func (o *HealthStreamError) GetCount() int32 {
 
 // GetCountOk returns a tuple with the Count field value
 // and a boolean to check if the value has been set.
-func (o *HealthStreamError) GetCountOk() (*int32, bool) {
+func (o *HealthStreamError) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -136,7 +136,7 @@ func (o *HealthStreamError) GetCountOk() (*int32, bool) {
 }
 
 // SetCount sets field value
-func (o *HealthStreamError) SetCount(v int32) {
+func (o *HealthStreamError) SetCount(v int64) {
 	o.Count = v
 }
 

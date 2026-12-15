@@ -23,7 +23,7 @@ type NumericField struct {
 	Type          string  `json:"_type" yaml:"_type"`
 	Value         float32 `json:"value" yaml:"value"`
 	Unit          *string `json:"unit,omitempty" yaml:"unit,omitempty"`
-	DecimalPlaces *int32  `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
+	DecimalPlaces *int64  `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
 }
 
 // NewNumericField instantiates a new NumericField object
@@ -208,9 +208,9 @@ func (o *NumericField) SetUnit(v string) {
 }
 
 // GetDecimalPlaces returns the DecimalPlaces field value if set, zero value otherwise.
-func (o *NumericField) GetDecimalPlaces() int32 {
+func (o *NumericField) GetDecimalPlaces() int64 {
 	if o == nil || o.DecimalPlaces == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DecimalPlaces
@@ -218,7 +218,7 @@ func (o *NumericField) GetDecimalPlaces() int32 {
 
 // GetDecimalPlacesOk returns a tuple with the DecimalPlaces field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *NumericField) GetDecimalPlacesOk() (*int32, bool) {
+func (o *NumericField) GetDecimalPlacesOk() (*int64, bool) {
 	if o == nil || o.DecimalPlaces == nil {
 		return nil, false
 	}
@@ -234,8 +234,8 @@ func (o *NumericField) HasDecimalPlaces() bool {
 	return false
 }
 
-// SetDecimalPlaces gets a reference to the given int32 and assigns it to the DecimalPlaces field.
-func (o *NumericField) SetDecimalPlaces(v int32) {
+// SetDecimalPlaces gets a reference to the given int64 and assigns it to the DecimalPlaces field.
+func (o *NumericField) SetDecimalPlaces(v int64) {
 	o.DecimalPlaces = &v
 }
 

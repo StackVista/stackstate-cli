@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Name** | [**PresentationName**](PresentationName.md) |  | 
 **MainMenu** | Pointer to [**PresentationMainMenu**](PresentationMainMenu.md) |  | [optional] 
 **Columns** | [**[]OverviewColumnDefinition**](OverviewColumnDefinition.md) |  | 
-**FixedColumns** | Pointer to **int32** |  | [optional] 
+**FixedColumns** | Pointer to **int64** |  | [optional] 
 **Sort** | Pointer to [**[]PresentationOverviewSorting**](PresentationOverviewSorting.md) |  | [optional] 
 
 ## Methods
@@ -96,20 +96,20 @@ SetColumns sets Columns field to given value.
 
 ### GetFixedColumns
 
-`func (o *PresentationOverview) GetFixedColumns() int32`
+`func (o *PresentationOverview) GetFixedColumns() int64`
 
 GetFixedColumns returns the FixedColumns field if non-nil, zero value otherwise.
 
 ### GetFixedColumnsOk
 
-`func (o *PresentationOverview) GetFixedColumnsOk() (*int32, bool)`
+`func (o *PresentationOverview) GetFixedColumnsOk() (*int64, bool)`
 
 GetFixedColumnsOk returns a tuple with the FixedColumns field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFixedColumns
 
-`func (o *PresentationOverview) SetFixedColumns(v int32)`
+`func (o *PresentationOverview) SetFixedColumns(v int64)`
 
 SetFixedColumns sets FixedColumns field to given value.
 

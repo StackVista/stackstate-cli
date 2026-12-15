@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** |  | [optional] 
 **Project** | Pointer to **string** |  | [optional] 
 **UpdatedAt** | Pointer to **time.Time** |  | [optional] 
-**Version** | Pointer to **int32** |  | [optional] 
+**Version** | Pointer to **int64** |  | [optional] 
 
 ## Methods
 
@@ -131,20 +131,20 @@ HasUpdatedAt returns a boolean if a field has been set.
 
 ### GetVersion
 
-`func (o *PersesProjectMetadata) GetVersion() int32`
+`func (o *PersesProjectMetadata) GetVersion() int64`
 
 GetVersion returns the Version field if non-nil, zero value otherwise.
 
 ### GetVersionOk
 
-`func (o *PersesProjectMetadata) GetVersionOk() (*int32, bool)`
+`func (o *PersesProjectMetadata) GetVersionOk() (*int64, bool)`
 
 GetVersionOk returns a tuple with the Version field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVersion
 
-`func (o *PersesProjectMetadata) SetVersion(v int32)`
+`func (o *PersesProjectMetadata) SetVersion(v int64)`
 
 SetVersion sets Version field to given value.
 

@@ -20,7 +20,7 @@ type PresentationOverview struct {
 	Name         PresentationName              `json:"name" yaml:"name"`
 	MainMenu     *PresentationMainMenu         `json:"mainMenu,omitempty" yaml:"mainMenu,omitempty"`
 	Columns      []OverviewColumnDefinition    `json:"columns" yaml:"columns"`
-	FixedColumns *int32                        `json:"fixedColumns,omitempty" yaml:"fixedColumns,omitempty"`
+	FixedColumns *int64                        `json:"fixedColumns,omitempty" yaml:"fixedColumns,omitempty"`
 	Sort         []PresentationOverviewSorting `json:"sort,omitempty" yaml:"sort,omitempty"`
 }
 
@@ -124,9 +124,9 @@ func (o *PresentationOverview) SetColumns(v []OverviewColumnDefinition) {
 }
 
 // GetFixedColumns returns the FixedColumns field value if set, zero value otherwise.
-func (o *PresentationOverview) GetFixedColumns() int32 {
+func (o *PresentationOverview) GetFixedColumns() int64 {
 	if o == nil || o.FixedColumns == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.FixedColumns
@@ -134,7 +134,7 @@ func (o *PresentationOverview) GetFixedColumns() int32 {
 
 // GetFixedColumnsOk returns a tuple with the FixedColumns field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PresentationOverview) GetFixedColumnsOk() (*int32, bool) {
+func (o *PresentationOverview) GetFixedColumnsOk() (*int64, bool) {
 	if o == nil || o.FixedColumns == nil {
 		return nil, false
 	}
@@ -150,8 +150,8 @@ func (o *PresentationOverview) HasFixedColumns() bool {
 	return false
 }
 
-// SetFixedColumns gets a reference to the given int32 and assigns it to the FixedColumns field.
-func (o *PresentationOverview) SetFixedColumns(v int32) {
+// SetFixedColumns gets a reference to the given int64 and assigns it to the FixedColumns field.
+func (o *PresentationOverview) SetFixedColumns(v int64) {
 	o.FixedColumns = &v
 }
 

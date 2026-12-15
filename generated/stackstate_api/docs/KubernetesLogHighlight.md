@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**StartIndex** | **int32** | Index of character in the message to start the highlight (0-based) | 
-**EndIndex** | **int32** | Index of character in the message to end the highlight (0-based) | 
+**StartIndex** | **int64** | Index of character in the message to start the highlight (0-based) | 
+**EndIndex** | **int64** | Index of character in the message to end the highlight (0-based) | 
 
 ## Methods
 
 ### NewKubernetesLogHighlight
 
-`func NewKubernetesLogHighlight(startIndex int32, endIndex int32, ) *KubernetesLogHighlight`
+`func NewKubernetesLogHighlight(startIndex int64, endIndex int64, ) *KubernetesLogHighlight`
 
 NewKubernetesLogHighlight instantiates a new KubernetesLogHighlight object
 This constructor will assign default values to properties that have it defined,
@@ -28,40 +28,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetStartIndex
 
-`func (o *KubernetesLogHighlight) GetStartIndex() int32`
+`func (o *KubernetesLogHighlight) GetStartIndex() int64`
 
 GetStartIndex returns the StartIndex field if non-nil, zero value otherwise.
 
 ### GetStartIndexOk
 
-`func (o *KubernetesLogHighlight) GetStartIndexOk() (*int32, bool)`
+`func (o *KubernetesLogHighlight) GetStartIndexOk() (*int64, bool)`
 
 GetStartIndexOk returns a tuple with the StartIndex field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartIndex
 
-`func (o *KubernetesLogHighlight) SetStartIndex(v int32)`
+`func (o *KubernetesLogHighlight) SetStartIndex(v int64)`
 
 SetStartIndex sets StartIndex field to given value.
 
 
 ### GetEndIndex
 
-`func (o *KubernetesLogHighlight) GetEndIndex() int32`
+`func (o *KubernetesLogHighlight) GetEndIndex() int64`
 
 GetEndIndex returns the EndIndex field if non-nil, zero value otherwise.
 
 ### GetEndIndexOk
 
-`func (o *KubernetesLogHighlight) GetEndIndexOk() (*int32, bool)`
+`func (o *KubernetesLogHighlight) GetEndIndexOk() (*int64, bool)`
 
 GetEndIndexOk returns a tuple with the EndIndex field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndIndex
 
-`func (o *KubernetesLogHighlight) SetEndIndex(v int32)`
+`func (o *KubernetesLogHighlight) SetEndIndex(v int64)`
 
 SetEndIndex sets EndIndex field to given value.
 

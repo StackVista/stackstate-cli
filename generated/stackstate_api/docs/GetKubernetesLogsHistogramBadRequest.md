@@ -6,15 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**From** | **int32** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
-**To** | **int32** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
+**From** | **int64** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
+**To** | **int64** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
 **Query** | **string** |  | 
 
 ## Methods
 
 ### NewGetKubernetesLogsHistogramBadRequest
 
-`func NewGetKubernetesLogsHistogramBadRequest(type_ string, message string, from int32, to int32, query string, ) *GetKubernetesLogsHistogramBadRequest`
+`func NewGetKubernetesLogsHistogramBadRequest(type_ string, message string, from int64, to int64, query string, ) *GetKubernetesLogsHistogramBadRequest`
 
 NewGetKubernetesLogsHistogramBadRequest instantiates a new GetKubernetesLogsHistogramBadRequest object
 This constructor will assign default values to properties that have it defined,
@@ -71,40 +71,40 @@ SetMessage sets Message field to given value.
 
 ### GetFrom
 
-`func (o *GetKubernetesLogsHistogramBadRequest) GetFrom() int32`
+`func (o *GetKubernetesLogsHistogramBadRequest) GetFrom() int64`
 
 GetFrom returns the From field if non-nil, zero value otherwise.
 
 ### GetFromOk
 
-`func (o *GetKubernetesLogsHistogramBadRequest) GetFromOk() (*int32, bool)`
+`func (o *GetKubernetesLogsHistogramBadRequest) GetFromOk() (*int64, bool)`
 
 GetFromOk returns a tuple with the From field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFrom
 
-`func (o *GetKubernetesLogsHistogramBadRequest) SetFrom(v int32)`
+`func (o *GetKubernetesLogsHistogramBadRequest) SetFrom(v int64)`
 
 SetFrom sets From field to given value.
 
 
 ### GetTo
 
-`func (o *GetKubernetesLogsHistogramBadRequest) GetTo() int32`
+`func (o *GetKubernetesLogsHistogramBadRequest) GetTo() int64`
 
 GetTo returns the To field if non-nil, zero value otherwise.
 
 ### GetToOk
 
-`func (o *GetKubernetesLogsHistogramBadRequest) GetToOk() (*int32, bool)`
+`func (o *GetKubernetesLogsHistogramBadRequest) GetToOk() (*int64, bool)`
 
 GetToOk returns a tuple with the To field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTo
 
-`func (o *GetKubernetesLogsHistogramBadRequest) SetTo(v int32)`
+`func (o *GetKubernetesLogsHistogramBadRequest) SetTo(v int64)`
 
 SetTo sets To field to given value.
 

@@ -106,7 +106,7 @@ type ApiGetComponentBoundMetricRequest struct {
 	ApiService              ComponentApi
 	componentIdOrIdentifier string
 	boundMetricId           *BoundMetricId
-	topologyTime            *int32
+	topologyTime            *int64
 }
 
 func (r ApiGetComponentBoundMetricRequest) BoundMetricId(boundMetricId BoundMetricId) ApiGetComponentBoundMetricRequest {
@@ -115,7 +115,7 @@ func (r ApiGetComponentBoundMetricRequest) BoundMetricId(boundMetricId BoundMetr
 }
 
 // A timestamp at which resources will be queried. If not given the resources are queried at current time.
-func (r ApiGetComponentBoundMetricRequest) TopologyTime(topologyTime int32) ApiGetComponentBoundMetricRequest {
+func (r ApiGetComponentBoundMetricRequest) TopologyTime(topologyTime int64) ApiGetComponentBoundMetricRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -281,18 +281,18 @@ type ApiGetComponentCheckStatesRequest struct {
 	ctx                     context.Context
 	ApiService              ComponentApi
 	componentIdOrIdentifier string
-	startTime               *int32
-	endTime                 *int32
+	startTime               *int64
+	endTime                 *int64
 }
 
 // The start time of a time range to query resources.
-func (r ApiGetComponentCheckStatesRequest) StartTime(startTime int32) ApiGetComponentCheckStatesRequest {
+func (r ApiGetComponentCheckStatesRequest) StartTime(startTime int64) ApiGetComponentCheckStatesRequest {
 	r.startTime = &startTime
 	return r
 }
 
 // The end time of a time range to query resources. If not given the endTime is set to current time.
-func (r ApiGetComponentCheckStatesRequest) EndTime(endTime int32) ApiGetComponentCheckStatesRequest {
+func (r ApiGetComponentCheckStatesRequest) EndTime(endTime int64) ApiGetComponentCheckStatesRequest {
 	r.endTime = &endTime
 	return r
 }
@@ -457,18 +457,18 @@ type ApiGetComponentHealthHistoryRequest struct {
 	ctx                     context.Context
 	ApiService              ComponentApi
 	componentIdOrIdentifier string
-	startTime               *int32
-	endTime                 *int32
+	startTime               *int64
+	endTime                 *int64
 }
 
 // The start time of a time range to query resources.
-func (r ApiGetComponentHealthHistoryRequest) StartTime(startTime int32) ApiGetComponentHealthHistoryRequest {
+func (r ApiGetComponentHealthHistoryRequest) StartTime(startTime int64) ApiGetComponentHealthHistoryRequest {
 	r.startTime = &startTime
 	return r
 }
 
 // The end time of a time range to query resources. If not given the endTime is set to current time.
-func (r ApiGetComponentHealthHistoryRequest) EndTime(endTime int32) ApiGetComponentHealthHistoryRequest {
+func (r ApiGetComponentHealthHistoryRequest) EndTime(endTime int64) ApiGetComponentHealthHistoryRequest {
 	r.endTime = &endTime
 	return r
 }
@@ -633,11 +633,11 @@ type ApiGetFullComponentRequest struct {
 	ctx                     context.Context
 	ApiService              ComponentApi
 	componentIdOrIdentifier string
-	topologyTime            *int32
+	topologyTime            *int64
 }
 
 // A timestamp at which resources will be queried. If not given the resources are queried at current time.
-func (r ApiGetFullComponentRequest) TopologyTime(topologyTime int32) ApiGetFullComponentRequest {
+func (r ApiGetFullComponentRequest) TopologyTime(topologyTime int64) ApiGetFullComponentRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -798,25 +798,25 @@ type ApiGetMetricPerspectiveDataRequest struct {
 	ctx                     context.Context
 	ApiService              ComponentApi
 	componentIdOrIdentifier string
-	startTime               *int32
-	endTime                 *int32
-	topologyTime            *int32
+	startTime               *int64
+	endTime                 *int64
+	topologyTime            *int64
 }
 
 // The start time of a time range to query resources.
-func (r ApiGetMetricPerspectiveDataRequest) StartTime(startTime int32) ApiGetMetricPerspectiveDataRequest {
+func (r ApiGetMetricPerspectiveDataRequest) StartTime(startTime int64) ApiGetMetricPerspectiveDataRequest {
 	r.startTime = &startTime
 	return r
 }
 
 // The end time of a time range to query resources.
-func (r ApiGetMetricPerspectiveDataRequest) EndTime(endTime int32) ApiGetMetricPerspectiveDataRequest {
+func (r ApiGetMetricPerspectiveDataRequest) EndTime(endTime int64) ApiGetMetricPerspectiveDataRequest {
 	r.endTime = &endTime
 	return r
 }
 
 // A timestamp at which resources will be queried. If not given the resources are queried at current time.
-func (r ApiGetMetricPerspectiveDataRequest) TopologyTime(topologyTime int32) ApiGetMetricPerspectiveDataRequest {
+func (r ApiGetMetricPerspectiveDataRequest) TopologyTime(topologyTime int64) ApiGetMetricPerspectiveDataRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -1022,7 +1022,7 @@ type GetComponentBoundMetricMockResponse struct {
 type GetComponentBoundMetricCall struct {
 	PcomponentIdOrIdentifier string
 	PboundMetricId           *BoundMetricId
-	PtopologyTime            *int32
+	PtopologyTime            *int64
 }
 
 func (mock ComponentApiMock) GetComponentBoundMetric(ctx context.Context, componentIdOrIdentifier string) ApiGetComponentBoundMetricRequest {
@@ -1051,8 +1051,8 @@ type GetComponentCheckStatesMockResponse struct {
 
 type GetComponentCheckStatesCall struct {
 	PcomponentIdOrIdentifier string
-	PstartTime               *int32
-	PendTime                 *int32
+	PstartTime               *int64
+	PendTime                 *int64
 }
 
 func (mock ComponentApiMock) GetComponentCheckStates(ctx context.Context, componentIdOrIdentifier string) ApiGetComponentCheckStatesRequest {
@@ -1081,8 +1081,8 @@ type GetComponentHealthHistoryMockResponse struct {
 
 type GetComponentHealthHistoryCall struct {
 	PcomponentIdOrIdentifier string
-	PstartTime               *int32
-	PendTime                 *int32
+	PstartTime               *int64
+	PendTime                 *int64
 }
 
 func (mock ComponentApiMock) GetComponentHealthHistory(ctx context.Context, componentIdOrIdentifier string) ApiGetComponentHealthHistoryRequest {
@@ -1111,7 +1111,7 @@ type GetFullComponentMockResponse struct {
 
 type GetFullComponentCall struct {
 	PcomponentIdOrIdentifier string
-	PtopologyTime            *int32
+	PtopologyTime            *int64
 }
 
 func (mock ComponentApiMock) GetFullComponent(ctx context.Context, componentIdOrIdentifier string) ApiGetFullComponentRequest {
@@ -1139,9 +1139,9 @@ type GetMetricPerspectiveDataMockResponse struct {
 
 type GetMetricPerspectiveDataCall struct {
 	PcomponentIdOrIdentifier string
-	PstartTime               *int32
-	PendTime                 *int32
-	PtopologyTime            *int32
+	PstartTime               *int64
+	PendTime                 *int64
+	PtopologyTime            *int64
 }
 
 func (mock ComponentApiMock) GetMetricPerspectiveData(ctx context.Context, componentIdOrIdentifier string) ApiGetMetricPerspectiveDataRequest {

@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **ErrorCode** | **string** |  | 
 **Level** | **string** |  | 
 **Error** | **string** |  | 
-**Count** | **int32** |  | 
+**Count** | **int64** |  | 
 
 ## Methods
 
 ### NewHealthStreamError
 
-`func NewHealthStreamError(errorCode string, level string, error_ string, count int32, ) *HealthStreamError`
+`func NewHealthStreamError(errorCode string, level string, error_ string, count int64, ) *HealthStreamError`
 
 NewHealthStreamError instantiates a new HealthStreamError object
 This constructor will assign default values to properties that have it defined,
@@ -90,20 +90,20 @@ SetError sets Error field to given value.
 
 ### GetCount
 
-`func (o *HealthStreamError) GetCount() int32`
+`func (o *HealthStreamError) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *HealthStreamError) GetCountOk() (*int32, bool)`
+`func (o *HealthStreamError) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *HealthStreamError) SetCount(v int32)`
+`func (o *HealthStreamError) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 

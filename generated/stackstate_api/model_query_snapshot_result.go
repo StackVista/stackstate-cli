@@ -24,7 +24,7 @@ type QuerySnapshotResult struct {
 	// View identifier that was provided in the ViewSnapshotRequest. Preserved for compatibility when this API got moved to OpenAPI. Not used for any processing.
 	ViewId *int64 `json:"viewId,omitempty" yaml:"viewId,omitempty"`
 	// The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request.
-	ServedTopologyTime *int32 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
+	ServedTopologyTime *int64 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
 }
 
 // NewQuerySnapshotResult instantiates a new QuerySnapshotResult object
@@ -127,9 +127,9 @@ func (o *QuerySnapshotResult) SetViewId(v int64) {
 }
 
 // GetServedTopologyTime returns the ServedTopologyTime field value if set, zero value otherwise.
-func (o *QuerySnapshotResult) GetServedTopologyTime() int32 {
+func (o *QuerySnapshotResult) GetServedTopologyTime() int64 {
 	if o == nil || o.ServedTopologyTime == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ServedTopologyTime
@@ -137,7 +137,7 @@ func (o *QuerySnapshotResult) GetServedTopologyTime() int32 {
 
 // GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *QuerySnapshotResult) GetServedTopologyTimeOk() (*int32, bool) {
+func (o *QuerySnapshotResult) GetServedTopologyTimeOk() (*int64, bool) {
 	if o == nil || o.ServedTopologyTime == nil {
 		return nil, false
 	}
@@ -153,8 +153,8 @@ func (o *QuerySnapshotResult) HasServedTopologyTime() bool {
 	return false
 }
 
-// SetServedTopologyTime gets a reference to the given int32 and assigns it to the ServedTopologyTime field.
-func (o *QuerySnapshotResult) SetServedTopologyTime(v int32) {
+// SetServedTopologyTime gets a reference to the given int64 and assigns it to the ServedTopologyTime field.
+func (o *QuerySnapshotResult) SetServedTopologyTime(v int64) {
 	o.ServedTopologyTime = &v
 }
 

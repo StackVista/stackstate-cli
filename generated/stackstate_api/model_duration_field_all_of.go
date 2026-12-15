@@ -18,15 +18,15 @@ import (
 // DurationFieldAllOf struct for DurationFieldAllOf
 type DurationFieldAllOf struct {
 	Type      string        `json:"_type" yaml:"_type"`
-	StartTime int32         `json:"startTime" yaml:"startTime"`
-	EndTime   NullableInt32 `json:"endTime,omitempty" yaml:"endTime,omitempty"`
+	StartTime int64         `json:"startTime" yaml:"startTime"`
+	EndTime   NullableInt64 `json:"endTime,omitempty" yaml:"endTime,omitempty"`
 }
 
 // NewDurationFieldAllOf instantiates a new DurationFieldAllOf object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDurationFieldAllOf(type_ string, startTime int32) *DurationFieldAllOf {
+func NewDurationFieldAllOf(type_ string, startTime int64) *DurationFieldAllOf {
 	this := DurationFieldAllOf{}
 	this.Type = type_
 	this.StartTime = startTime
@@ -66,9 +66,9 @@ func (o *DurationFieldAllOf) SetType(v string) {
 }
 
 // GetStartTime returns the StartTime field value
-func (o *DurationFieldAllOf) GetStartTime() int32 {
+func (o *DurationFieldAllOf) GetStartTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -77,7 +77,7 @@ func (o *DurationFieldAllOf) GetStartTime() int32 {
 
 // GetStartTimeOk returns a tuple with the StartTime field value
 // and a boolean to check if the value has been set.
-func (o *DurationFieldAllOf) GetStartTimeOk() (*int32, bool) {
+func (o *DurationFieldAllOf) GetStartTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -85,14 +85,14 @@ func (o *DurationFieldAllOf) GetStartTimeOk() (*int32, bool) {
 }
 
 // SetStartTime sets field value
-func (o *DurationFieldAllOf) SetStartTime(v int32) {
+func (o *DurationFieldAllOf) SetStartTime(v int64) {
 	o.StartTime = v
 }
 
 // GetEndTime returns the EndTime field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *DurationFieldAllOf) GetEndTime() int32 {
+func (o *DurationFieldAllOf) GetEndTime() int64 {
 	if o == nil || o.EndTime.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.EndTime.Get()
@@ -101,7 +101,7 @@ func (o *DurationFieldAllOf) GetEndTime() int32 {
 // GetEndTimeOk returns a tuple with the EndTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *DurationFieldAllOf) GetEndTimeOk() (*int32, bool) {
+func (o *DurationFieldAllOf) GetEndTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -117,8 +117,8 @@ func (o *DurationFieldAllOf) HasEndTime() bool {
 	return false
 }
 
-// SetEndTime gets a reference to the given NullableInt32 and assigns it to the EndTime field.
-func (o *DurationFieldAllOf) SetEndTime(v int32) {
+// SetEndTime gets a reference to the given NullableInt64 and assigns it to the EndTime field.
+func (o *DurationFieldAllOf) SetEndTime(v int64) {
 	o.EndTime.Set(&v)
 }
 

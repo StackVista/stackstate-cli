@@ -17,9 +17,9 @@ import (
 
 // ServerVersion struct for ServerVersion
 type ServerVersion struct {
-	Major  int32  `json:"major" yaml:"major"`
-	Minor  int32  `json:"minor" yaml:"minor"`
-	Patch  int32  `json:"patch" yaml:"patch"`
+	Major  int64  `json:"major" yaml:"major"`
+	Minor  int64  `json:"minor" yaml:"minor"`
+	Patch  int64  `json:"patch" yaml:"patch"`
 	Diff   string `json:"diff" yaml:"diff"`
 	Commit string `json:"commit" yaml:"commit"`
 	IsDev  bool   `json:"isDev" yaml:"isDev"`
@@ -29,7 +29,7 @@ type ServerVersion struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewServerVersion(major int32, minor int32, patch int32, diff string, commit string, isDev bool) *ServerVersion {
+func NewServerVersion(major int64, minor int64, patch int64, diff string, commit string, isDev bool) *ServerVersion {
 	this := ServerVersion{}
 	this.Major = major
 	this.Minor = minor
@@ -49,9 +49,9 @@ func NewServerVersionWithDefaults() *ServerVersion {
 }
 
 // GetMajor returns the Major field value
-func (o *ServerVersion) GetMajor() int32 {
+func (o *ServerVersion) GetMajor() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *ServerVersion) GetMajor() int32 {
 
 // GetMajorOk returns a tuple with the Major field value
 // and a boolean to check if the value has been set.
-func (o *ServerVersion) GetMajorOk() (*int32, bool) {
+func (o *ServerVersion) GetMajorOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *ServerVersion) GetMajorOk() (*int32, bool) {
 }
 
 // SetMajor sets field value
-func (o *ServerVersion) SetMajor(v int32) {
+func (o *ServerVersion) SetMajor(v int64) {
 	o.Major = v
 }
 
 // GetMinor returns the Minor field value
-func (o *ServerVersion) GetMinor() int32 {
+func (o *ServerVersion) GetMinor() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *ServerVersion) GetMinor() int32 {
 
 // GetMinorOk returns a tuple with the Minor field value
 // and a boolean to check if the value has been set.
-func (o *ServerVersion) GetMinorOk() (*int32, bool) {
+func (o *ServerVersion) GetMinorOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,14 +92,14 @@ func (o *ServerVersion) GetMinorOk() (*int32, bool) {
 }
 
 // SetMinor sets field value
-func (o *ServerVersion) SetMinor(v int32) {
+func (o *ServerVersion) SetMinor(v int64) {
 	o.Minor = v
 }
 
 // GetPatch returns the Patch field value
-func (o *ServerVersion) GetPatch() int32 {
+func (o *ServerVersion) GetPatch() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *ServerVersion) GetPatch() int32 {
 
 // GetPatchOk returns a tuple with the Patch field value
 // and a boolean to check if the value has been set.
-func (o *ServerVersion) GetPatchOk() (*int32, bool) {
+func (o *ServerVersion) GetPatchOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *ServerVersion) GetPatchOk() (*int32, bool) {
 }
 
 // SetPatch sets field value
-func (o *ServerVersion) SetPatch(v int32) {
+func (o *ServerVersion) SetPatch(v int64) {
 	o.Patch = v
 }
 

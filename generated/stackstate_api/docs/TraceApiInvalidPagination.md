@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**PageSize** | **int32** |  | 
+**PageSize** | **int64** |  | 
 
 ## Methods
 
 ### NewTraceApiInvalidPagination
 
-`func NewTraceApiInvalidPagination(type_ string, message string, pageSize int32, ) *TraceApiInvalidPagination`
+`func NewTraceApiInvalidPagination(type_ string, message string, pageSize int64, ) *TraceApiInvalidPagination`
 
 NewTraceApiInvalidPagination instantiates a new TraceApiInvalidPagination object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetMessage sets Message field to given value.
 
 ### GetPageSize
 
-`func (o *TraceApiInvalidPagination) GetPageSize() int32`
+`func (o *TraceApiInvalidPagination) GetPageSize() int64`
 
 GetPageSize returns the PageSize field if non-nil, zero value otherwise.
 
 ### GetPageSizeOk
 
-`func (o *TraceApiInvalidPagination) GetPageSizeOk() (*int32, bool)`
+`func (o *TraceApiInvalidPagination) GetPageSizeOk() (*int64, bool)`
 
 GetPageSizeOk returns a tuple with the PageSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageSize
 
-`func (o *TraceApiInvalidPagination) SetPageSize(v int32)`
+`func (o *TraceApiInvalidPagination) SetPageSize(v int64)`
 
 SetPageSize sets PageSize field to given value.
 

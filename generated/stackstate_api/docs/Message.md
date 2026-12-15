@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | **string** |  | 
-**Partition** | **int32** |  | 
+**Partition** | **int64** |  | 
 **Offset** | **int64** |  | 
 **Message** | **map[string]interface{}** |  | 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewMessage
 
-`func NewMessage(key string, partition int32, offset int64, message map[string]interface{}, ) *Message`
+`func NewMessage(key string, partition int64, offset int64, message map[string]interface{}, ) *Message`
 
 NewMessage instantiates a new Message object
 This constructor will assign default values to properties that have it defined,
@@ -50,20 +50,20 @@ SetKey sets Key field to given value.
 
 ### GetPartition
 
-`func (o *Message) GetPartition() int32`
+`func (o *Message) GetPartition() int64`
 
 GetPartition returns the Partition field if non-nil, zero value otherwise.
 
 ### GetPartitionOk
 
-`func (o *Message) GetPartitionOk() (*int32, bool)`
+`func (o *Message) GetPartitionOk() (*int64, bool)`
 
 GetPartitionOk returns a tuple with the Partition field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPartition
 
-`func (o *Message) SetPartition(v int32)`
+`func (o *Message) SetPartition(v int64)`
 
 SetPartition sets Partition field to given value.
 

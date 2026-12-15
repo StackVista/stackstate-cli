@@ -20,9 +20,9 @@ type KubernetesLogHistogramBucket struct {
 	// Total logs record count in the bucket.
 	Count int64 `json:"count" yaml:"count"`
 	// The bucket initial timestamp.
-	StartTime int32 `json:"startTime" yaml:"startTime"`
+	StartTime int64 `json:"startTime" yaml:"startTime"`
 	// The bucket final timestamp.
-	EndTime            int32                                  `json:"endTime" yaml:"endTime"`
+	EndTime            int64                                  `json:"endTime" yaml:"endTime"`
 	LogSeverityBuckets []KubernetesLogSeverityHistogramBucket `json:"logSeverityBuckets" yaml:"logSeverityBuckets"`
 }
 
@@ -30,7 +30,7 @@ type KubernetesLogHistogramBucket struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewKubernetesLogHistogramBucket(count int64, startTime int32, endTime int32, logSeverityBuckets []KubernetesLogSeverityHistogramBucket) *KubernetesLogHistogramBucket {
+func NewKubernetesLogHistogramBucket(count int64, startTime int64, endTime int64, logSeverityBuckets []KubernetesLogSeverityHistogramBucket) *KubernetesLogHistogramBucket {
 	this := KubernetesLogHistogramBucket{}
 	this.Count = count
 	this.StartTime = startTime
@@ -72,9 +72,9 @@ func (o *KubernetesLogHistogramBucket) SetCount(v int64) {
 }
 
 // GetStartTime returns the StartTime field value
-func (o *KubernetesLogHistogramBucket) GetStartTime() int32 {
+func (o *KubernetesLogHistogramBucket) GetStartTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -83,7 +83,7 @@ func (o *KubernetesLogHistogramBucket) GetStartTime() int32 {
 
 // GetStartTimeOk returns a tuple with the StartTime field value
 // and a boolean to check if the value has been set.
-func (o *KubernetesLogHistogramBucket) GetStartTimeOk() (*int32, bool) {
+func (o *KubernetesLogHistogramBucket) GetStartTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,14 +91,14 @@ func (o *KubernetesLogHistogramBucket) GetStartTimeOk() (*int32, bool) {
 }
 
 // SetStartTime sets field value
-func (o *KubernetesLogHistogramBucket) SetStartTime(v int32) {
+func (o *KubernetesLogHistogramBucket) SetStartTime(v int64) {
 	o.StartTime = v
 }
 
 // GetEndTime returns the EndTime field value
-func (o *KubernetesLogHistogramBucket) GetEndTime() int32 {
+func (o *KubernetesLogHistogramBucket) GetEndTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -107,7 +107,7 @@ func (o *KubernetesLogHistogramBucket) GetEndTime() int32 {
 
 // GetEndTimeOk returns a tuple with the EndTime field value
 // and a boolean to check if the value has been set.
-func (o *KubernetesLogHistogramBucket) GetEndTimeOk() (*int32, bool) {
+func (o *KubernetesLogHistogramBucket) GetEndTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -115,7 +115,7 @@ func (o *KubernetesLogHistogramBucket) GetEndTimeOk() (*int32, bool) {
 }
 
 // SetEndTime sets field value
-func (o *KubernetesLogHistogramBucket) SetEndTime(v int32) {
+func (o *KubernetesLogHistogramBucket) SetEndTime(v int64) {
 	o.EndTime = v
 }
 

@@ -18,16 +18,16 @@ import (
 // KubernetesLogHighlight struct for KubernetesLogHighlight
 type KubernetesLogHighlight struct {
 	// Index of character in the message to start the highlight (0-based)
-	StartIndex int32 `json:"startIndex" yaml:"startIndex"`
+	StartIndex int64 `json:"startIndex" yaml:"startIndex"`
 	// Index of character in the message to end the highlight (0-based)
-	EndIndex int32 `json:"endIndex" yaml:"endIndex"`
+	EndIndex int64 `json:"endIndex" yaml:"endIndex"`
 }
 
 // NewKubernetesLogHighlight instantiates a new KubernetesLogHighlight object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewKubernetesLogHighlight(startIndex int32, endIndex int32) *KubernetesLogHighlight {
+func NewKubernetesLogHighlight(startIndex int64, endIndex int64) *KubernetesLogHighlight {
 	this := KubernetesLogHighlight{}
 	this.StartIndex = startIndex
 	this.EndIndex = endIndex
@@ -43,9 +43,9 @@ func NewKubernetesLogHighlightWithDefaults() *KubernetesLogHighlight {
 }
 
 // GetStartIndex returns the StartIndex field value
-func (o *KubernetesLogHighlight) GetStartIndex() int32 {
+func (o *KubernetesLogHighlight) GetStartIndex() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -54,7 +54,7 @@ func (o *KubernetesLogHighlight) GetStartIndex() int32 {
 
 // GetStartIndexOk returns a tuple with the StartIndex field value
 // and a boolean to check if the value has been set.
-func (o *KubernetesLogHighlight) GetStartIndexOk() (*int32, bool) {
+func (o *KubernetesLogHighlight) GetStartIndexOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -62,14 +62,14 @@ func (o *KubernetesLogHighlight) GetStartIndexOk() (*int32, bool) {
 }
 
 // SetStartIndex sets field value
-func (o *KubernetesLogHighlight) SetStartIndex(v int32) {
+func (o *KubernetesLogHighlight) SetStartIndex(v int64) {
 	o.StartIndex = v
 }
 
 // GetEndIndex returns the EndIndex field value
-func (o *KubernetesLogHighlight) GetEndIndex() int32 {
+func (o *KubernetesLogHighlight) GetEndIndex() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -78,7 +78,7 @@ func (o *KubernetesLogHighlight) GetEndIndex() int32 {
 
 // GetEndIndexOk returns a tuple with the EndIndex field value
 // and a boolean to check if the value has been set.
-func (o *KubernetesLogHighlight) GetEndIndexOk() (*int32, bool) {
+func (o *KubernetesLogHighlight) GetEndIndexOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -86,7 +86,7 @@ func (o *KubernetesLogHighlight) GetEndIndexOk() (*int32, bool) {
 }
 
 // SetEndIndex sets field value
-func (o *KubernetesLogHighlight) SetEndIndex(v int32) {
+func (o *KubernetesLogHighlight) SetEndIndex(v int64) {
 	o.EndIndex = v
 }
 

@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**ExpiryIntervalMs** | **int32** |  | 
-**RepeatIntervalMs** | **int32** |  | 
+**ExpiryIntervalMs** | **int64** |  | 
+**RepeatIntervalMs** | **int64** |  | 
 
 ## Methods
 
 ### NewHealthSubStreamExpiry
 
-`func NewHealthSubStreamExpiry(type_ string, expiryIntervalMs int32, repeatIntervalMs int32, ) *HealthSubStreamExpiry`
+`func NewHealthSubStreamExpiry(type_ string, expiryIntervalMs int64, repeatIntervalMs int64, ) *HealthSubStreamExpiry`
 
 NewHealthSubStreamExpiry instantiates a new HealthSubStreamExpiry object
 This constructor will assign default values to properties that have it defined,
@@ -49,40 +49,40 @@ SetType sets Type field to given value.
 
 ### GetExpiryIntervalMs
 
-`func (o *HealthSubStreamExpiry) GetExpiryIntervalMs() int32`
+`func (o *HealthSubStreamExpiry) GetExpiryIntervalMs() int64`
 
 GetExpiryIntervalMs returns the ExpiryIntervalMs field if non-nil, zero value otherwise.
 
 ### GetExpiryIntervalMsOk
 
-`func (o *HealthSubStreamExpiry) GetExpiryIntervalMsOk() (*int32, bool)`
+`func (o *HealthSubStreamExpiry) GetExpiryIntervalMsOk() (*int64, bool)`
 
 GetExpiryIntervalMsOk returns a tuple with the ExpiryIntervalMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExpiryIntervalMs
 
-`func (o *HealthSubStreamExpiry) SetExpiryIntervalMs(v int32)`
+`func (o *HealthSubStreamExpiry) SetExpiryIntervalMs(v int64)`
 
 SetExpiryIntervalMs sets ExpiryIntervalMs field to given value.
 
 
 ### GetRepeatIntervalMs
 
-`func (o *HealthSubStreamExpiry) GetRepeatIntervalMs() int32`
+`func (o *HealthSubStreamExpiry) GetRepeatIntervalMs() int64`
 
 GetRepeatIntervalMs returns the RepeatIntervalMs field if non-nil, zero value otherwise.
 
 ### GetRepeatIntervalMsOk
 
-`func (o *HealthSubStreamExpiry) GetRepeatIntervalMsOk() (*int32, bool)`
+`func (o *HealthSubStreamExpiry) GetRepeatIntervalMsOk() (*int64, bool)`
 
 GetRepeatIntervalMsOk returns a tuple with the RepeatIntervalMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRepeatIntervalMs
 
-`func (o *HealthSubStreamExpiry) SetRepeatIntervalMs(v int32)`
+`func (o *HealthSubStreamExpiry) SetRepeatIntervalMs(v int64)`
 
 SetRepeatIntervalMs sets RepeatIntervalMs field to given value.
 

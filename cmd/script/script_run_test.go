@@ -115,7 +115,7 @@ func TestTimeoutFlag(t *testing.T) {
 	di.ExecuteCommandWithContextUnsafe(&cli.Deps, cmd, "-t", "10", "--script", "test script")
 
 	assert.Equal(t,
-		int32(10),
+		int64(10),
 		*(*cli.MockClient.ApiMocks.ScriptingApi.ScriptExecuteCalls)[0].PexecuteScriptRequest.TimeoutMs,
 	)
 }

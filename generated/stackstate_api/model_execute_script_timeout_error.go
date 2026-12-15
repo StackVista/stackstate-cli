@@ -19,14 +19,14 @@ import (
 type ExecuteScriptTimeoutError struct {
 	Type      string `json:"_type" yaml:"_type"`
 	Message   string `json:"message" yaml:"message"`
-	TimeoutMs int32  `json:"timeoutMs" yaml:"timeoutMs"`
+	TimeoutMs int64  `json:"timeoutMs" yaml:"timeoutMs"`
 }
 
 // NewExecuteScriptTimeoutError instantiates a new ExecuteScriptTimeoutError object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExecuteScriptTimeoutError(type_ string, message string, timeoutMs int32) *ExecuteScriptTimeoutError {
+func NewExecuteScriptTimeoutError(type_ string, message string, timeoutMs int64) *ExecuteScriptTimeoutError {
 	this := ExecuteScriptTimeoutError{}
 	this.Type = type_
 	this.Message = message
@@ -91,9 +91,9 @@ func (o *ExecuteScriptTimeoutError) SetMessage(v string) {
 }
 
 // GetTimeoutMs returns the TimeoutMs field value
-func (o *ExecuteScriptTimeoutError) GetTimeoutMs() int32 {
+func (o *ExecuteScriptTimeoutError) GetTimeoutMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *ExecuteScriptTimeoutError) GetTimeoutMs() int32 {
 
 // GetTimeoutMsOk returns a tuple with the TimeoutMs field value
 // and a boolean to check if the value has been set.
-func (o *ExecuteScriptTimeoutError) GetTimeoutMsOk() (*int32, bool) {
+func (o *ExecuteScriptTimeoutError) GetTimeoutMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *ExecuteScriptTimeoutError) GetTimeoutMsOk() (*int32, bool) {
 }
 
 // SetTimeoutMs sets field value
-func (o *ExecuteScriptTimeoutError) SetTimeoutMs(v int32) {
+func (o *ExecuteScriptTimeoutError) SetTimeoutMs(v int64) {
 	o.TimeoutMs = v
 }
 

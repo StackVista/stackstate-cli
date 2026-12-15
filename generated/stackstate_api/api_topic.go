@@ -59,12 +59,12 @@ type ApiDescribeRequest struct {
 	ctx        context.Context
 	ApiService TopicApi
 	topic      string
-	limit      *int32
+	limit      *int64
 	offset     *int64
-	partition  *int32
+	partition  *int64
 }
 
-func (r ApiDescribeRequest) Limit(limit int32) ApiDescribeRequest {
+func (r ApiDescribeRequest) Limit(limit int64) ApiDescribeRequest {
 	r.limit = &limit
 	return r
 }
@@ -74,7 +74,7 @@ func (r ApiDescribeRequest) Offset(offset int64) ApiDescribeRequest {
 	return r
 }
 
-func (r ApiDescribeRequest) Partition(partition int32) ApiDescribeRequest {
+func (r ApiDescribeRequest) Partition(partition int64) ApiDescribeRequest {
 	r.partition = &partition
 	return r
 }
@@ -436,9 +436,9 @@ type DescribeMockResponse struct {
 
 type DescribeCall struct {
 	Ptopic     string
-	Plimit     *int32
+	Plimit     *int64
 	Poffset    *int64
-	Ppartition *int32
+	Ppartition *int64
 }
 
 func (mock TopicApiMock) Describe(ctx context.Context, topic string) ApiDescribeRequest {

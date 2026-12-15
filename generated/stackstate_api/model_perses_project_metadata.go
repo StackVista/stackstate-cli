@@ -22,7 +22,7 @@ type PersesProjectMetadata struct {
 	Name      *string    `json:"name,omitempty" yaml:"name,omitempty"`
 	Project   *string    `json:"project,omitempty" yaml:"project,omitempty"`
 	UpdatedAt *time.Time `json:"updatedAt,omitempty" yaml:"updatedAt,omitempty"`
-	Version   *int32     `json:"version,omitempty" yaml:"version,omitempty"`
+	Version   *int64     `json:"version,omitempty" yaml:"version,omitempty"`
 }
 
 // NewPersesProjectMetadata instantiates a new PersesProjectMetadata object
@@ -171,9 +171,9 @@ func (o *PersesProjectMetadata) SetUpdatedAt(v time.Time) {
 }
 
 // GetVersion returns the Version field value if set, zero value otherwise.
-func (o *PersesProjectMetadata) GetVersion() int32 {
+func (o *PersesProjectMetadata) GetVersion() int64 {
 	if o == nil || o.Version == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Version
@@ -181,7 +181,7 @@ func (o *PersesProjectMetadata) GetVersion() int32 {
 
 // GetVersionOk returns a tuple with the Version field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PersesProjectMetadata) GetVersionOk() (*int32, bool) {
+func (o *PersesProjectMetadata) GetVersionOk() (*int64, bool) {
 	if o == nil || o.Version == nil {
 		return nil, false
 	}
@@ -197,8 +197,8 @@ func (o *PersesProjectMetadata) HasVersion() bool {
 	return false
 }
 
-// SetVersion gets a reference to the given int32 and assigns it to the Version field.
-func (o *PersesProjectMetadata) SetVersion(v int32) {
+// SetVersion gets a reference to the given int64 and assigns it to the Version field.
+func (o *PersesProjectMetadata) SetVersion(v int64) {
 	o.Version = &v
 }
 

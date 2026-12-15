@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Identifier** | **string** |  | 
-**StartTime** | **int32** |  | 
-**EndTime** | **int32** |  | 
+**StartTime** | **int64** |  | 
+**EndTime** | **int64** |  | 
 **HealthStateChanges** | [**[]MonitorCheckStatusHealthChange**](MonitorCheckStatusHealthChange.md) | List of health state changes ordered from most recent to oldest. | 
 **MuteIntervals** | [**[]MonitorCheckStatusMuteInterval**](MonitorCheckStatusMuteInterval.md) | List of mute intervals ordered from most recent to oldest. | 
 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewMonitorCheckStatusHealthHistory
 
-`func NewMonitorCheckStatusHealthHistory(identifier string, startTime int32, endTime int32, healthStateChanges []MonitorCheckStatusHealthChange, muteIntervals []MonitorCheckStatusMuteInterval, ) *MonitorCheckStatusHealthHistory`
+`func NewMonitorCheckStatusHealthHistory(identifier string, startTime int64, endTime int64, healthStateChanges []MonitorCheckStatusHealthChange, muteIntervals []MonitorCheckStatusMuteInterval, ) *MonitorCheckStatusHealthHistory`
 
 NewMonitorCheckStatusHealthHistory instantiates a new MonitorCheckStatusHealthHistory object
 This constructor will assign default values to properties that have it defined,
@@ -51,40 +51,40 @@ SetIdentifier sets Identifier field to given value.
 
 ### GetStartTime
 
-`func (o *MonitorCheckStatusHealthHistory) GetStartTime() int32`
+`func (o *MonitorCheckStatusHealthHistory) GetStartTime() int64`
 
 GetStartTime returns the StartTime field if non-nil, zero value otherwise.
 
 ### GetStartTimeOk
 
-`func (o *MonitorCheckStatusHealthHistory) GetStartTimeOk() (*int32, bool)`
+`func (o *MonitorCheckStatusHealthHistory) GetStartTimeOk() (*int64, bool)`
 
 GetStartTimeOk returns a tuple with the StartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartTime
 
-`func (o *MonitorCheckStatusHealthHistory) SetStartTime(v int32)`
+`func (o *MonitorCheckStatusHealthHistory) SetStartTime(v int64)`
 
 SetStartTime sets StartTime field to given value.
 
 
 ### GetEndTime
 
-`func (o *MonitorCheckStatusHealthHistory) GetEndTime() int32`
+`func (o *MonitorCheckStatusHealthHistory) GetEndTime() int64`
 
 GetEndTime returns the EndTime field if non-nil, zero value otherwise.
 
 ### GetEndTimeOk
 
-`func (o *MonitorCheckStatusHealthHistory) GetEndTimeOk() (*int32, bool)`
+`func (o *MonitorCheckStatusHealthHistory) GetEndTimeOk() (*int64, bool)`
 
 GetEndTimeOk returns a tuple with the EndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndTime
 
-`func (o *MonitorCheckStatusHealthHistory) SetEndTime(v int32)`
+`func (o *MonitorCheckStatusHealthHistory) SetEndTime(v int64)`
 
 SetEndTime sets EndTime field to given value.
 

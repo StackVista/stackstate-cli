@@ -13,7 +13,7 @@ func metricValueOrDash(bucket []stackstate_api.MetricBucketValue, index int) int
 	return "-"
 }
 
-func MetricBucketToJson(name string, bucket []stackstate_api.MetricBucketValue, size int32) map[string]interface{} {
+func MetricBucketToJson(name string, bucket []stackstate_api.MetricBucketValue, size int64) map[string]interface{} {
 	return map[string]interface{}{
 		"name":                               name,
 		fmt.Sprintf("now-%d", size):          metricValueOrDash(bucket, 0),

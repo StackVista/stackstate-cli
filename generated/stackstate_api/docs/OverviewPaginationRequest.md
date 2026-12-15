@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Cursor** | Pointer to [**OverviewPaginationCursor**](OverviewPaginationCursor.md) |  | [optional] 
-**Limit** | Pointer to **int32** |  | [optional] [default to 50]
+**Limit** | Pointer to **int64** |  | [optional] [default to 50]
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasCursor returns a boolean if a field has been set.
 
 ### GetLimit
 
-`func (o *OverviewPaginationRequest) GetLimit() int32`
+`func (o *OverviewPaginationRequest) GetLimit() int64`
 
 GetLimit returns the Limit field if non-nil, zero value otherwise.
 
 ### GetLimitOk
 
-`func (o *OverviewPaginationRequest) GetLimitOk() (*int32, bool)`
+`func (o *OverviewPaginationRequest) GetLimitOk() (*int64, bool)`
 
 GetLimitOk returns a tuple with the Limit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLimit
 
-`func (o *OverviewPaginationRequest) SetLimit(v int32)`
+`func (o *OverviewPaginationRequest) SetLimit(v int64)`
 
 SetLimit sets Limit field to given value.
 

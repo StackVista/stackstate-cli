@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **FunctionId** | **int64** |  | 
 **Arguments** | **[]map[string]interface{}** |  | 
 **RemediationHint** | Pointer to **string** |  | [optional] 
-**IntervalSeconds** | **int32** |  | 
+**IntervalSeconds** | **int64** |  | 
 **Tags** | **[]string** |  | 
 **Source** | **string** |  | 
 **SourceDetails** | Pointer to **string** |  | [optional] 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewMonitor
 
-`func NewMonitor(id int64, name string, functionId int64, arguments []map[string]interface{}, intervalSeconds int32, tags []string, source string, canEdit bool, canClone bool, status MonitorStatusValue, runtimeStatus MonitorRuntimeStatusValue, lastUpdateTimestamp int64, ) *Monitor`
+`func NewMonitor(id int64, name string, functionId int64, arguments []map[string]interface{}, intervalSeconds int64, tags []string, source string, canEdit bool, canClone bool, status MonitorStatusValue, runtimeStatus MonitorRuntimeStatusValue, lastUpdateTimestamp int64, ) *Monitor`
 
 NewMonitor instantiates a new Monitor object
 This constructor will assign default values to properties that have it defined,
@@ -198,20 +198,20 @@ HasRemediationHint returns a boolean if a field has been set.
 
 ### GetIntervalSeconds
 
-`func (o *Monitor) GetIntervalSeconds() int32`
+`func (o *Monitor) GetIntervalSeconds() int64`
 
 GetIntervalSeconds returns the IntervalSeconds field if non-nil, zero value otherwise.
 
 ### GetIntervalSecondsOk
 
-`func (o *Monitor) GetIntervalSecondsOk() (*int32, bool)`
+`func (o *Monitor) GetIntervalSecondsOk() (*int64, bool)`
 
 GetIntervalSecondsOk returns a tuple with the IntervalSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntervalSeconds
 
-`func (o *Monitor) SetIntervalSeconds(v int32)`
+`func (o *Monitor) SetIntervalSeconds(v int64)`
 
 SetIntervalSeconds sets IntervalSeconds field to given value.
 

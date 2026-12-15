@@ -18,14 +18,14 @@ import (
 // TopologyOverflowError struct for TopologyOverflowError
 type TopologyOverflowError struct {
 	Type    string `json:"_type" yaml:"_type"`
-	MaxSize int32  `json:"maxSize" yaml:"maxSize"`
+	MaxSize int64  `json:"maxSize" yaml:"maxSize"`
 }
 
 // NewTopologyOverflowError instantiates a new TopologyOverflowError object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTopologyOverflowError(type_ string, maxSize int32) *TopologyOverflowError {
+func NewTopologyOverflowError(type_ string, maxSize int64) *TopologyOverflowError {
 	this := TopologyOverflowError{}
 	this.Type = type_
 	this.MaxSize = maxSize
@@ -65,9 +65,9 @@ func (o *TopologyOverflowError) SetType(v string) {
 }
 
 // GetMaxSize returns the MaxSize field value
-func (o *TopologyOverflowError) GetMaxSize() int32 {
+func (o *TopologyOverflowError) GetMaxSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -76,7 +76,7 @@ func (o *TopologyOverflowError) GetMaxSize() int32 {
 
 // GetMaxSizeOk returns a tuple with the MaxSize field value
 // and a boolean to check if the value has been set.
-func (o *TopologyOverflowError) GetMaxSizeOk() (*int32, bool) {
+func (o *TopologyOverflowError) GetMaxSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,7 +84,7 @@ func (o *TopologyOverflowError) GetMaxSizeOk() (*int32, bool) {
 }
 
 // SetMaxSize sets field value
-func (o *TopologyOverflowError) SetMaxSize(v int32) {
+func (o *TopologyOverflowError) SetMaxSize(v int64) {
 	o.MaxSize = v
 }
 

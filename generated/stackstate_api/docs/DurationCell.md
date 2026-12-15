@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**StartDate** | **int32** |  | 
-**EndDate** | Pointer to **NullableInt32** |  | [optional] 
+**StartDate** | **int64** |  | 
+**EndDate** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
 ### NewDurationCell
 
-`func NewDurationCell(type_ string, startDate int32, ) *DurationCell`
+`func NewDurationCell(type_ string, startDate int64, ) *DurationCell`
 
 NewDurationCell instantiates a new DurationCell object
 This constructor will assign default values to properties that have it defined,
@@ -49,40 +49,40 @@ SetType sets Type field to given value.
 
 ### GetStartDate
 
-`func (o *DurationCell) GetStartDate() int32`
+`func (o *DurationCell) GetStartDate() int64`
 
 GetStartDate returns the StartDate field if non-nil, zero value otherwise.
 
 ### GetStartDateOk
 
-`func (o *DurationCell) GetStartDateOk() (*int32, bool)`
+`func (o *DurationCell) GetStartDateOk() (*int64, bool)`
 
 GetStartDateOk returns a tuple with the StartDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartDate
 
-`func (o *DurationCell) SetStartDate(v int32)`
+`func (o *DurationCell) SetStartDate(v int64)`
 
 SetStartDate sets StartDate field to given value.
 
 
 ### GetEndDate
 
-`func (o *DurationCell) GetEndDate() int32`
+`func (o *DurationCell) GetEndDate() int64`
 
 GetEndDate returns the EndDate field if non-nil, zero value otherwise.
 
 ### GetEndDateOk
 
-`func (o *DurationCell) GetEndDateOk() (*int32, bool)`
+`func (o *DurationCell) GetEndDateOk() (*int64, bool)`
 
 GetEndDateOk returns a tuple with the EndDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndDate
 
-`func (o *DurationCell) SetEndDate(v int32)`
+`func (o *DurationCell) SetEndDate(v int64)`
 
 SetEndDate sets EndDate field to given value.
 

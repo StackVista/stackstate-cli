@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **LeaseUntilEpochMs** | **int64** |  | 
 **RegisteredEpochMs** | **int64** |  | 
 **AgentData** | Pointer to [**AgentData**](AgentData.md) |  | [optional] 
-**NodeBudgetCount** | **int32** | The number of standard (4CPU, 16Gb) nodes this agent counts for | 
+**NodeBudgetCount** | **int64** | The number of standard (4CPU, 16Gb) nodes this agent counts for | 
 
 ## Methods
 
 ### NewAgentRegistration
 
-`func NewAgentRegistration(agentId string, lease AgentLease, leaseUntilEpochMs int64, registeredEpochMs int64, nodeBudgetCount int32, ) *AgentRegistration`
+`func NewAgentRegistration(agentId string, lease AgentLease, leaseUntilEpochMs int64, registeredEpochMs int64, nodeBudgetCount int64, ) *AgentRegistration`
 
 NewAgentRegistration instantiates a new AgentRegistration object
 This constructor will assign default values to properties that have it defined,
@@ -137,20 +137,20 @@ HasAgentData returns a boolean if a field has been set.
 
 ### GetNodeBudgetCount
 
-`func (o *AgentRegistration) GetNodeBudgetCount() int32`
+`func (o *AgentRegistration) GetNodeBudgetCount() int64`
 
 GetNodeBudgetCount returns the NodeBudgetCount field if non-nil, zero value otherwise.
 
 ### GetNodeBudgetCountOk
 
-`func (o *AgentRegistration) GetNodeBudgetCountOk() (*int32, bool)`
+`func (o *AgentRegistration) GetNodeBudgetCountOk() (*int64, bool)`
 
 GetNodeBudgetCountOk returns a tuple with the NodeBudgetCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNodeBudgetCount
 
-`func (o *AgentRegistration) SetNodeBudgetCount(v int32)`
+`func (o *AgentRegistration) SetNodeBudgetCount(v int64)`
 
 SetNodeBudgetCount sets NodeBudgetCount field to given value.
 

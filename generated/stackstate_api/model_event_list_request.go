@@ -17,12 +17,12 @@ import (
 
 // EventListRequest struct for EventListRequest
 type EventListRequest struct {
-	StartTimestampMs           int32           `json:"startTimestampMs" yaml:"startTimestampMs"`
-	EndTimestampMs             int32           `json:"endTimestampMs" yaml:"endTimestampMs"`
+	StartTimestampMs           int64           `json:"startTimestampMs" yaml:"startTimestampMs"`
+	EndTimestampMs             int64           `json:"endTimestampMs" yaml:"endTimestampMs"`
 	TopologyQuery              string          `json:"topologyQuery" yaml:"topologyQuery"`
 	IncludeConnectedComponents *bool           `json:"includeConnectedComponents,omitempty" yaml:"includeConnectedComponents,omitempty"`
-	Limit                      int32           `json:"limit" yaml:"limit"`
-	PlayHeadTimestampMs        *int32          `json:"playHeadTimestampMs,omitempty" yaml:"playHeadTimestampMs,omitempty"`
+	Limit                      int64           `json:"limit" yaml:"limit"`
+	PlayHeadTimestampMs        *int64          `json:"playHeadTimestampMs,omitempty" yaml:"playHeadTimestampMs,omitempty"`
 	EventTypes                 []string        `json:"eventTypes,omitempty" yaml:"eventTypes,omitempty"`
 	EventTags                  []string        `json:"eventTags,omitempty" yaml:"eventTags,omitempty"`
 	EventCategories            []EventCategory `json:"eventCategories,omitempty" yaml:"eventCategories,omitempty"`
@@ -34,7 +34,7 @@ type EventListRequest struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEventListRequest(startTimestampMs int32, endTimestampMs int32, topologyQuery string, limit int32) *EventListRequest {
+func NewEventListRequest(startTimestampMs int64, endTimestampMs int64, topologyQuery string, limit int64) *EventListRequest {
 	this := EventListRequest{}
 	this.StartTimestampMs = startTimestampMs
 	this.EndTimestampMs = endTimestampMs
@@ -52,9 +52,9 @@ func NewEventListRequestWithDefaults() *EventListRequest {
 }
 
 // GetStartTimestampMs returns the StartTimestampMs field value
-func (o *EventListRequest) GetStartTimestampMs() int32 {
+func (o *EventListRequest) GetStartTimestampMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *EventListRequest) GetStartTimestampMs() int32 {
 
 // GetStartTimestampMsOk returns a tuple with the StartTimestampMs field value
 // and a boolean to check if the value has been set.
-func (o *EventListRequest) GetStartTimestampMsOk() (*int32, bool) {
+func (o *EventListRequest) GetStartTimestampMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,14 +71,14 @@ func (o *EventListRequest) GetStartTimestampMsOk() (*int32, bool) {
 }
 
 // SetStartTimestampMs sets field value
-func (o *EventListRequest) SetStartTimestampMs(v int32) {
+func (o *EventListRequest) SetStartTimestampMs(v int64) {
 	o.StartTimestampMs = v
 }
 
 // GetEndTimestampMs returns the EndTimestampMs field value
-func (o *EventListRequest) GetEndTimestampMs() int32 {
+func (o *EventListRequest) GetEndTimestampMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -87,7 +87,7 @@ func (o *EventListRequest) GetEndTimestampMs() int32 {
 
 // GetEndTimestampMsOk returns a tuple with the EndTimestampMs field value
 // and a boolean to check if the value has been set.
-func (o *EventListRequest) GetEndTimestampMsOk() (*int32, bool) {
+func (o *EventListRequest) GetEndTimestampMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -95,7 +95,7 @@ func (o *EventListRequest) GetEndTimestampMsOk() (*int32, bool) {
 }
 
 // SetEndTimestampMs sets field value
-func (o *EventListRequest) SetEndTimestampMs(v int32) {
+func (o *EventListRequest) SetEndTimestampMs(v int64) {
 	o.EndTimestampMs = v
 }
 
@@ -156,9 +156,9 @@ func (o *EventListRequest) SetIncludeConnectedComponents(v bool) {
 }
 
 // GetLimit returns the Limit field value
-func (o *EventListRequest) GetLimit() int32 {
+func (o *EventListRequest) GetLimit() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -167,7 +167,7 @@ func (o *EventListRequest) GetLimit() int32 {
 
 // GetLimitOk returns a tuple with the Limit field value
 // and a boolean to check if the value has been set.
-func (o *EventListRequest) GetLimitOk() (*int32, bool) {
+func (o *EventListRequest) GetLimitOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -175,14 +175,14 @@ func (o *EventListRequest) GetLimitOk() (*int32, bool) {
 }
 
 // SetLimit sets field value
-func (o *EventListRequest) SetLimit(v int32) {
+func (o *EventListRequest) SetLimit(v int64) {
 	o.Limit = v
 }
 
 // GetPlayHeadTimestampMs returns the PlayHeadTimestampMs field value if set, zero value otherwise.
-func (o *EventListRequest) GetPlayHeadTimestampMs() int32 {
+func (o *EventListRequest) GetPlayHeadTimestampMs() int64 {
 	if o == nil || o.PlayHeadTimestampMs == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PlayHeadTimestampMs
@@ -190,7 +190,7 @@ func (o *EventListRequest) GetPlayHeadTimestampMs() int32 {
 
 // GetPlayHeadTimestampMsOk returns a tuple with the PlayHeadTimestampMs field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EventListRequest) GetPlayHeadTimestampMsOk() (*int32, bool) {
+func (o *EventListRequest) GetPlayHeadTimestampMsOk() (*int64, bool) {
 	if o == nil || o.PlayHeadTimestampMs == nil {
 		return nil, false
 	}
@@ -206,8 +206,8 @@ func (o *EventListRequest) HasPlayHeadTimestampMs() bool {
 	return false
 }
 
-// SetPlayHeadTimestampMs gets a reference to the given int32 and assigns it to the PlayHeadTimestampMs field.
-func (o *EventListRequest) SetPlayHeadTimestampMs(v int32) {
+// SetPlayHeadTimestampMs gets a reference to the given int64 and assigns it to the PlayHeadTimestampMs field.
+func (o *EventListRequest) SetPlayHeadTimestampMs(v int64) {
 	o.PlayHeadTimestampMs = &v
 }
 

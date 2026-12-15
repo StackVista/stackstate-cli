@@ -6,15 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**Limit** | **int32** |  | 
-**LowerBound** | **int32** |  | 
-**UpperBound** | **int32** |  | 
+**Limit** | **int64** |  | 
+**LowerBound** | **int64** |  | 
+**UpperBound** | **int64** |  | 
 
 ## Methods
 
 ### NewLimitOutOfRange
 
-`func NewLimitOutOfRange(type_ string, message string, limit int32, lowerBound int32, upperBound int32, ) *LimitOutOfRange`
+`func NewLimitOutOfRange(type_ string, message string, limit int64, lowerBound int64, upperBound int64, ) *LimitOutOfRange`
 
 NewLimitOutOfRange instantiates a new LimitOutOfRange object
 This constructor will assign default values to properties that have it defined,
@@ -71,60 +71,60 @@ SetMessage sets Message field to given value.
 
 ### GetLimit
 
-`func (o *LimitOutOfRange) GetLimit() int32`
+`func (o *LimitOutOfRange) GetLimit() int64`
 
 GetLimit returns the Limit field if non-nil, zero value otherwise.
 
 ### GetLimitOk
 
-`func (o *LimitOutOfRange) GetLimitOk() (*int32, bool)`
+`func (o *LimitOutOfRange) GetLimitOk() (*int64, bool)`
 
 GetLimitOk returns a tuple with the Limit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLimit
 
-`func (o *LimitOutOfRange) SetLimit(v int32)`
+`func (o *LimitOutOfRange) SetLimit(v int64)`
 
 SetLimit sets Limit field to given value.
 
 
 ### GetLowerBound
 
-`func (o *LimitOutOfRange) GetLowerBound() int32`
+`func (o *LimitOutOfRange) GetLowerBound() int64`
 
 GetLowerBound returns the LowerBound field if non-nil, zero value otherwise.
 
 ### GetLowerBoundOk
 
-`func (o *LimitOutOfRange) GetLowerBoundOk() (*int32, bool)`
+`func (o *LimitOutOfRange) GetLowerBoundOk() (*int64, bool)`
 
 GetLowerBoundOk returns a tuple with the LowerBound field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLowerBound
 
-`func (o *LimitOutOfRange) SetLowerBound(v int32)`
+`func (o *LimitOutOfRange) SetLowerBound(v int64)`
 
 SetLowerBound sets LowerBound field to given value.
 
 
 ### GetUpperBound
 
-`func (o *LimitOutOfRange) GetUpperBound() int32`
+`func (o *LimitOutOfRange) GetUpperBound() int64`
 
 GetUpperBound returns the UpperBound field if non-nil, zero value otherwise.
 
 ### GetUpperBoundOk
 
-`func (o *LimitOutOfRange) GetUpperBoundOk() (*int32, bool)`
+`func (o *LimitOutOfRange) GetUpperBoundOk() (*int64, bool)`
 
 GetUpperBoundOk returns a tuple with the UpperBound field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpperBound
 
-`func (o *LimitOutOfRange) SetUpperBound(v int32)`
+`func (o *LimitOutOfRange) SetUpperBound(v int64)`
 
 SetUpperBound sets UpperBound field to given value.
 

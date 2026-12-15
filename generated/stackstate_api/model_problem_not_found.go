@@ -20,14 +20,14 @@ type ProblemNotFound struct {
 	Type          string `json:"_type" yaml:"_type"`
 	Message       string `json:"message" yaml:"message"`
 	ProblemId     int64  `json:"problemId" yaml:"problemId"`
-	RequestTimeMs int32  `json:"requestTimeMs" yaml:"requestTimeMs"`
+	RequestTimeMs int64  `json:"requestTimeMs" yaml:"requestTimeMs"`
 }
 
 // NewProblemNotFound instantiates a new ProblemNotFound object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProblemNotFound(type_ string, message string, problemId int64, requestTimeMs int32) *ProblemNotFound {
+func NewProblemNotFound(type_ string, message string, problemId int64, requestTimeMs int64) *ProblemNotFound {
 	this := ProblemNotFound{}
 	this.Type = type_
 	this.Message = message
@@ -117,9 +117,9 @@ func (o *ProblemNotFound) SetProblemId(v int64) {
 }
 
 // GetRequestTimeMs returns the RequestTimeMs field value
-func (o *ProblemNotFound) GetRequestTimeMs() int32 {
+func (o *ProblemNotFound) GetRequestTimeMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -128,7 +128,7 @@ func (o *ProblemNotFound) GetRequestTimeMs() int32 {
 
 // GetRequestTimeMsOk returns a tuple with the RequestTimeMs field value
 // and a boolean to check if the value has been set.
-func (o *ProblemNotFound) GetRequestTimeMsOk() (*int32, bool) {
+func (o *ProblemNotFound) GetRequestTimeMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -136,7 +136,7 @@ func (o *ProblemNotFound) GetRequestTimeMsOk() (*int32, bool) {
 }
 
 // SetRequestTimeMs sets field value
-func (o *ProblemNotFound) SetRequestTimeMs(v int32) {
+func (o *ProblemNotFound) SetRequestTimeMs(v int64) {
 	o.RequestTimeMs = v
 }
 

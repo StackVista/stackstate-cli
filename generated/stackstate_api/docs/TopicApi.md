@@ -31,9 +31,9 @@ import (
 
 func main() {
     topic := "topic_example" // string | 
-    limit := int32(56) // int32 |  (optional)
+    limit := int64(56) // int64 |  (optional)
     offset := int64(789) // int64 |  (optional)
-    partition := int32(56) // int32 |  (optional)
+    partition := int64(56) // int64 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -63,9 +63,9 @@ Other parameters are passed through a pointer to a apiDescribeRequest struct via
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **limit** | **int32** |  | 
+ **limit** | **int64** |  | 
  **offset** | **int64** |  | 
- **partition** | **int32** |  | 
+ **partition** | **int64** |  | 
 
 ### Return type
 

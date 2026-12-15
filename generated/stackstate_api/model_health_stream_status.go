@@ -17,7 +17,7 @@ import (
 
 // HealthStreamStatus struct for HealthStreamStatus
 type HealthStreamStatus struct {
-	Partition        int32                  `json:"partition" yaml:"partition"`
+	Partition        int64                  `json:"partition" yaml:"partition"`
 	ConsistencyModel string                 `json:"consistencyModel" yaml:"consistencyModel"`
 	RecoverMessage   *string                `json:"recoverMessage,omitempty" yaml:"recoverMessage,omitempty"`
 	GlobalErrors     []HealthStreamError    `json:"globalErrors,omitempty" yaml:"globalErrors,omitempty"`
@@ -29,7 +29,7 @@ type HealthStreamStatus struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHealthStreamStatus(partition int32, consistencyModel string, aggregateMetrics HealthStreamMetrics) *HealthStreamStatus {
+func NewHealthStreamStatus(partition int64, consistencyModel string, aggregateMetrics HealthStreamMetrics) *HealthStreamStatus {
 	this := HealthStreamStatus{}
 	this.Partition = partition
 	this.ConsistencyModel = consistencyModel
@@ -46,9 +46,9 @@ func NewHealthStreamStatusWithDefaults() *HealthStreamStatus {
 }
 
 // GetPartition returns the Partition field value
-func (o *HealthStreamStatus) GetPartition() int32 {
+func (o *HealthStreamStatus) GetPartition() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *HealthStreamStatus) GetPartition() int32 {
 
 // GetPartitionOk returns a tuple with the Partition field value
 // and a boolean to check if the value has been set.
-func (o *HealthStreamStatus) GetPartitionOk() (*int32, bool) {
+func (o *HealthStreamStatus) GetPartitionOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *HealthStreamStatus) GetPartitionOk() (*int32, bool) {
 }
 
 // SetPartition sets field value
-func (o *HealthStreamStatus) SetPartition(v int32) {
+func (o *HealthStreamStatus) SetPartition(v int64) {
 	o.Partition = v
 }
 

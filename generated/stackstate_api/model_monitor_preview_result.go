@@ -18,15 +18,15 @@ import (
 // MonitorPreviewResult struct for MonitorPreviewResult
 type MonitorPreviewResult struct {
 	// Representing the total count of the monitor results.
-	HealthStatesCount int32 `json:"healthStatesCount" yaml:"healthStatesCount"`
+	HealthStatesCount int64 `json:"healthStatesCount" yaml:"healthStatesCount"`
 	// Representing the count of the monitor results that are UNKNOWN in the result.
-	UnknownCount int32 `json:"unknownCount" yaml:"unknownCount"`
+	UnknownCount int64 `json:"unknownCount" yaml:"unknownCount"`
 	// Representing the count of the monitor results that are CLEAR in the result.
-	ClearCount int32 `json:"clearCount" yaml:"clearCount"`
+	ClearCount int64 `json:"clearCount" yaml:"clearCount"`
 	// Representing the count of the monitor results that are DEVIATING in the result.
-	DeviatingCount int32 `json:"deviatingCount" yaml:"deviatingCount"`
+	DeviatingCount int64 `json:"deviatingCount" yaml:"deviatingCount"`
 	// Representing the count of the monitor results that are CRITICAL in the result.
-	CriticalCount   int32                         `json:"criticalCount" yaml:"criticalCount"`
+	CriticalCount   int64                         `json:"criticalCount" yaml:"criticalCount"`
 	ComponentCounts *MonitorPreviewComponentCount `json:"componentCounts,omitempty" yaml:"componentCounts,omitempty"`
 	Errors          []string                      `json:"errors" yaml:"errors"`
 }
@@ -35,7 +35,7 @@ type MonitorPreviewResult struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorPreviewResult(healthStatesCount int32, unknownCount int32, clearCount int32, deviatingCount int32, criticalCount int32, errors []string) *MonitorPreviewResult {
+func NewMonitorPreviewResult(healthStatesCount int64, unknownCount int64, clearCount int64, deviatingCount int64, criticalCount int64, errors []string) *MonitorPreviewResult {
 	this := MonitorPreviewResult{}
 	this.HealthStatesCount = healthStatesCount
 	this.UnknownCount = unknownCount
@@ -55,9 +55,9 @@ func NewMonitorPreviewResultWithDefaults() *MonitorPreviewResult {
 }
 
 // GetHealthStatesCount returns the HealthStatesCount field value
-func (o *MonitorPreviewResult) GetHealthStatesCount() int32 {
+func (o *MonitorPreviewResult) GetHealthStatesCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -66,7 +66,7 @@ func (o *MonitorPreviewResult) GetHealthStatesCount() int32 {
 
 // GetHealthStatesCountOk returns a tuple with the HealthStatesCount field value
 // and a boolean to check if the value has been set.
-func (o *MonitorPreviewResult) GetHealthStatesCountOk() (*int32, bool) {
+func (o *MonitorPreviewResult) GetHealthStatesCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -74,14 +74,14 @@ func (o *MonitorPreviewResult) GetHealthStatesCountOk() (*int32, bool) {
 }
 
 // SetHealthStatesCount sets field value
-func (o *MonitorPreviewResult) SetHealthStatesCount(v int32) {
+func (o *MonitorPreviewResult) SetHealthStatesCount(v int64) {
 	o.HealthStatesCount = v
 }
 
 // GetUnknownCount returns the UnknownCount field value
-func (o *MonitorPreviewResult) GetUnknownCount() int32 {
+func (o *MonitorPreviewResult) GetUnknownCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -90,7 +90,7 @@ func (o *MonitorPreviewResult) GetUnknownCount() int32 {
 
 // GetUnknownCountOk returns a tuple with the UnknownCount field value
 // and a boolean to check if the value has been set.
-func (o *MonitorPreviewResult) GetUnknownCountOk() (*int32, bool) {
+func (o *MonitorPreviewResult) GetUnknownCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -98,14 +98,14 @@ func (o *MonitorPreviewResult) GetUnknownCountOk() (*int32, bool) {
 }
 
 // SetUnknownCount sets field value
-func (o *MonitorPreviewResult) SetUnknownCount(v int32) {
+func (o *MonitorPreviewResult) SetUnknownCount(v int64) {
 	o.UnknownCount = v
 }
 
 // GetClearCount returns the ClearCount field value
-func (o *MonitorPreviewResult) GetClearCount() int32 {
+func (o *MonitorPreviewResult) GetClearCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -114,7 +114,7 @@ func (o *MonitorPreviewResult) GetClearCount() int32 {
 
 // GetClearCountOk returns a tuple with the ClearCount field value
 // and a boolean to check if the value has been set.
-func (o *MonitorPreviewResult) GetClearCountOk() (*int32, bool) {
+func (o *MonitorPreviewResult) GetClearCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -122,14 +122,14 @@ func (o *MonitorPreviewResult) GetClearCountOk() (*int32, bool) {
 }
 
 // SetClearCount sets field value
-func (o *MonitorPreviewResult) SetClearCount(v int32) {
+func (o *MonitorPreviewResult) SetClearCount(v int64) {
 	o.ClearCount = v
 }
 
 // GetDeviatingCount returns the DeviatingCount field value
-func (o *MonitorPreviewResult) GetDeviatingCount() int32 {
+func (o *MonitorPreviewResult) GetDeviatingCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -138,7 +138,7 @@ func (o *MonitorPreviewResult) GetDeviatingCount() int32 {
 
 // GetDeviatingCountOk returns a tuple with the DeviatingCount field value
 // and a boolean to check if the value has been set.
-func (o *MonitorPreviewResult) GetDeviatingCountOk() (*int32, bool) {
+func (o *MonitorPreviewResult) GetDeviatingCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -146,14 +146,14 @@ func (o *MonitorPreviewResult) GetDeviatingCountOk() (*int32, bool) {
 }
 
 // SetDeviatingCount sets field value
-func (o *MonitorPreviewResult) SetDeviatingCount(v int32) {
+func (o *MonitorPreviewResult) SetDeviatingCount(v int64) {
 	o.DeviatingCount = v
 }
 
 // GetCriticalCount returns the CriticalCount field value
-func (o *MonitorPreviewResult) GetCriticalCount() int32 {
+func (o *MonitorPreviewResult) GetCriticalCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -162,7 +162,7 @@ func (o *MonitorPreviewResult) GetCriticalCount() int32 {
 
 // GetCriticalCountOk returns a tuple with the CriticalCount field value
 // and a boolean to check if the value has been set.
-func (o *MonitorPreviewResult) GetCriticalCountOk() (*int32, bool) {
+func (o *MonitorPreviewResult) GetCriticalCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -170,7 +170,7 @@ func (o *MonitorPreviewResult) GetCriticalCountOk() (*int32, bool) {
 }
 
 // SetCriticalCount sets field value
-func (o *MonitorPreviewResult) SetCriticalCount(v int32) {
+func (o *MonitorPreviewResult) SetCriticalCount(v int64) {
 	o.CriticalCount = v
 }
 

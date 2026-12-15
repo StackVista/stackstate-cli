@@ -11,15 +11,15 @@ Name | Type | Description | Notes
 **Message** | **string** |  | 
 **Query** | **string** | The frontend can use the query to refresh the metrics (at interval). Allows to keep the current behaviour of making individual calls for each row. | 
 **Unit** | Pointer to **string** |  | [optional] 
-**DecimalPlaces** | Pointer to **int32** |  | [optional] 
+**DecimalPlaces** | Pointer to **int64** |  | [optional] 
 **Name** | **string** |  | 
 **Url** | **string** |  | 
 **Identifier** | **string** |  | 
 **State** | [**HealthStateValue**](HealthStateValue.md) |  | 
 **Value** | **float32** |  | 
 **AsTag** | **bool** |  | [default to false]
-**StartTime** | **int32** |  | 
-**EndTime** | Pointer to **NullableInt32** |  | [optional] 
+**StartTime** | **int64** |  | 
+**EndTime** | Pointer to **NullableInt64** |  | [optional] 
 **Numerator** | **float32** |  | 
 **Denominator** | **float32** |  | 
 **Status** | Pointer to [**HealthStateValue**](HealthStateValue.md) |  | [optional] 
@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 
 ### NewComponentField
 
-`func NewComponentField(fieldId string, title string, type_ string, message string, query string, name string, url string, identifier string, state HealthStateValue, value float32, asTag bool, startTime int32, numerator float32, denominator float32, values []string, ) *ComponentField`
+`func NewComponentField(fieldId string, title string, type_ string, message string, query string, name string, url string, identifier string, state HealthStateValue, value float32, asTag bool, startTime int64, numerator float32, denominator float32, values []string, ) *ComponentField`
 
 NewComponentField instantiates a new ComponentField object
 This constructor will assign default values to properties that have it defined,
@@ -196,20 +196,20 @@ HasUnit returns a boolean if a field has been set.
 
 ### GetDecimalPlaces
 
-`func (o *ComponentField) GetDecimalPlaces() int32`
+`func (o *ComponentField) GetDecimalPlaces() int64`
 
 GetDecimalPlaces returns the DecimalPlaces field if non-nil, zero value otherwise.
 
 ### GetDecimalPlacesOk
 
-`func (o *ComponentField) GetDecimalPlacesOk() (*int32, bool)`
+`func (o *ComponentField) GetDecimalPlacesOk() (*int64, bool)`
 
 GetDecimalPlacesOk returns a tuple with the DecimalPlaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimalPlaces
 
-`func (o *ComponentField) SetDecimalPlaces(v int32)`
+`func (o *ComponentField) SetDecimalPlaces(v int64)`
 
 SetDecimalPlaces sets DecimalPlaces field to given value.
 
@@ -341,40 +341,40 @@ SetAsTag sets AsTag field to given value.
 
 ### GetStartTime
 
-`func (o *ComponentField) GetStartTime() int32`
+`func (o *ComponentField) GetStartTime() int64`
 
 GetStartTime returns the StartTime field if non-nil, zero value otherwise.
 
 ### GetStartTimeOk
 
-`func (o *ComponentField) GetStartTimeOk() (*int32, bool)`
+`func (o *ComponentField) GetStartTimeOk() (*int64, bool)`
 
 GetStartTimeOk returns a tuple with the StartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartTime
 
-`func (o *ComponentField) SetStartTime(v int32)`
+`func (o *ComponentField) SetStartTime(v int64)`
 
 SetStartTime sets StartTime field to given value.
 
 
 ### GetEndTime
 
-`func (o *ComponentField) GetEndTime() int32`
+`func (o *ComponentField) GetEndTime() int64`
 
 GetEndTime returns the EndTime field if non-nil, zero value otherwise.
 
 ### GetEndTimeOk
 
-`func (o *ComponentField) GetEndTimeOk() (*int32, bool)`
+`func (o *ComponentField) GetEndTimeOk() (*int64, bool)`
 
 GetEndTimeOk returns a tuple with the EndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndTime
 
-`func (o *ComponentField) SetEndTime(v int32)`
+`func (o *ComponentField) SetEndTime(v int64)`
 
 SetEndTime sets EndTime field to given value.
 

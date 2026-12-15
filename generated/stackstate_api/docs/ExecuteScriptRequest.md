@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TimeoutMs** | Pointer to **int32** |  | [optional] 
+**TimeoutMs** | Pointer to **int64** |  | [optional] 
 **Script** | **string** |  | 
 **ArgumentsScript** | Pointer to **string** |  | [optional] 
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetTimeoutMs
 
-`func (o *ExecuteScriptRequest) GetTimeoutMs() int32`
+`func (o *ExecuteScriptRequest) GetTimeoutMs() int64`
 
 GetTimeoutMs returns the TimeoutMs field if non-nil, zero value otherwise.
 
 ### GetTimeoutMsOk
 
-`func (o *ExecuteScriptRequest) GetTimeoutMsOk() (*int32, bool)`
+`func (o *ExecuteScriptRequest) GetTimeoutMsOk() (*int64, bool)`
 
 GetTimeoutMsOk returns a tuple with the TimeoutMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimeoutMs
 
-`func (o *ExecuteScriptRequest) SetTimeoutMs(v int32)`
+`func (o *ExecuteScriptRequest) SetTimeoutMs(v int64)`
 
 SetTimeoutMs sets TimeoutMs field to given value.
 

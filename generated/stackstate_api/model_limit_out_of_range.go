@@ -19,16 +19,16 @@ import (
 type LimitOutOfRange struct {
 	Type       string `json:"_type" yaml:"_type"`
 	Message    string `json:"message" yaml:"message"`
-	Limit      int32  `json:"limit" yaml:"limit"`
-	LowerBound int32  `json:"lowerBound" yaml:"lowerBound"`
-	UpperBound int32  `json:"upperBound" yaml:"upperBound"`
+	Limit      int64  `json:"limit" yaml:"limit"`
+	LowerBound int64  `json:"lowerBound" yaml:"lowerBound"`
+	UpperBound int64  `json:"upperBound" yaml:"upperBound"`
 }
 
 // NewLimitOutOfRange instantiates a new LimitOutOfRange object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLimitOutOfRange(type_ string, message string, limit int32, lowerBound int32, upperBound int32) *LimitOutOfRange {
+func NewLimitOutOfRange(type_ string, message string, limit int64, lowerBound int64, upperBound int64) *LimitOutOfRange {
 	this := LimitOutOfRange{}
 	this.Type = type_
 	this.Message = message
@@ -95,9 +95,9 @@ func (o *LimitOutOfRange) SetMessage(v string) {
 }
 
 // GetLimit returns the Limit field value
-func (o *LimitOutOfRange) GetLimit() int32 {
+func (o *LimitOutOfRange) GetLimit() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -106,7 +106,7 @@ func (o *LimitOutOfRange) GetLimit() int32 {
 
 // GetLimitOk returns a tuple with the Limit field value
 // and a boolean to check if the value has been set.
-func (o *LimitOutOfRange) GetLimitOk() (*int32, bool) {
+func (o *LimitOutOfRange) GetLimitOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -114,14 +114,14 @@ func (o *LimitOutOfRange) GetLimitOk() (*int32, bool) {
 }
 
 // SetLimit sets field value
-func (o *LimitOutOfRange) SetLimit(v int32) {
+func (o *LimitOutOfRange) SetLimit(v int64) {
 	o.Limit = v
 }
 
 // GetLowerBound returns the LowerBound field value
-func (o *LimitOutOfRange) GetLowerBound() int32 {
+func (o *LimitOutOfRange) GetLowerBound() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -130,7 +130,7 @@ func (o *LimitOutOfRange) GetLowerBound() int32 {
 
 // GetLowerBoundOk returns a tuple with the LowerBound field value
 // and a boolean to check if the value has been set.
-func (o *LimitOutOfRange) GetLowerBoundOk() (*int32, bool) {
+func (o *LimitOutOfRange) GetLowerBoundOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -138,14 +138,14 @@ func (o *LimitOutOfRange) GetLowerBoundOk() (*int32, bool) {
 }
 
 // SetLowerBound sets field value
-func (o *LimitOutOfRange) SetLowerBound(v int32) {
+func (o *LimitOutOfRange) SetLowerBound(v int64) {
 	o.LowerBound = v
 }
 
 // GetUpperBound returns the UpperBound field value
-func (o *LimitOutOfRange) GetUpperBound() int32 {
+func (o *LimitOutOfRange) GetUpperBound() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -154,7 +154,7 @@ func (o *LimitOutOfRange) GetUpperBound() int32 {
 
 // GetUpperBoundOk returns a tuple with the UpperBound field value
 // and a boolean to check if the value has been set.
-func (o *LimitOutOfRange) GetUpperBoundOk() (*int32, bool) {
+func (o *LimitOutOfRange) GetUpperBoundOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -162,7 +162,7 @@ func (o *LimitOutOfRange) GetUpperBoundOk() (*int32, bool) {
 }
 
 // SetUpperBound sets field value
-func (o *LimitOutOfRange) SetUpperBound(v int32) {
+func (o *LimitOutOfRange) SetUpperBound(v int64) {
 	o.UpperBound = v
 }
 

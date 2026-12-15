@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TopologyTimestamp** | Pointer to **int32** |  | [optional] 
-**StartTimestampMs** | **int32** |  | 
-**EndTimestampMs** | **int32** |  | 
+**TopologyTimestamp** | Pointer to **int64** |  | [optional] 
+**StartTimestampMs** | **int64** |  | 
+**EndTimestampMs** | **int64** |  | 
 **TopologyQuery** | **string** |  | 
 **IncludeConnectedComponents** | Pointer to **bool** |  | [optional] 
 **EventTypes** | Pointer to **[]string** |  | [optional] 
 **EventCategories** | Pointer to [**[]EventCategory**](EventCategory.md) |  | [optional] 
-**HistogramBucketCount** | **int32** |  | 
+**HistogramBucketCount** | **int64** |  | 
 
 ## Methods
 
 ### NewEventsHistogramRequest
 
-`func NewEventsHistogramRequest(startTimestampMs int32, endTimestampMs int32, topologyQuery string, histogramBucketCount int32, ) *EventsHistogramRequest`
+`func NewEventsHistogramRequest(startTimestampMs int64, endTimestampMs int64, topologyQuery string, histogramBucketCount int64, ) *EventsHistogramRequest`
 
 NewEventsHistogramRequest instantiates a new EventsHistogramRequest object
 This constructor will assign default values to properties that have it defined,
@@ -34,20 +34,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetTopologyTimestamp
 
-`func (o *EventsHistogramRequest) GetTopologyTimestamp() int32`
+`func (o *EventsHistogramRequest) GetTopologyTimestamp() int64`
 
 GetTopologyTimestamp returns the TopologyTimestamp field if non-nil, zero value otherwise.
 
 ### GetTopologyTimestampOk
 
-`func (o *EventsHistogramRequest) GetTopologyTimestampOk() (*int32, bool)`
+`func (o *EventsHistogramRequest) GetTopologyTimestampOk() (*int64, bool)`
 
 GetTopologyTimestampOk returns a tuple with the TopologyTimestamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTopologyTimestamp
 
-`func (o *EventsHistogramRequest) SetTopologyTimestamp(v int32)`
+`func (o *EventsHistogramRequest) SetTopologyTimestamp(v int64)`
 
 SetTopologyTimestamp sets TopologyTimestamp field to given value.
 
@@ -59,40 +59,40 @@ HasTopologyTimestamp returns a boolean if a field has been set.
 
 ### GetStartTimestampMs
 
-`func (o *EventsHistogramRequest) GetStartTimestampMs() int32`
+`func (o *EventsHistogramRequest) GetStartTimestampMs() int64`
 
 GetStartTimestampMs returns the StartTimestampMs field if non-nil, zero value otherwise.
 
 ### GetStartTimestampMsOk
 
-`func (o *EventsHistogramRequest) GetStartTimestampMsOk() (*int32, bool)`
+`func (o *EventsHistogramRequest) GetStartTimestampMsOk() (*int64, bool)`
 
 GetStartTimestampMsOk returns a tuple with the StartTimestampMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartTimestampMs
 
-`func (o *EventsHistogramRequest) SetStartTimestampMs(v int32)`
+`func (o *EventsHistogramRequest) SetStartTimestampMs(v int64)`
 
 SetStartTimestampMs sets StartTimestampMs field to given value.
 
 
 ### GetEndTimestampMs
 
-`func (o *EventsHistogramRequest) GetEndTimestampMs() int32`
+`func (o *EventsHistogramRequest) GetEndTimestampMs() int64`
 
 GetEndTimestampMs returns the EndTimestampMs field if non-nil, zero value otherwise.
 
 ### GetEndTimestampMsOk
 
-`func (o *EventsHistogramRequest) GetEndTimestampMsOk() (*int32, bool)`
+`func (o *EventsHistogramRequest) GetEndTimestampMsOk() (*int64, bool)`
 
 GetEndTimestampMsOk returns a tuple with the EndTimestampMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndTimestampMs
 
-`func (o *EventsHistogramRequest) SetEndTimestampMs(v int32)`
+`func (o *EventsHistogramRequest) SetEndTimestampMs(v int64)`
 
 SetEndTimestampMs sets EndTimestampMs field to given value.
 
@@ -194,20 +194,20 @@ HasEventCategories returns a boolean if a field has been set.
 
 ### GetHistogramBucketCount
 
-`func (o *EventsHistogramRequest) GetHistogramBucketCount() int32`
+`func (o *EventsHistogramRequest) GetHistogramBucketCount() int64`
 
 GetHistogramBucketCount returns the HistogramBucketCount field if non-nil, zero value otherwise.
 
 ### GetHistogramBucketCountOk
 
-`func (o *EventsHistogramRequest) GetHistogramBucketCountOk() (*int32, bool)`
+`func (o *EventsHistogramRequest) GetHistogramBucketCountOk() (*int64, bool)`
 
 GetHistogramBucketCountOk returns a tuple with the HistogramBucketCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHistogramBucketCount
 
-`func (o *EventsHistogramRequest) SetHistogramBucketCount(v int32)`
+`func (o *EventsHistogramRequest) SetHistogramBucketCount(v int64)`
 
 SetHistogramBucketCount sets HistogramBucketCount field to given value.
 

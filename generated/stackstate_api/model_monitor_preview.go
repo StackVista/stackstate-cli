@@ -18,7 +18,7 @@ import (
 // MonitorPreview struct for MonitorPreview
 type MonitorPreview struct {
 	Arguments       []Argument `json:"arguments,omitempty" yaml:"arguments,omitempty"`
-	IntervalSeconds *int32     `json:"intervalSeconds,omitempty" yaml:"intervalSeconds,omitempty"`
+	IntervalSeconds *int64     `json:"intervalSeconds,omitempty" yaml:"intervalSeconds,omitempty"`
 }
 
 // NewMonitorPreview instantiates a new MonitorPreview object
@@ -71,9 +71,9 @@ func (o *MonitorPreview) SetArguments(v []Argument) {
 }
 
 // GetIntervalSeconds returns the IntervalSeconds field value if set, zero value otherwise.
-func (o *MonitorPreview) GetIntervalSeconds() int32 {
+func (o *MonitorPreview) GetIntervalSeconds() int64 {
 	if o == nil || o.IntervalSeconds == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.IntervalSeconds
@@ -81,7 +81,7 @@ func (o *MonitorPreview) GetIntervalSeconds() int32 {
 
 // GetIntervalSecondsOk returns a tuple with the IntervalSeconds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorPreview) GetIntervalSecondsOk() (*int32, bool) {
+func (o *MonitorPreview) GetIntervalSecondsOk() (*int64, bool) {
 	if o == nil || o.IntervalSeconds == nil {
 		return nil, false
 	}
@@ -97,8 +97,8 @@ func (o *MonitorPreview) HasIntervalSeconds() bool {
 	return false
 }
 
-// SetIntervalSeconds gets a reference to the given int32 and assigns it to the IntervalSeconds field.
-func (o *MonitorPreview) SetIntervalSeconds(v int32) {
+// SetIntervalSeconds gets a reference to the given int64 and assigns it to the IntervalSeconds field.
+func (o *MonitorPreview) SetIntervalSeconds(v int64) {
 	o.IntervalSeconds = &v
 }
 

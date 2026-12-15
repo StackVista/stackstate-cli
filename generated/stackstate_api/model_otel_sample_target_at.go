@@ -18,16 +18,16 @@ import (
 // OtelSampleTargetAt Must exactly match a point on the original range grid; off-grid values are rejected. Samples read the full [at - lookback, at) window.
 type OtelSampleTargetAt struct {
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	Timestamp int32 `json:"timestamp" yaml:"timestamp"`
+	Timestamp int64 `json:"timestamp" yaml:"timestamp"`
 	// Offset in nanoseconds (relative to the timestamp). Especially useful when comparing start and/or end times of spans, for example when rendering a trace chart.
-	OffsetNanos int32 `json:"offsetNanos" yaml:"offsetNanos"`
+	OffsetNanos int64 `json:"offsetNanos" yaml:"offsetNanos"`
 }
 
 // NewOtelSampleTargetAt instantiates a new OtelSampleTargetAt object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOtelSampleTargetAt(timestamp int32, offsetNanos int32) *OtelSampleTargetAt {
+func NewOtelSampleTargetAt(timestamp int64, offsetNanos int64) *OtelSampleTargetAt {
 	this := OtelSampleTargetAt{}
 	this.Timestamp = timestamp
 	this.OffsetNanos = offsetNanos
@@ -43,9 +43,9 @@ func NewOtelSampleTargetAtWithDefaults() *OtelSampleTargetAt {
 }
 
 // GetTimestamp returns the Timestamp field value
-func (o *OtelSampleTargetAt) GetTimestamp() int32 {
+func (o *OtelSampleTargetAt) GetTimestamp() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -54,7 +54,7 @@ func (o *OtelSampleTargetAt) GetTimestamp() int32 {
 
 // GetTimestampOk returns a tuple with the Timestamp field value
 // and a boolean to check if the value has been set.
-func (o *OtelSampleTargetAt) GetTimestampOk() (*int32, bool) {
+func (o *OtelSampleTargetAt) GetTimestampOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -62,14 +62,14 @@ func (o *OtelSampleTargetAt) GetTimestampOk() (*int32, bool) {
 }
 
 // SetTimestamp sets field value
-func (o *OtelSampleTargetAt) SetTimestamp(v int32) {
+func (o *OtelSampleTargetAt) SetTimestamp(v int64) {
 	o.Timestamp = v
 }
 
 // GetOffsetNanos returns the OffsetNanos field value
-func (o *OtelSampleTargetAt) GetOffsetNanos() int32 {
+func (o *OtelSampleTargetAt) GetOffsetNanos() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -78,7 +78,7 @@ func (o *OtelSampleTargetAt) GetOffsetNanos() int32 {
 
 // GetOffsetNanosOk returns a tuple with the OffsetNanos field value
 // and a boolean to check if the value has been set.
-func (o *OtelSampleTargetAt) GetOffsetNanosOk() (*int32, bool) {
+func (o *OtelSampleTargetAt) GetOffsetNanosOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -86,7 +86,7 @@ func (o *OtelSampleTargetAt) GetOffsetNanosOk() (*int32, bool) {
 }
 
 // SetOffsetNanos sets field value
-func (o *OtelSampleTargetAt) SetOffsetNanos(v int32) {
+func (o *OtelSampleTargetAt) SetOffsetNanos(v int64) {
 	o.OffsetNanos = v
 }
 

@@ -19,8 +19,8 @@ import (
 type TopologyTimeOutOfRange struct {
 	Type           string `json:"_type" yaml:"_type"`
 	Message        string `json:"message" yaml:"message"`
-	TopologyTimeMs int32  `json:"topologyTimeMs" yaml:"topologyTimeMs"`
-	LowerBoundMs   int32  `json:"lowerBoundMs" yaml:"lowerBoundMs"`
+	TopologyTimeMs int64  `json:"topologyTimeMs" yaml:"topologyTimeMs"`
+	LowerBoundMs   int64  `json:"lowerBoundMs" yaml:"lowerBoundMs"`
 	UpperBound     string `json:"upperBound" yaml:"upperBound"`
 }
 
@@ -28,7 +28,7 @@ type TopologyTimeOutOfRange struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTopologyTimeOutOfRange(type_ string, message string, topologyTimeMs int32, lowerBoundMs int32, upperBound string) *TopologyTimeOutOfRange {
+func NewTopologyTimeOutOfRange(type_ string, message string, topologyTimeMs int64, lowerBoundMs int64, upperBound string) *TopologyTimeOutOfRange {
 	this := TopologyTimeOutOfRange{}
 	this.Type = type_
 	this.Message = message
@@ -95,9 +95,9 @@ func (o *TopologyTimeOutOfRange) SetMessage(v string) {
 }
 
 // GetTopologyTimeMs returns the TopologyTimeMs field value
-func (o *TopologyTimeOutOfRange) GetTopologyTimeMs() int32 {
+func (o *TopologyTimeOutOfRange) GetTopologyTimeMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -106,7 +106,7 @@ func (o *TopologyTimeOutOfRange) GetTopologyTimeMs() int32 {
 
 // GetTopologyTimeMsOk returns a tuple with the TopologyTimeMs field value
 // and a boolean to check if the value has been set.
-func (o *TopologyTimeOutOfRange) GetTopologyTimeMsOk() (*int32, bool) {
+func (o *TopologyTimeOutOfRange) GetTopologyTimeMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -114,14 +114,14 @@ func (o *TopologyTimeOutOfRange) GetTopologyTimeMsOk() (*int32, bool) {
 }
 
 // SetTopologyTimeMs sets field value
-func (o *TopologyTimeOutOfRange) SetTopologyTimeMs(v int32) {
+func (o *TopologyTimeOutOfRange) SetTopologyTimeMs(v int64) {
 	o.TopologyTimeMs = v
 }
 
 // GetLowerBoundMs returns the LowerBoundMs field value
-func (o *TopologyTimeOutOfRange) GetLowerBoundMs() int32 {
+func (o *TopologyTimeOutOfRange) GetLowerBoundMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -130,7 +130,7 @@ func (o *TopologyTimeOutOfRange) GetLowerBoundMs() int32 {
 
 // GetLowerBoundMsOk returns a tuple with the LowerBoundMs field value
 // and a boolean to check if the value has been set.
-func (o *TopologyTimeOutOfRange) GetLowerBoundMsOk() (*int32, bool) {
+func (o *TopologyTimeOutOfRange) GetLowerBoundMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -138,7 +138,7 @@ func (o *TopologyTimeOutOfRange) GetLowerBoundMsOk() (*int32, bool) {
 }
 
 // SetLowerBoundMs sets field value
-func (o *TopologyTimeOutOfRange) SetLowerBoundMs(v int32) {
+func (o *TopologyTimeOutOfRange) SetLowerBoundMs(v int64) {
 	o.LowerBoundMs = v
 }
 

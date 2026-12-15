@@ -21,7 +21,7 @@ type MetricProjection struct {
 	// Individual metric query that returns a timeseries for a specific cell.
 	Query         string  `json:"query" yaml:"query"`
 	Unit          *string `json:"unit,omitempty" yaml:"unit,omitempty"`
-	DecimalPlaces *int32  `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
+	DecimalPlaces *int64  `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
 	Sparkline     *bool   `json:"sparkline,omitempty" yaml:"sparkline,omitempty"`
 	MetricId      *string `json:"metricId,omitempty" yaml:"metricId,omitempty"`
 }
@@ -126,9 +126,9 @@ func (o *MetricProjection) SetUnit(v string) {
 }
 
 // GetDecimalPlaces returns the DecimalPlaces field value if set, zero value otherwise.
-func (o *MetricProjection) GetDecimalPlaces() int32 {
+func (o *MetricProjection) GetDecimalPlaces() int64 {
 	if o == nil || o.DecimalPlaces == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DecimalPlaces
@@ -136,7 +136,7 @@ func (o *MetricProjection) GetDecimalPlaces() int32 {
 
 // GetDecimalPlacesOk returns a tuple with the DecimalPlaces field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MetricProjection) GetDecimalPlacesOk() (*int32, bool) {
+func (o *MetricProjection) GetDecimalPlacesOk() (*int64, bool) {
 	if o == nil || o.DecimalPlaces == nil {
 		return nil, false
 	}
@@ -152,8 +152,8 @@ func (o *MetricProjection) HasDecimalPlaces() bool {
 	return false
 }
 
-// SetDecimalPlaces gets a reference to the given int32 and assigns it to the DecimalPlaces field.
-func (o *MetricProjection) SetDecimalPlaces(v int32) {
+// SetDecimalPlaces gets a reference to the given int64 and assigns it to the DecimalPlaces field.
+func (o *MetricProjection) SetDecimalPlaces(v int64) {
 	o.DecimalPlaces = &v
 }
 

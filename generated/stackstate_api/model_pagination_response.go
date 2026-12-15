@@ -18,9 +18,9 @@ import (
 // PaginationResponse struct for PaginationResponse
 type PaginationResponse struct {
 	// Total number of items matching the ComponentPresentation before applying column filters or search.
-	Total int32 `json:"total" yaml:"total"`
+	Total int64 `json:"total" yaml:"total"`
 	// Total number of items after filters/search are applied, but before pagination.
-	Filtered          NullableInt32  `json:"filtered,omitempty" yaml:"filtered,omitempty"`
+	Filtered          NullableInt64  `json:"filtered,omitempty" yaml:"filtered,omitempty"`
 	ElementName       string         `json:"elementName" yaml:"elementName"`
 	ElementNamePlural string         `json:"elementNamePlural" yaml:"elementNamePlural"`
 	StartCursor       NullableString `json:"startCursor,omitempty" yaml:"startCursor,omitempty"`
@@ -31,7 +31,7 @@ type PaginationResponse struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPaginationResponse(total int32, elementName string, elementNamePlural string) *PaginationResponse {
+func NewPaginationResponse(total int64, elementName string, elementNamePlural string) *PaginationResponse {
 	this := PaginationResponse{}
 	this.Total = total
 	this.ElementName = elementName
@@ -48,9 +48,9 @@ func NewPaginationResponseWithDefaults() *PaginationResponse {
 }
 
 // GetTotal returns the Total field value
-func (o *PaginationResponse) GetTotal() int32 {
+func (o *PaginationResponse) GetTotal() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -59,7 +59,7 @@ func (o *PaginationResponse) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
-func (o *PaginationResponse) GetTotalOk() (*int32, bool) {
+func (o *PaginationResponse) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -67,14 +67,14 @@ func (o *PaginationResponse) GetTotalOk() (*int32, bool) {
 }
 
 // SetTotal sets field value
-func (o *PaginationResponse) SetTotal(v int32) {
+func (o *PaginationResponse) SetTotal(v int64) {
 	o.Total = v
 }
 
 // GetFiltered returns the Filtered field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PaginationResponse) GetFiltered() int32 {
+func (o *PaginationResponse) GetFiltered() int64 {
 	if o == nil || o.Filtered.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Filtered.Get()
@@ -83,7 +83,7 @@ func (o *PaginationResponse) GetFiltered() int32 {
 // GetFilteredOk returns a tuple with the Filtered field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PaginationResponse) GetFilteredOk() (*int32, bool) {
+func (o *PaginationResponse) GetFilteredOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -99,8 +99,8 @@ func (o *PaginationResponse) HasFiltered() bool {
 	return false
 }
 
-// SetFiltered gets a reference to the given NullableInt32 and assigns it to the Filtered field.
-func (o *PaginationResponse) SetFiltered(v int32) {
+// SetFiltered gets a reference to the given NullableInt64 and assigns it to the Filtered field.
+func (o *PaginationResponse) SetFiltered(v int64) {
 	o.Filtered.Set(&v)
 }
 

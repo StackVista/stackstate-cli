@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**Ready** | Pointer to **int32** |  | [optional] 
-**Total** | Pointer to **int32** |  | [optional] 
+**Ready** | Pointer to **int64** |  | [optional] 
+**Total** | Pointer to **int64** |  | [optional] 
 **Status** | Pointer to [**HealthStateValue**](HealthStateValue.md) |  | [optional] 
 
 ## Methods
@@ -50,20 +50,20 @@ SetType sets Type field to given value.
 
 ### GetReady
 
-`func (o *ReadyStatusCell) GetReady() int32`
+`func (o *ReadyStatusCell) GetReady() int64`
 
 GetReady returns the Ready field if non-nil, zero value otherwise.
 
 ### GetReadyOk
 
-`func (o *ReadyStatusCell) GetReadyOk() (*int32, bool)`
+`func (o *ReadyStatusCell) GetReadyOk() (*int64, bool)`
 
 GetReadyOk returns a tuple with the Ready field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReady
 
-`func (o *ReadyStatusCell) SetReady(v int32)`
+`func (o *ReadyStatusCell) SetReady(v int64)`
 
 SetReady sets Ready field to given value.
 
@@ -75,20 +75,20 @@ HasReady returns a boolean if a field has been set.
 
 ### GetTotal
 
-`func (o *ReadyStatusCell) GetTotal() int32`
+`func (o *ReadyStatusCell) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *ReadyStatusCell) GetTotalOk() (*int32, bool)`
+`func (o *ReadyStatusCell) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *ReadyStatusCell) SetTotal(v int32)`
+`func (o *ReadyStatusCell) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 

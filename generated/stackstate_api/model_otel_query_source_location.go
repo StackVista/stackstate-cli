@@ -17,15 +17,15 @@ import (
 
 // OtelQuerySourceLocation The part of the query text a diagnostic is about, as 0-based UTF-16 code unit offsets with an exclusive end, the units JavaScript string indexes use. Diagnostics about the data or the request, such as budget, guard and result diagnostics, have no location.
 type OtelQuerySourceLocation struct {
-	Start int32 `json:"start" yaml:"start"`
-	End   int32 `json:"end" yaml:"end"`
+	Start int64 `json:"start" yaml:"start"`
+	End   int64 `json:"end" yaml:"end"`
 }
 
 // NewOtelQuerySourceLocation instantiates a new OtelQuerySourceLocation object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOtelQuerySourceLocation(start int32, end int32) *OtelQuerySourceLocation {
+func NewOtelQuerySourceLocation(start int64, end int64) *OtelQuerySourceLocation {
 	this := OtelQuerySourceLocation{}
 	this.Start = start
 	this.End = end
@@ -41,9 +41,9 @@ func NewOtelQuerySourceLocationWithDefaults() *OtelQuerySourceLocation {
 }
 
 // GetStart returns the Start field value
-func (o *OtelQuerySourceLocation) GetStart() int32 {
+func (o *OtelQuerySourceLocation) GetStart() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -52,7 +52,7 @@ func (o *OtelQuerySourceLocation) GetStart() int32 {
 
 // GetStartOk returns a tuple with the Start field value
 // and a boolean to check if the value has been set.
-func (o *OtelQuerySourceLocation) GetStartOk() (*int32, bool) {
+func (o *OtelQuerySourceLocation) GetStartOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -60,14 +60,14 @@ func (o *OtelQuerySourceLocation) GetStartOk() (*int32, bool) {
 }
 
 // SetStart sets field value
-func (o *OtelQuerySourceLocation) SetStart(v int32) {
+func (o *OtelQuerySourceLocation) SetStart(v int64) {
 	o.Start = v
 }
 
 // GetEnd returns the End field value
-func (o *OtelQuerySourceLocation) GetEnd() int32 {
+func (o *OtelQuerySourceLocation) GetEnd() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -76,7 +76,7 @@ func (o *OtelQuerySourceLocation) GetEnd() int32 {
 
 // GetEndOk returns a tuple with the End field value
 // and a boolean to check if the value has been set.
-func (o *OtelQuerySourceLocation) GetEndOk() (*int32, bool) {
+func (o *OtelQuerySourceLocation) GetEndOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,7 +84,7 @@ func (o *OtelQuerySourceLocation) GetEndOk() (*int32, bool) {
 }
 
 // SetEnd sets field value
-func (o *OtelQuerySourceLocation) SetEnd(v int32) {
+func (o *OtelQuerySourceLocation) SetEnd(v int64) {
 	o.End = v
 }
 

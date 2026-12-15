@@ -22,7 +22,7 @@ type MonitorCheckStatus struct {
 	Message            string                      `json:"message" yaml:"message"`
 	Reason             *string                     `json:"reason,omitempty" yaml:"reason,omitempty"`
 	Health             HealthStateValue            `json:"health" yaml:"health"`
-	TriggeredTimestamp int32                       `json:"triggeredTimestamp" yaml:"triggeredTimestamp"`
+	TriggeredTimestamp int64                       `json:"triggeredTimestamp" yaml:"triggeredTimestamp"`
 	Metrics            []MonitorCheckStatusMetric  `json:"metrics" yaml:"metrics"`
 	Component          MonitorCheckStatusComponent `json:"component" yaml:"component"`
 	MonitorId          MonitorReferenceId          `json:"monitorId" yaml:"monitorId"`
@@ -33,7 +33,7 @@ type MonitorCheckStatus struct {
 	MonitorName          string                            `json:"monitorName" yaml:"monitorName"`
 	MonitorDescription   *string                           `json:"monitorDescription,omitempty" yaml:"monitorDescription,omitempty"`
 	TroubleshootingSteps *string                           `json:"troubleshootingSteps,omitempty" yaml:"troubleshootingSteps,omitempty"`
-	TopologyTime         int32                             `json:"topologyTime" yaml:"topologyTime"`
+	TopologyTime         int64                             `json:"topologyTime" yaml:"topologyTime"`
 	Dummy                bool                              `json:"dummy" yaml:"dummy"`
 	Silenced             []SyncedSilencing                 `json:"silenced" yaml:"silenced"`
 	SilencingRules       []MonitorCheckStatusSilencingRule `json:"silencingRules" yaml:"silencingRules"`
@@ -43,7 +43,7 @@ type MonitorCheckStatus struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorCheckStatus(id int64, identifier string, message string, health HealthStateValue, triggeredTimestamp int32, metrics []MonitorCheckStatusMetric, component MonitorCheckStatusComponent, monitorId MonitorReferenceId, checkStateId string, monitorName string, topologyTime int32, dummy bool, silenced []SyncedSilencing, silencingRules []MonitorCheckStatusSilencingRule) *MonitorCheckStatus {
+func NewMonitorCheckStatus(id int64, identifier string, message string, health HealthStateValue, triggeredTimestamp int64, metrics []MonitorCheckStatusMetric, component MonitorCheckStatusComponent, monitorId MonitorReferenceId, checkStateId string, monitorName string, topologyTime int64, dummy bool, silenced []SyncedSilencing, silencingRules []MonitorCheckStatusSilencingRule) *MonitorCheckStatus {
 	this := MonitorCheckStatus{}
 	this.Id = id
 	this.Identifier = identifier
@@ -199,9 +199,9 @@ func (o *MonitorCheckStatus) SetHealth(v HealthStateValue) {
 }
 
 // GetTriggeredTimestamp returns the TriggeredTimestamp field value
-func (o *MonitorCheckStatus) GetTriggeredTimestamp() int32 {
+func (o *MonitorCheckStatus) GetTriggeredTimestamp() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -210,7 +210,7 @@ func (o *MonitorCheckStatus) GetTriggeredTimestamp() int32 {
 
 // GetTriggeredTimestampOk returns a tuple with the TriggeredTimestamp field value
 // and a boolean to check if the value has been set.
-func (o *MonitorCheckStatus) GetTriggeredTimestampOk() (*int32, bool) {
+func (o *MonitorCheckStatus) GetTriggeredTimestampOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -218,7 +218,7 @@ func (o *MonitorCheckStatus) GetTriggeredTimestampOk() (*int32, bool) {
 }
 
 // SetTriggeredTimestamp sets field value
-func (o *MonitorCheckStatus) SetTriggeredTimestamp(v int32) {
+func (o *MonitorCheckStatus) SetTriggeredTimestamp(v int64) {
 	o.TriggeredTimestamp = v
 }
 
@@ -439,9 +439,9 @@ func (o *MonitorCheckStatus) SetTroubleshootingSteps(v string) {
 }
 
 // GetTopologyTime returns the TopologyTime field value
-func (o *MonitorCheckStatus) GetTopologyTime() int32 {
+func (o *MonitorCheckStatus) GetTopologyTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -450,7 +450,7 @@ func (o *MonitorCheckStatus) GetTopologyTime() int32 {
 
 // GetTopologyTimeOk returns a tuple with the TopologyTime field value
 // and a boolean to check if the value has been set.
-func (o *MonitorCheckStatus) GetTopologyTimeOk() (*int32, bool) {
+func (o *MonitorCheckStatus) GetTopologyTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -458,7 +458,7 @@ func (o *MonitorCheckStatus) GetTopologyTimeOk() (*int32, bool) {
 }
 
 // SetTopologyTime sets field value
-func (o *MonitorCheckStatus) SetTopologyTime(v int32) {
+func (o *MonitorCheckStatus) SetTopologyTime(v int64) {
 	o.TopologyTime = v
 }
 

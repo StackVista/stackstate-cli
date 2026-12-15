@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Errors** | Pointer to [**[]HealthStreamError**](HealthStreamError.md) |  | [optional] 
 **Metrics** | [**HealthStreamMetrics**](HealthStreamMetrics.md) |  | 
 **SubStreamState** | [**HealthSubStreamConsistencyState**](HealthSubStreamConsistencyState.md) |  | 
-**CheckStateCount** | **int32** |  | 
+**CheckStateCount** | **int64** |  | 
 
 ## Methods
 
 ### NewHealthSubStreamStatus
 
-`func NewHealthSubStreamStatus(metrics HealthStreamMetrics, subStreamState HealthSubStreamConsistencyState, checkStateCount int32, ) *HealthSubStreamStatus`
+`func NewHealthSubStreamStatus(metrics HealthStreamMetrics, subStreamState HealthSubStreamConsistencyState, checkStateCount int64, ) *HealthSubStreamStatus`
 
 NewHealthSubStreamStatus instantiates a new HealthSubStreamStatus object
 This constructor will assign default values to properties that have it defined,
@@ -95,20 +95,20 @@ SetSubStreamState sets SubStreamState field to given value.
 
 ### GetCheckStateCount
 
-`func (o *HealthSubStreamStatus) GetCheckStateCount() int32`
+`func (o *HealthSubStreamStatus) GetCheckStateCount() int64`
 
 GetCheckStateCount returns the CheckStateCount field if non-nil, zero value otherwise.
 
 ### GetCheckStateCountOk
 
-`func (o *HealthSubStreamStatus) GetCheckStateCountOk() (*int32, bool)`
+`func (o *HealthSubStreamStatus) GetCheckStateCountOk() (*int64, bool)`
 
 GetCheckStateCountOk returns a tuple with the CheckStateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCheckStateCount
 
-`func (o *HealthSubStreamStatus) SetCheckStateCount(v int32)`
+`func (o *HealthSubStreamStatus) SetCheckStateCount(v int64)`
 
 SetCheckStateCount sets CheckStateCount field to given value.
 

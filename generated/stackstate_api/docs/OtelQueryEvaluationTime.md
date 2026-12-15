@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**At** | **int32** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
+**At** | **int64** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
 
 ## Methods
 
 ### NewOtelQueryEvaluationTime
 
-`func NewOtelQueryEvaluationTime(type_ string, at int32, ) *OtelQueryEvaluationTime`
+`func NewOtelQueryEvaluationTime(type_ string, at int64, ) *OtelQueryEvaluationTime`
 
 NewOtelQueryEvaluationTime instantiates a new OtelQueryEvaluationTime object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetType sets Type field to given value.
 
 ### GetAt
 
-`func (o *OtelQueryEvaluationTime) GetAt() int32`
+`func (o *OtelQueryEvaluationTime) GetAt() int64`
 
 GetAt returns the At field if non-nil, zero value otherwise.
 
 ### GetAtOk
 
-`func (o *OtelQueryEvaluationTime) GetAtOk() (*int32, bool)`
+`func (o *OtelQueryEvaluationTime) GetAtOk() (*int64, bool)`
 
 GetAtOk returns a tuple with the At field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAt
 
-`func (o *OtelQueryEvaluationTime) SetAt(v int32)`
+`func (o *OtelQueryEvaluationTime) SetAt(v int64)`
 
 SetAt sets At field to given value.
 

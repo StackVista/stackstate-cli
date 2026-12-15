@@ -18,11 +18,11 @@ import (
 // DurationHistogramBucket struct for DurationHistogramBucket
 type DurationHistogramBucket struct {
 	// Number of successful traces with a duration between (lowerNanos, upperNanos].
-	OkCount int32 `json:"okCount" yaml:"okCount"`
+	OkCount int64 `json:"okCount" yaml:"okCount"`
 	// Number of erroneous traces with a duration between (lowerNanos, upperNanos].
-	ErrorCount int32 `json:"errorCount" yaml:"errorCount"`
+	ErrorCount int64 `json:"errorCount" yaml:"errorCount"`
 	// Number of traces with unset status and a duration between (lowerNanos, upperNanos].
-	UnsetCount int32 `json:"unsetCount" yaml:"unsetCount"`
+	UnsetCount int64 `json:"unsetCount" yaml:"unsetCount"`
 	// Lower limit on trace duration
 	LowerNanos *int64 `json:"lowerNanos,omitempty" yaml:"lowerNanos,omitempty"`
 	// Upper limit on trace duration
@@ -33,7 +33,7 @@ type DurationHistogramBucket struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDurationHistogramBucket(okCount int32, errorCount int32, unsetCount int32) *DurationHistogramBucket {
+func NewDurationHistogramBucket(okCount int64, errorCount int64, unsetCount int64) *DurationHistogramBucket {
 	this := DurationHistogramBucket{}
 	this.OkCount = okCount
 	this.ErrorCount = errorCount
@@ -50,9 +50,9 @@ func NewDurationHistogramBucketWithDefaults() *DurationHistogramBucket {
 }
 
 // GetOkCount returns the OkCount field value
-func (o *DurationHistogramBucket) GetOkCount() int32 {
+func (o *DurationHistogramBucket) GetOkCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -61,7 +61,7 @@ func (o *DurationHistogramBucket) GetOkCount() int32 {
 
 // GetOkCountOk returns a tuple with the OkCount field value
 // and a boolean to check if the value has been set.
-func (o *DurationHistogramBucket) GetOkCountOk() (*int32, bool) {
+func (o *DurationHistogramBucket) GetOkCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -69,14 +69,14 @@ func (o *DurationHistogramBucket) GetOkCountOk() (*int32, bool) {
 }
 
 // SetOkCount sets field value
-func (o *DurationHistogramBucket) SetOkCount(v int32) {
+func (o *DurationHistogramBucket) SetOkCount(v int64) {
 	o.OkCount = v
 }
 
 // GetErrorCount returns the ErrorCount field value
-func (o *DurationHistogramBucket) GetErrorCount() int32 {
+func (o *DurationHistogramBucket) GetErrorCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -85,7 +85,7 @@ func (o *DurationHistogramBucket) GetErrorCount() int32 {
 
 // GetErrorCountOk returns a tuple with the ErrorCount field value
 // and a boolean to check if the value has been set.
-func (o *DurationHistogramBucket) GetErrorCountOk() (*int32, bool) {
+func (o *DurationHistogramBucket) GetErrorCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -93,14 +93,14 @@ func (o *DurationHistogramBucket) GetErrorCountOk() (*int32, bool) {
 }
 
 // SetErrorCount sets field value
-func (o *DurationHistogramBucket) SetErrorCount(v int32) {
+func (o *DurationHistogramBucket) SetErrorCount(v int64) {
 	o.ErrorCount = v
 }
 
 // GetUnsetCount returns the UnsetCount field value
-func (o *DurationHistogramBucket) GetUnsetCount() int32 {
+func (o *DurationHistogramBucket) GetUnsetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -109,7 +109,7 @@ func (o *DurationHistogramBucket) GetUnsetCount() int32 {
 
 // GetUnsetCountOk returns a tuple with the UnsetCount field value
 // and a boolean to check if the value has been set.
-func (o *DurationHistogramBucket) GetUnsetCountOk() (*int32, bool) {
+func (o *DurationHistogramBucket) GetUnsetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -117,7 +117,7 @@ func (o *DurationHistogramBucket) GetUnsetCountOk() (*int32, bool) {
 }
 
 // SetUnsetCount sets field value
-func (o *DurationHistogramBucket) SetUnsetCount(v int32) {
+func (o *DurationHistogramBucket) SetUnsetCount(v int64) {
 	o.UnsetCount = v
 }
 

@@ -25,14 +25,14 @@ const (
 	PartitionUsage = "The Kafka partition to query"
 	FileUsage      = "The JSON output file to save the messages to"
 
-	DefaultLimit = int32(10)
+	DefaultLimit = int64(10)
 )
 
 type DescribeArgs struct {
 	Name      string
 	Offset    int64
-	Limit     int32
-	Partition int32
+	Limit     int64
+	Partition int64
 	File      string
 }
 
@@ -54,8 +54,8 @@ sts topic describe --name sts_topo_process_agents --offset 100 --limit 50 --file
 	cmd.MarkFlagRequired(Name) //nolint:errcheck
 
 	cmd.Flags().Int64Var(&args.Offset, Offset, -1, OffsetUsage)
-	cmd.Flags().Int32Var(&args.Limit, Limit, DefaultLimit, LimitUsage)
-	cmd.Flags().Int32Var(&args.Partition, Partition, -1, PartitionUsage)
+	cmd.Flags().Int64Var(&args.Limit, Limit, DefaultLimit, LimitUsage)
+	cmd.Flags().Int64Var(&args.Partition, Partition, -1, PartitionUsage)
 	common.AddFileFlagVar(cmd, &args.File, FileUsage)
 
 	return cmd
@@ -90,7 +90,7 @@ func RunDescribeCommand(args *DescribeArgs) di.CmdWithApiFn {
 			return argValueError(Offset, args.Offset)
 		}
 		if args.Limit < 1 {
-			return argValueError(Limit, int64(args.Limit))
+			return argValueError(Limit, args.Limit)
 		}
 
 		request := api.TopicApi.Describe(cli.Context, args.Name)

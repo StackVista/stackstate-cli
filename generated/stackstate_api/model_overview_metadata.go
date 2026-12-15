@@ -20,14 +20,14 @@ type OverviewMetadata struct {
 	Columns []OverviewColumnMeta `json:"columns" yaml:"columns"`
 	// The effective sorting applied to the overview results.
 	Sorting      []OverviewSorting `json:"sorting" yaml:"sorting"`
-	FixedColumns int32             `json:"fixedColumns" yaml:"fixedColumns"`
+	FixedColumns int64             `json:"fixedColumns" yaml:"fixedColumns"`
 }
 
 // NewOverviewMetadata instantiates a new OverviewMetadata object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOverviewMetadata(columns []OverviewColumnMeta, sorting []OverviewSorting, fixedColumns int32) *OverviewMetadata {
+func NewOverviewMetadata(columns []OverviewColumnMeta, sorting []OverviewSorting, fixedColumns int64) *OverviewMetadata {
 	this := OverviewMetadata{}
 	this.Columns = columns
 	this.Sorting = sorting
@@ -92,9 +92,9 @@ func (o *OverviewMetadata) SetSorting(v []OverviewSorting) {
 }
 
 // GetFixedColumns returns the FixedColumns field value
-func (o *OverviewMetadata) GetFixedColumns() int32 {
+func (o *OverviewMetadata) GetFixedColumns() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -103,7 +103,7 @@ func (o *OverviewMetadata) GetFixedColumns() int32 {
 
 // GetFixedColumnsOk returns a tuple with the FixedColumns field value
 // and a boolean to check if the value has been set.
-func (o *OverviewMetadata) GetFixedColumnsOk() (*int32, bool) {
+func (o *OverviewMetadata) GetFixedColumnsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -111,7 +111,7 @@ func (o *OverviewMetadata) GetFixedColumnsOk() (*int32, bool) {
 }
 
 // SetFixedColumns sets field value
-func (o *OverviewMetadata) SetFixedColumns(v int32) {
+func (o *OverviewMetadata) SetFixedColumns(v int64) {
 	o.FixedColumns = v
 }
 

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Platform** | **string** |  | 
-**CoreCount** | **int32** |  | 
+**CoreCount** | **int64** |  | 
 **MemoryBytes** | **int64** |  | 
 **KernelVersion** | **string** |  | 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewAgentData
 
-`func NewAgentData(platform string, coreCount int32, memoryBytes int64, kernelVersion string, ) *AgentData`
+`func NewAgentData(platform string, coreCount int64, memoryBytes int64, kernelVersion string, ) *AgentData`
 
 NewAgentData instantiates a new AgentData object
 This constructor will assign default values to properties that have it defined,
@@ -50,20 +50,20 @@ SetPlatform sets Platform field to given value.
 
 ### GetCoreCount
 
-`func (o *AgentData) GetCoreCount() int32`
+`func (o *AgentData) GetCoreCount() int64`
 
 GetCoreCount returns the CoreCount field if non-nil, zero value otherwise.
 
 ### GetCoreCountOk
 
-`func (o *AgentData) GetCoreCountOk() (*int32, bool)`
+`func (o *AgentData) GetCoreCountOk() (*int64, bool)`
 
 GetCoreCountOk returns a tuple with the CoreCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCoreCount
 
-`func (o *AgentData) SetCoreCount(v int32)`
+`func (o *AgentData) SetCoreCount(v int64)`
 
 SetCoreCount sets CoreCount field to given value.
 

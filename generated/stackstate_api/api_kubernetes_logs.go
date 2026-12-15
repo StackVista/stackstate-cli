@@ -64,27 +64,27 @@ type KubernetesLogsApiService service
 type ApiGetKubernetesLogsRequest struct {
 	ctx            context.Context
 	ApiService     KubernetesLogsApi
-	from           *int32
-	to             *int32
+	from           *int64
+	to             *int64
 	podUID         *string
 	cluster        *string
-	pageSize       *int32
-	page           *int32
+	pageSize       *int64
+	page           *int64
 	query          *string
 	containerNames *[]string
 	direction      *LogsDirection
 	severity       *[]LogSeverity
-	topologyTime   *int32
+	topologyTime   *int64
 }
 
 // Logs initial timestamp.
-func (r ApiGetKubernetesLogsRequest) From(from int32) ApiGetKubernetesLogsRequest {
+func (r ApiGetKubernetesLogsRequest) From(from int64) ApiGetKubernetesLogsRequest {
 	r.from = &from
 	return r
 }
 
 // Logs last timestamp.
-func (r ApiGetKubernetesLogsRequest) To(to int32) ApiGetKubernetesLogsRequest {
+func (r ApiGetKubernetesLogsRequest) To(to int64) ApiGetKubernetesLogsRequest {
 	r.to = &to
 	return r
 }
@@ -102,13 +102,13 @@ func (r ApiGetKubernetesLogsRequest) Cluster(cluster string) ApiGetKubernetesLog
 }
 
 // Maximum number of the log lines in the result.
-func (r ApiGetKubernetesLogsRequest) PageSize(pageSize int32) ApiGetKubernetesLogsRequest {
+func (r ApiGetKubernetesLogsRequest) PageSize(pageSize int64) ApiGetKubernetesLogsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
 // The page for which the log lines of pageSize must be returned.
-func (r ApiGetKubernetesLogsRequest) Page(page int32) ApiGetKubernetesLogsRequest {
+func (r ApiGetKubernetesLogsRequest) Page(page int64) ApiGetKubernetesLogsRequest {
 	r.page = &page
 	return r
 }
@@ -138,7 +138,7 @@ func (r ApiGetKubernetesLogsRequest) Severity(severity []LogSeverity) ApiGetKube
 }
 
 // A timestamp at which the pod existed. If not given the pod is queried at current time.
-func (r ApiGetKubernetesLogsRequest) TopologyTime(topologyTime int32) ApiGetKubernetesLogsRequest {
+func (r ApiGetKubernetesLogsRequest) TopologyTime(topologyTime int64) ApiGetKubernetesLogsRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -337,21 +337,21 @@ func (a *KubernetesLogsApiService) GetKubernetesLogsExecute(r ApiGetKubernetesLo
 type ApiGetKubernetesLogsAutocompleteRequest struct {
 	ctx          context.Context
 	ApiService   KubernetesLogsApi
-	from         *int32
-	to           *int32
+	from         *int64
+	to           *int64
 	podUID       *string
 	cluster      *string
-	topologyTime *int32
+	topologyTime *int64
 }
 
 // Logs initial timestamp.
-func (r ApiGetKubernetesLogsAutocompleteRequest) From(from int32) ApiGetKubernetesLogsAutocompleteRequest {
+func (r ApiGetKubernetesLogsAutocompleteRequest) From(from int64) ApiGetKubernetesLogsAutocompleteRequest {
 	r.from = &from
 	return r
 }
 
 // Logs last timestamp.
-func (r ApiGetKubernetesLogsAutocompleteRequest) To(to int32) ApiGetKubernetesLogsAutocompleteRequest {
+func (r ApiGetKubernetesLogsAutocompleteRequest) To(to int64) ApiGetKubernetesLogsAutocompleteRequest {
 	r.to = &to
 	return r
 }
@@ -369,7 +369,7 @@ func (r ApiGetKubernetesLogsAutocompleteRequest) Cluster(cluster string) ApiGetK
 }
 
 // A timestamp at which the pod existed. If not given the pod is queried at current time.
-func (r ApiGetKubernetesLogsAutocompleteRequest) TopologyTime(topologyTime int32) ApiGetKubernetesLogsAutocompleteRequest {
+func (r ApiGetKubernetesLogsAutocompleteRequest) TopologyTime(topologyTime int64) ApiGetKubernetesLogsAutocompleteRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -550,25 +550,25 @@ func (a *KubernetesLogsApiService) GetKubernetesLogsAutocompleteExecute(r ApiGet
 type ApiGetKubernetesLogsHistogramRequest struct {
 	ctx            context.Context
 	ApiService     KubernetesLogsApi
-	from           *int32
-	to             *int32
+	from           *int64
+	to             *int64
 	podUID         *string
 	cluster        *string
-	bucketsCount   *int32
+	bucketsCount   *int64
 	query          *string
 	containerNames *[]string
 	severity       *[]LogSeverity
-	topologyTime   *int32
+	topologyTime   *int64
 }
 
 // Logs initial timestamp.
-func (r ApiGetKubernetesLogsHistogramRequest) From(from int32) ApiGetKubernetesLogsHistogramRequest {
+func (r ApiGetKubernetesLogsHistogramRequest) From(from int64) ApiGetKubernetesLogsHistogramRequest {
 	r.from = &from
 	return r
 }
 
 // Logs last timestamp.
-func (r ApiGetKubernetesLogsHistogramRequest) To(to int32) ApiGetKubernetesLogsHistogramRequest {
+func (r ApiGetKubernetesLogsHistogramRequest) To(to int64) ApiGetKubernetesLogsHistogramRequest {
 	r.to = &to
 	return r
 }
@@ -586,7 +586,7 @@ func (r ApiGetKubernetesLogsHistogramRequest) Cluster(cluster string) ApiGetKube
 }
 
 // The number of histogram buckets.
-func (r ApiGetKubernetesLogsHistogramRequest) BucketsCount(bucketsCount int32) ApiGetKubernetesLogsHistogramRequest {
+func (r ApiGetKubernetesLogsHistogramRequest) BucketsCount(bucketsCount int64) ApiGetKubernetesLogsHistogramRequest {
 	r.bucketsCount = &bucketsCount
 	return r
 }
@@ -610,7 +610,7 @@ func (r ApiGetKubernetesLogsHistogramRequest) Severity(severity []LogSeverity) A
 }
 
 // A timestamp at which the pod existed. If not given the pod is queried at current time.
-func (r ApiGetKubernetesLogsHistogramRequest) TopologyTime(topologyTime int32) ApiGetKubernetesLogsHistogramRequest {
+func (r ApiGetKubernetesLogsHistogramRequest) TopologyTime(topologyTime int64) ApiGetKubernetesLogsHistogramRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -832,17 +832,17 @@ type GetKubernetesLogsMockResponse struct {
 }
 
 type GetKubernetesLogsCall struct {
-	Pfrom           *int32
-	Pto             *int32
+	Pfrom           *int64
+	Pto             *int64
 	PpodUID         *string
 	Pcluster        *string
-	PpageSize       *int32
-	Ppage           *int32
+	PpageSize       *int64
+	Ppage           *int64
 	Pquery          *string
 	PcontainerNames *[]string
 	Pdirection      *LogsDirection
 	Pseverity       *[]LogSeverity
-	PtopologyTime   *int32
+	PtopologyTime   *int64
 }
 
 func (mock KubernetesLogsApiMock) GetKubernetesLogs(ctx context.Context) ApiGetKubernetesLogsRequest {
@@ -877,11 +877,11 @@ type GetKubernetesLogsAutocompleteMockResponse struct {
 }
 
 type GetKubernetesLogsAutocompleteCall struct {
-	Pfrom         *int32
-	Pto           *int32
+	Pfrom         *int64
+	Pto           *int64
 	PpodUID       *string
 	Pcluster      *string
-	PtopologyTime *int32
+	PtopologyTime *int64
 }
 
 func (mock KubernetesLogsApiMock) GetKubernetesLogsAutocomplete(ctx context.Context) ApiGetKubernetesLogsAutocompleteRequest {
@@ -910,15 +910,15 @@ type GetKubernetesLogsHistogramMockResponse struct {
 }
 
 type GetKubernetesLogsHistogramCall struct {
-	Pfrom           *int32
-	Pto             *int32
+	Pfrom           *int64
+	Pto             *int64
 	PpodUID         *string
 	Pcluster        *string
-	PbucketsCount   *int32
+	PbucketsCount   *int64
 	Pquery          *string
 	PcontainerNames *[]string
 	Pseverity       *[]LogSeverity
-	PtopologyTime   *int32
+	PtopologyTime   *int64
 }
 
 func (mock KubernetesLogsApiMock) GetKubernetesLogsHistogram(ctx context.Context) ApiGetKubernetesLogsHistogramRequest {

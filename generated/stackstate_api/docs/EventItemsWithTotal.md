@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Items** | [**[]TopologyEvent**](TopologyEvent.md) |  | 
 **Total** | **int64** |  | 
-**ServedTopologyTime** | Pointer to **int32** | The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request. | [optional] 
+**ServedTopologyTime** | Pointer to **int64** | The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request. | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetTotal sets Total field to given value.
 
 ### GetServedTopologyTime
 
-`func (o *EventItemsWithTotal) GetServedTopologyTime() int32`
+`func (o *EventItemsWithTotal) GetServedTopologyTime() int64`
 
 GetServedTopologyTime returns the ServedTopologyTime field if non-nil, zero value otherwise.
 
 ### GetServedTopologyTimeOk
 
-`func (o *EventItemsWithTotal) GetServedTopologyTimeOk() (*int32, bool)`
+`func (o *EventItemsWithTotal) GetServedTopologyTimeOk() (*int64, bool)`
 
 GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetServedTopologyTime
 
-`func (o *EventItemsWithTotal) SetServedTopologyTime(v int32)`
+`func (o *EventItemsWithTotal) SetServedTopologyTime(v int64)`
 
 SetServedTopologyTime sets ServedTopologyTime field to given value.
 

@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**MaxSize** | **int32** |  | 
+**MaxSize** | **int64** |  | 
 **Message** | **string** |  | 
 
 ## Methods
 
 ### NewRequestError
 
-`func NewRequestError(type_ string, maxSize int32, message string, ) *RequestError`
+`func NewRequestError(type_ string, maxSize int64, message string, ) *RequestError`
 
 NewRequestError instantiates a new RequestError object
 This constructor will assign default values to properties that have it defined,
@@ -49,20 +49,20 @@ SetType sets Type field to given value.
 
 ### GetMaxSize
 
-`func (o *RequestError) GetMaxSize() int32`
+`func (o *RequestError) GetMaxSize() int64`
 
 GetMaxSize returns the MaxSize field if non-nil, zero value otherwise.
 
 ### GetMaxSizeOk
 
-`func (o *RequestError) GetMaxSizeOk() (*int32, bool)`
+`func (o *RequestError) GetMaxSizeOk() (*int64, bool)`
 
 GetMaxSizeOk returns a tuple with the MaxSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxSize
 
-`func (o *RequestError) SetMaxSize(v int32)`
+`func (o *RequestError) SetMaxSize(v int64)`
 
 SetMaxSize sets MaxSize field to given value.
 

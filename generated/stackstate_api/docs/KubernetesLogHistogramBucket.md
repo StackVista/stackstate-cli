@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Count** | **int64** | Total logs record count in the bucket. | 
-**StartTime** | **int32** | The bucket initial timestamp. | 
-**EndTime** | **int32** | The bucket final timestamp. | 
+**StartTime** | **int64** | The bucket initial timestamp. | 
+**EndTime** | **int64** | The bucket final timestamp. | 
 **LogSeverityBuckets** | [**[]KubernetesLogSeverityHistogramBucket**](KubernetesLogSeverityHistogramBucket.md) |  | 
 
 ## Methods
 
 ### NewKubernetesLogHistogramBucket
 
-`func NewKubernetesLogHistogramBucket(count int64, startTime int32, endTime int32, logSeverityBuckets []KubernetesLogSeverityHistogramBucket, ) *KubernetesLogHistogramBucket`
+`func NewKubernetesLogHistogramBucket(count int64, startTime int64, endTime int64, logSeverityBuckets []KubernetesLogSeverityHistogramBucket, ) *KubernetesLogHistogramBucket`
 
 NewKubernetesLogHistogramBucket instantiates a new KubernetesLogHistogramBucket object
 This constructor will assign default values to properties that have it defined,
@@ -50,40 +50,40 @@ SetCount sets Count field to given value.
 
 ### GetStartTime
 
-`func (o *KubernetesLogHistogramBucket) GetStartTime() int32`
+`func (o *KubernetesLogHistogramBucket) GetStartTime() int64`
 
 GetStartTime returns the StartTime field if non-nil, zero value otherwise.
 
 ### GetStartTimeOk
 
-`func (o *KubernetesLogHistogramBucket) GetStartTimeOk() (*int32, bool)`
+`func (o *KubernetesLogHistogramBucket) GetStartTimeOk() (*int64, bool)`
 
 GetStartTimeOk returns a tuple with the StartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartTime
 
-`func (o *KubernetesLogHistogramBucket) SetStartTime(v int32)`
+`func (o *KubernetesLogHistogramBucket) SetStartTime(v int64)`
 
 SetStartTime sets StartTime field to given value.
 
 
 ### GetEndTime
 
-`func (o *KubernetesLogHistogramBucket) GetEndTime() int32`
+`func (o *KubernetesLogHistogramBucket) GetEndTime() int64`
 
 GetEndTime returns the EndTime field if non-nil, zero value otherwise.
 
 ### GetEndTimeOk
 
-`func (o *KubernetesLogHistogramBucket) GetEndTimeOk() (*int32, bool)`
+`func (o *KubernetesLogHistogramBucket) GetEndTimeOk() (*int64, bool)`
 
 GetEndTimeOk returns a tuple with the EndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndTime
 
-`func (o *KubernetesLogHistogramBucket) SetEndTime(v int32)`
+`func (o *KubernetesLogHistogramBucket) SetEndTime(v int64)`
 
 SetEndTime sets EndTime field to given value.
 

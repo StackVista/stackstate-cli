@@ -18,7 +18,7 @@ import (
 // MonitorCheckStatusRelatedFailures struct for MonitorCheckStatusRelatedFailures
 type MonitorCheckStatusRelatedFailures struct {
 	Identifier    string                                         `json:"identifier" yaml:"identifier"`
-	TopologyTime  int32                                          `json:"topologyTime" yaml:"topologyTime"`
+	TopologyTime  int64                                          `json:"topologyTime" yaml:"topologyTime"`
 	CheckStatuses []MonitorCheckStatusRelatedFailuresCheckStatus `json:"checkStatuses" yaml:"checkStatuses"`
 }
 
@@ -26,7 +26,7 @@ type MonitorCheckStatusRelatedFailures struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorCheckStatusRelatedFailures(identifier string, topologyTime int32, checkStatuses []MonitorCheckStatusRelatedFailuresCheckStatus) *MonitorCheckStatusRelatedFailures {
+func NewMonitorCheckStatusRelatedFailures(identifier string, topologyTime int64, checkStatuses []MonitorCheckStatusRelatedFailuresCheckStatus) *MonitorCheckStatusRelatedFailures {
 	this := MonitorCheckStatusRelatedFailures{}
 	this.Identifier = identifier
 	this.TopologyTime = topologyTime
@@ -67,9 +67,9 @@ func (o *MonitorCheckStatusRelatedFailures) SetIdentifier(v string) {
 }
 
 // GetTopologyTime returns the TopologyTime field value
-func (o *MonitorCheckStatusRelatedFailures) GetTopologyTime() int32 {
+func (o *MonitorCheckStatusRelatedFailures) GetTopologyTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -78,7 +78,7 @@ func (o *MonitorCheckStatusRelatedFailures) GetTopologyTime() int32 {
 
 // GetTopologyTimeOk returns a tuple with the TopologyTime field value
 // and a boolean to check if the value has been set.
-func (o *MonitorCheckStatusRelatedFailures) GetTopologyTimeOk() (*int32, bool) {
+func (o *MonitorCheckStatusRelatedFailures) GetTopologyTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -86,7 +86,7 @@ func (o *MonitorCheckStatusRelatedFailures) GetTopologyTimeOk() (*int32, bool) {
 }
 
 // SetTopologyTime sets field value
-func (o *MonitorCheckStatusRelatedFailures) SetTopologyTime(v int32) {
+func (o *MonitorCheckStatusRelatedFailures) SetTopologyTime(v int64) {
 	o.TopologyTime = v
 }
 

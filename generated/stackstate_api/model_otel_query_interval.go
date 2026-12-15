@@ -19,16 +19,16 @@ import (
 type OtelQueryInterval struct {
 	Type string `json:"_type" yaml:"_type"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	Start int32 `json:"start" yaml:"start"`
+	Start int64 `json:"start" yaml:"start"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	End int32 `json:"end" yaml:"end"`
+	End int64 `json:"end" yaml:"end"`
 }
 
 // NewOtelQueryInterval instantiates a new OtelQueryInterval object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOtelQueryInterval(type_ string, start int32, end int32) *OtelQueryInterval {
+func NewOtelQueryInterval(type_ string, start int64, end int64) *OtelQueryInterval {
 	this := OtelQueryInterval{}
 	this.Type = type_
 	this.Start = start
@@ -69,9 +69,9 @@ func (o *OtelQueryInterval) SetType(v string) {
 }
 
 // GetStart returns the Start field value
-func (o *OtelQueryInterval) GetStart() int32 {
+func (o *OtelQueryInterval) GetStart() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -80,7 +80,7 @@ func (o *OtelQueryInterval) GetStart() int32 {
 
 // GetStartOk returns a tuple with the Start field value
 // and a boolean to check if the value has been set.
-func (o *OtelQueryInterval) GetStartOk() (*int32, bool) {
+func (o *OtelQueryInterval) GetStartOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -88,14 +88,14 @@ func (o *OtelQueryInterval) GetStartOk() (*int32, bool) {
 }
 
 // SetStart sets field value
-func (o *OtelQueryInterval) SetStart(v int32) {
+func (o *OtelQueryInterval) SetStart(v int64) {
 	o.Start = v
 }
 
 // GetEnd returns the End field value
-func (o *OtelQueryInterval) GetEnd() int32 {
+func (o *OtelQueryInterval) GetEnd() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -104,7 +104,7 @@ func (o *OtelQueryInterval) GetEnd() int32 {
 
 // GetEndOk returns a tuple with the End field value
 // and a boolean to check if the value has been set.
-func (o *OtelQueryInterval) GetEndOk() (*int32, bool) {
+func (o *OtelQueryInterval) GetEndOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -112,7 +112,7 @@ func (o *OtelQueryInterval) GetEndOk() (*int32, bool) {
 }
 
 // SetEnd sets field value
-func (o *OtelQueryInterval) SetEnd(v int32) {
+func (o *OtelQueryInterval) SetEnd(v int64) {
 	o.End = v
 }
 

@@ -243,7 +243,7 @@ import (
 func main() {
     monitorIdOrUrn := "monitorIdOrUrn_example" // string | The id or identifier (urn) of a monitor
     healthState := openapiclient.HealthStateValue("UNINITIALIZED") // HealthStateValue | Health state of check states (optional)
-    limit := int32(56) // int32 |  (optional)
+    limit := int64(56) // int64 |  (optional)
     timestamp := int64(789) // int64 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
@@ -275,7 +275,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **healthState** | [**HealthStateValue**](HealthStateValue.md) | Health state of check states | 
- **limit** | **int32** |  | 
+ **limit** | **int64** |  | 
  **timestamp** | **int64** |  | 
 
 ### Return type
@@ -663,7 +663,7 @@ func main() {
     monitorIdOrUrn := "monitorIdOrUrn_example" // string | The id or identifier (urn) of a monitor
     monitorPreview := *openapiclient.NewMonitorPreview() // MonitorPreview | Monitor overrides in order to run a preview
     healthState := openapiclient.HealthStateValue("UNINITIALIZED") // HealthStateValue | Health state of check states (optional)
-    limit := int32(56) // int32 |  (optional)
+    limit := int64(56) // int64 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -695,7 +695,7 @@ Name | Type | Description  | Notes
 
  **monitorPreview** | [**MonitorPreview**](MonitorPreview.md) | Monitor overrides in order to run a preview | 
  **healthState** | [**HealthStateValue**](HealthStateValue.md) | Health state of check states | 
- **limit** | **int32** |  | 
+ **limit** | **int64** |  | 
 
 ### Return type
 
@@ -879,7 +879,7 @@ import (
 
 func main() {
     monitorFunctionIdOrUrn := "monitorFunctionIdOrUrn_example" // string | The id or identifier (urn) of a monitor function
-    monitorFunctionTest := *openapiclient.NewMonitorFunctionTest([]openapiclient.Argument{openapiclient.Argument{ArgumentBooleanVal: openapiclient.NewArgumentBooleanVal("Type_example", int64(123), false)}}, int32(123)) // MonitorFunctionTest | Monitor function arguments to test
+    monitorFunctionTest := *openapiclient.NewMonitorFunctionTest([]openapiclient.Argument{openapiclient.Argument{ArgumentBooleanVal: openapiclient.NewArgumentBooleanVal("Type_example", int64(123), false)}}, int64(123)) // MonitorFunctionTest | Monitor function arguments to test
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -951,9 +951,9 @@ import (
 
 func main() {
     monitorFunctionIdOrUrn := "monitorFunctionIdOrUrn_example" // string | The id or identifier (urn) of a monitor function
-    monitorFunctionTest := *openapiclient.NewMonitorFunctionTest([]openapiclient.Argument{openapiclient.Argument{ArgumentBooleanVal: openapiclient.NewArgumentBooleanVal("Type_example", int64(123), false)}}, int32(123)) // MonitorFunctionTest | Monitor function arguments to test
+    monitorFunctionTest := *openapiclient.NewMonitorFunctionTest([]openapiclient.Argument{openapiclient.Argument{ArgumentBooleanVal: openapiclient.NewArgumentBooleanVal("Type_example", int64(123), false)}}, int64(123)) // MonitorFunctionTest | Monitor function arguments to test
     healthState := openapiclient.HealthStateValue("UNINITIALIZED") // HealthStateValue | Health state of check states (optional)
-    limit := int32(56) // int32 |  (optional)
+    limit := int64(56) // int64 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -985,7 +985,7 @@ Name | Type | Description  | Notes
 
  **monitorFunctionTest** | [**MonitorFunctionTest**](MonitorFunctionTest.md) | Monitor function arguments to test | 
  **healthState** | [**HealthStateValue**](HealthStateValue.md) | Health state of check states | 
- **limit** | **int32** |  | 
+ **limit** | **int64** |  | 
 
 ### Return type
 
