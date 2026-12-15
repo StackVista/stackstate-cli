@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -24,7 +24,7 @@ type ApiTokenApi interface {
 	/*
 		GetCurrentUserApiTokens Get current user's API tokens
 
-		Get all API token of the logged-in user.
+		Get personal API token metadata for the logged-in user. Token values are never returned. Use the browser CLI page to generate a new token.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return ApiGetCurrentUserApiTokensRequest
@@ -32,8 +32,22 @@ type ApiTokenApi interface {
 	GetCurrentUserApiTokens(ctx context.Context) ApiGetCurrentUserApiTokensRequest
 
 	// GetCurrentUserApiTokensExecute executes the request
-	//  @return []ApiToken
-	GetCurrentUserApiTokensExecute(r ApiGetCurrentUserApiTokensRequest) ([]ApiToken, *http.Response, error)
+	//  @return []ApiTokenMetadata
+	GetCurrentUserApiTokensExecute(r ApiGetCurrentUserApiTokensRequest) ([]ApiTokenMetadata, *http.Response, error)
+
+	/*
+		RegenerateCurrentUserApiToken Regenerate the current user's personal API token
+
+		Create a personal CLI API token and invalidate all existing personal API tokens for the current user in one transaction. Requires a user login session and the session's CSRF token. Returns the token value once. Later reads return metadata only. The response must not be cached.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return ApiRegenerateCurrentUserApiTokenRequest
+	*/
+	RegenerateCurrentUserApiToken(ctx context.Context) ApiRegenerateCurrentUserApiTokenRequest
+
+	// RegenerateCurrentUserApiTokenExecute executes the request
+	//  @return ApiToken
+	RegenerateCurrentUserApiTokenExecute(r ApiRegenerateCurrentUserApiTokenRequest) (*ApiToken, *http.Response, error)
 }
 
 // ApiTokenApiService ApiTokenApi service
@@ -44,14 +58,14 @@ type ApiGetCurrentUserApiTokensRequest struct {
 	ApiService ApiTokenApi
 }
 
-func (r ApiGetCurrentUserApiTokensRequest) Execute() ([]ApiToken, *http.Response, error) {
+func (r ApiGetCurrentUserApiTokensRequest) Execute() ([]ApiTokenMetadata, *http.Response, error) {
 	return r.ApiService.GetCurrentUserApiTokensExecute(r)
 }
 
 /*
 GetCurrentUserApiTokens Get current user's API tokens
 
-Get all API token of the logged-in user.
+Get personal API token metadata for the logged-in user. Token values are never returned. Use the browser CLI page to generate a new token.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiGetCurrentUserApiTokensRequest
@@ -65,13 +79,13 @@ func (a *ApiTokenApiService) GetCurrentUserApiTokens(ctx context.Context) ApiGet
 
 // Execute executes the request
 //
-//	@return []ApiToken
-func (a *ApiTokenApiService) GetCurrentUserApiTokensExecute(r ApiGetCurrentUserApiTokensRequest) ([]ApiToken, *http.Response, error) {
+//	@return []ApiTokenMetadata
+func (a *ApiTokenApiService) GetCurrentUserApiTokensExecute(r ApiGetCurrentUserApiTokensRequest) ([]ApiTokenMetadata, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue []ApiToken
+		localVarReturnValue []ApiTokenMetadata
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiTokenApiService.GetCurrentUserApiTokens")
@@ -200,24 +214,161 @@ func (a *ApiTokenApiService) GetCurrentUserApiTokensExecute(r ApiGetCurrentUserA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiRegenerateCurrentUserApiTokenRequest struct {
+	ctx        context.Context
+	ApiService ApiTokenApi
+}
+
+func (r ApiRegenerateCurrentUserApiTokenRequest) Execute() (*ApiToken, *http.Response, error) {
+	return r.ApiService.RegenerateCurrentUserApiTokenExecute(r)
+}
+
+/*
+RegenerateCurrentUserApiToken Regenerate the current user's personal API token
+
+Create a personal CLI API token and invalidate all existing personal API tokens for the current user in one transaction. Requires a user login session and the session's CSRF token. Returns the token value once. Later reads return metadata only. The response must not be cached.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiRegenerateCurrentUserApiTokenRequest
+*/
+func (a *ApiTokenApiService) RegenerateCurrentUserApiToken(ctx context.Context) ApiRegenerateCurrentUserApiTokenRequest {
+	return ApiRegenerateCurrentUserApiTokenRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ApiToken
+func (a *ApiTokenApiService) RegenerateCurrentUserApiTokenExecute(r ApiRegenerateCurrentUserApiTokenRequest) (*ApiToken, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiToken
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiTokenApiService.RegenerateCurrentUserApiToken")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/user/profile/tokens"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["CsrfToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-Sts-Token"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v UserNotFoundError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v GenericErrorsResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // ---------------------------------------------
 // ------------------ MOCKS --------------------
 // ---------------------------------------------
 
 type ApiTokenApiMock struct {
-	GetCurrentUserApiTokensCalls    *[]GetCurrentUserApiTokensCall
-	GetCurrentUserApiTokensResponse GetCurrentUserApiTokensMockResponse
+	GetCurrentUserApiTokensCalls          *[]GetCurrentUserApiTokensCall
+	GetCurrentUserApiTokensResponse       GetCurrentUserApiTokensMockResponse
+	RegenerateCurrentUserApiTokenCalls    *[]RegenerateCurrentUserApiTokenCall
+	RegenerateCurrentUserApiTokenResponse RegenerateCurrentUserApiTokenMockResponse
 }
 
 func NewApiTokenApiMock() ApiTokenApiMock {
 	xGetCurrentUserApiTokensCalls := make([]GetCurrentUserApiTokensCall, 0)
+	xRegenerateCurrentUserApiTokenCalls := make([]RegenerateCurrentUserApiTokenCall, 0)
 	return ApiTokenApiMock{
-		GetCurrentUserApiTokensCalls: &xGetCurrentUserApiTokensCalls,
+		GetCurrentUserApiTokensCalls:       &xGetCurrentUserApiTokensCalls,
+		RegenerateCurrentUserApiTokenCalls: &xRegenerateCurrentUserApiTokenCalls,
 	}
 }
 
 type GetCurrentUserApiTokensMockResponse struct {
-	Result   []ApiToken
+	Result   []ApiTokenMetadata
 	Response *http.Response
 	Error    error
 }
@@ -232,8 +383,30 @@ func (mock ApiTokenApiMock) GetCurrentUserApiTokens(ctx context.Context) ApiGetC
 	}
 }
 
-func (mock ApiTokenApiMock) GetCurrentUserApiTokensExecute(r ApiGetCurrentUserApiTokensRequest) ([]ApiToken, *http.Response, error) {
+func (mock ApiTokenApiMock) GetCurrentUserApiTokensExecute(r ApiGetCurrentUserApiTokensRequest) ([]ApiTokenMetadata, *http.Response, error) {
 	p := GetCurrentUserApiTokensCall{}
 	*mock.GetCurrentUserApiTokensCalls = append(*mock.GetCurrentUserApiTokensCalls, p)
 	return mock.GetCurrentUserApiTokensResponse.Result, mock.GetCurrentUserApiTokensResponse.Response, mock.GetCurrentUserApiTokensResponse.Error
+}
+
+type RegenerateCurrentUserApiTokenMockResponse struct {
+	Result   ApiToken
+	Response *http.Response
+	Error    error
+}
+
+type RegenerateCurrentUserApiTokenCall struct {
+}
+
+func (mock ApiTokenApiMock) RegenerateCurrentUserApiToken(ctx context.Context) ApiRegenerateCurrentUserApiTokenRequest {
+	return ApiRegenerateCurrentUserApiTokenRequest{
+		ApiService: mock,
+		ctx:        ctx,
+	}
+}
+
+func (mock ApiTokenApiMock) RegenerateCurrentUserApiTokenExecute(r ApiRegenerateCurrentUserApiTokenRequest) (*ApiToken, *http.Response, error) {
+	p := RegenerateCurrentUserApiTokenCall{}
+	*mock.RegenerateCurrentUserApiTokenCalls = append(*mock.RegenerateCurrentUserApiTokenCalls, p)
+	return &mock.RegenerateCurrentUserApiTokenResponse.Result, mock.RegenerateCurrentUserApiTokenResponse.Response, mock.RegenerateCurrentUserApiTokenResponse.Error
 }

@@ -14,12 +14,14 @@ Name | Type | Description | Notes
 **QueryView** | **int64** |  | 
 **ValueMs** | **int64** |  | 
 **Query** | **string** |  | 
+**Expression** | **string** |  | 
+**Bindings** | **map[string]string** | CEL expressions by the name they are bound to. | 
 
 ## Methods
 
 ### NewArgument
 
-`func NewArgument(type_ string, parameter int64, value TopologyPromQLMetric, componentType int64, relationType int64, queryView int64, valueMs int64, query string, ) *Argument`
+`func NewArgument(type_ string, parameter int64, value TopologyPromQLMetric, componentType int64, relationType int64, queryView int64, valueMs int64, query string, expression string, bindings map[string]string, ) *Argument`
 
 NewArgument instantiates a new Argument object
 This constructor will assign default values to properties that have it defined,
@@ -242,6 +244,46 @@ and a boolean to check if the value has been set.
 `func (o *Argument) SetQuery(v string)`
 
 SetQuery sets Query field to given value.
+
+
+### GetExpression
+
+`func (o *Argument) GetExpression() string`
+
+GetExpression returns the Expression field if non-nil, zero value otherwise.
+
+### GetExpressionOk
+
+`func (o *Argument) GetExpressionOk() (*string, bool)`
+
+GetExpressionOk returns a tuple with the Expression field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExpression
+
+`func (o *Argument) SetExpression(v string)`
+
+SetExpression sets Expression field to given value.
+
+
+### GetBindings
+
+`func (o *Argument) GetBindings() map[string]string`
+
+GetBindings returns the Bindings field if non-nil, zero value otherwise.
+
+### GetBindingsOk
+
+`func (o *Argument) GetBindingsOk() (*map[string]string, bool)`
+
+GetBindingsOk returns a tuple with the Bindings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBindings
+
+`func (o *Argument) SetBindings(v map[string]string)`
+
+SetBindings sets Bindings field to given value.
 
 
 

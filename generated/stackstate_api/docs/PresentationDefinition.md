@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Summary** | Pointer to [**PresentationSummary**](PresentationSummary.md) |  | [optional] 
 **Filters** | Pointer to [**[]ComponentPresentationFilter**](ComponentPresentationFilter.md) |  | [optional] 
 **MetricPerspective** | Pointer to [**PresentationMetricPerspective**](PresentationMetricPerspective.md) |  | [optional] 
+**TracesPerspective** | Pointer to [**PresentationTracesPerspective**](PresentationTracesPerspective.md) |  | [optional] 
 **Topology** | Pointer to [**TopologySettings**](TopologySettings.md) |  | [optional] 
 
 ## Methods
@@ -180,6 +181,31 @@ SetMetricPerspective sets MetricPerspective field to given value.
 `func (o *PresentationDefinition) HasMetricPerspective() bool`
 
 HasMetricPerspective returns a boolean if a field has been set.
+
+### GetTracesPerspective
+
+`func (o *PresentationDefinition) GetTracesPerspective() PresentationTracesPerspective`
+
+GetTracesPerspective returns the TracesPerspective field if non-nil, zero value otherwise.
+
+### GetTracesPerspectiveOk
+
+`func (o *PresentationDefinition) GetTracesPerspectiveOk() (*PresentationTracesPerspective, bool)`
+
+GetTracesPerspectiveOk returns a tuple with the TracesPerspective field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTracesPerspective
+
+`func (o *PresentationDefinition) SetTracesPerspective(v PresentationTracesPerspective)`
+
+SetTracesPerspective sets TracesPerspective field to given value.
+
+### HasTracesPerspective
+
+`func (o *PresentationDefinition) HasTracesPerspective() bool`
+
+HasTracesPerspective returns a boolean if a field has been set.
 
 ### GetTopology
 

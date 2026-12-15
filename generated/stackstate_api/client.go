@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -42,7 +42,7 @@ var (
 	xmlCheck  = regexp.MustCompile(`(?i:(?:application|text)/xml)`)
 )
 
-// APIClient manages communication with the StackState API API v5.2.0
+// APIClient manages communication with the StackState API API v5.2.0-internal
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
@@ -90,6 +90,8 @@ type APIClient struct {
 
 	OtelMappingApi OtelMappingApi
 
+	OtelQueryApi OtelQueryApi
+
 	OverviewApi OverviewApi
 
 	PermissionsApi PermissionsApi
@@ -105,6 +107,8 @@ type APIClient struct {
 	ServerApi ServerApi
 
 	ServiceTokenApi ServiceTokenApi
+
+	SilencingRuleApi SilencingRuleApi
 
 	SnapshotApi SnapshotApi
 
@@ -169,6 +173,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.NotificationChannelsApi = (*NotificationChannelsApiService)(&c.common)
 	c.NotificationConfigurationsApi = (*NotificationConfigurationsApiService)(&c.common)
 	c.OtelMappingApi = (*OtelMappingApiService)(&c.common)
+	c.OtelQueryApi = (*OtelQueryApiService)(&c.common)
 	c.OverviewApi = (*OverviewApiService)(&c.common)
 	c.PermissionsApi = (*PermissionsApiService)(&c.common)
 	c.PerspectivesApi = (*PerspectivesApiService)(&c.common)
@@ -177,6 +182,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ScriptingApi = (*ScriptingApiService)(&c.common)
 	c.ServerApi = (*ServerApiService)(&c.common)
 	c.ServiceTokenApi = (*ServiceTokenApiService)(&c.common)
+	c.SilencingRuleApi = (*SilencingRuleApiService)(&c.common)
 	c.SnapshotApi = (*SnapshotApiService)(&c.common)
 	c.StackpackApi = (*StackpackApiService)(&c.common)
 	c.SubjectApi = (*SubjectApiService)(&c.common)

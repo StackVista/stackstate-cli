@@ -9,8 +9,6 @@
 
 * `ALERTS` (value: `"Alerts"`)
 
-* `ANOMALIES` (value: `"Anomalies"`)
-
 * `ACTIVITIES` (value: `"Activities"`)
 
 * `OTHERS` (value: `"Others"`)

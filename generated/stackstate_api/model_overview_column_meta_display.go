@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -23,6 +23,7 @@ type OverviewColumnMetaDisplay struct {
 	HealthMetaDisplay        *HealthMetaDisplay
 	LinkMetaDisplay          *LinkMetaDisplay
 	MetricMetaDisplay        *MetricMetaDisplay
+	MutedMetaDisplay         *MutedMetaDisplay
 	NumericMetaDisplay       *NumericMetaDisplay
 	ReadyStatusMetaDisplay   *ReadyStatusMetaDisplay
 	TextMetaDisplay          *TextMetaDisplay
@@ -60,6 +61,13 @@ func LinkMetaDisplayAsOverviewColumnMetaDisplay(v *LinkMetaDisplay) OverviewColu
 func MetricMetaDisplayAsOverviewColumnMetaDisplay(v *MetricMetaDisplay) OverviewColumnMetaDisplay {
 	return OverviewColumnMetaDisplay{
 		MetricMetaDisplay: v,
+	}
+}
+
+// MutedMetaDisplayAsOverviewColumnMetaDisplay is a convenience function that returns MutedMetaDisplay wrapped in OverviewColumnMetaDisplay
+func MutedMetaDisplayAsOverviewColumnMetaDisplay(v *MutedMetaDisplay) OverviewColumnMetaDisplay {
+	return OverviewColumnMetaDisplay{
+		MutedMetaDisplay: v,
 	}
 }
 
@@ -154,6 +162,18 @@ func (dst *OverviewColumnMetaDisplay) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'MutedMetaDisplay'
+	if jsonDict["_type"] == "MutedMetaDisplay" {
+		// try to unmarshal JSON data into MutedMetaDisplay
+		err = json.Unmarshal(data, &dst.MutedMetaDisplay)
+		if err == nil {
+			return nil // data stored in dst.MutedMetaDisplay, return on the first match
+		} else {
+			dst.MutedMetaDisplay = nil
+			return fmt.Errorf("Failed to unmarshal OverviewColumnMetaDisplay as MutedMetaDisplay: %s", err.Error())
+		}
+	}
+
 	// check if the discriminator value is 'NumericMetaDisplay'
 	if jsonDict["_type"] == "NumericMetaDisplay" {
 		// try to unmarshal JSON data into NumericMetaDisplay
@@ -215,6 +235,10 @@ func (src OverviewColumnMetaDisplay) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.MetricMetaDisplay)
 	}
 
+	if src.MutedMetaDisplay != nil {
+		return json.Marshal(&src.MutedMetaDisplay)
+	}
+
 	if src.NumericMetaDisplay != nil {
 		return json.Marshal(&src.NumericMetaDisplay)
 	}
@@ -253,6 +277,10 @@ func (obj *OverviewColumnMetaDisplay) GetActualInstance() interface{} {
 
 	if obj.MetricMetaDisplay != nil {
 		return obj.MetricMetaDisplay
+	}
+
+	if obj.MutedMetaDisplay != nil {
+		return obj.MutedMetaDisplay
 	}
 
 	if obj.NumericMetaDisplay != nil {

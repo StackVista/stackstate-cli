@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -17,24 +17,29 @@ import (
 
 // ViewCheckState struct for ViewCheckState
 type ViewCheckState struct {
-	CheckStateId        string           `json:"checkStateId" yaml:"checkStateId"`
-	HealthState         HealthStateValue `json:"healthState" yaml:"healthState"`
-	ComponentName       *string          `json:"componentName,omitempty" yaml:"componentName,omitempty"`
-	ComponentIdentifier string           `json:"componentIdentifier" yaml:"componentIdentifier"`
-	ComponentType       *string          `json:"componentType,omitempty" yaml:"componentType,omitempty"`
-	LastUpdateTimestamp int64            `json:"lastUpdateTimestamp" yaml:"lastUpdateTimestamp"`
+	CheckStateId        string                            `json:"checkStateId" yaml:"checkStateId"`
+	HealthState         HealthStateValue                  `json:"healthState" yaml:"healthState"`
+	ComponentName       *string                           `json:"componentName,omitempty" yaml:"componentName,omitempty"`
+	ComponentIdentifier string                            `json:"componentIdentifier" yaml:"componentIdentifier"`
+	ComponentType       *string                           `json:"componentType,omitempty" yaml:"componentType,omitempty"`
+	LastUpdateTimestamp int64                             `json:"lastUpdateTimestamp" yaml:"lastUpdateTimestamp"`
+	Silenced            []SyncedSilencing                 `json:"silenced" yaml:"silenced"`
+	SilencingRules      []MonitorCheckStatusSilencingRule `json:"silencingRules" yaml:"silencingRules"`
+	Identifier          *string                           `json:"identifier,omitempty" yaml:"identifier,omitempty"`
 }
 
 // NewViewCheckState instantiates a new ViewCheckState object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewViewCheckState(checkStateId string, healthState HealthStateValue, componentIdentifier string, lastUpdateTimestamp int64) *ViewCheckState {
+func NewViewCheckState(checkStateId string, healthState HealthStateValue, componentIdentifier string, lastUpdateTimestamp int64, silenced []SyncedSilencing, silencingRules []MonitorCheckStatusSilencingRule) *ViewCheckState {
 	this := ViewCheckState{}
 	this.CheckStateId = checkStateId
 	this.HealthState = healthState
 	this.ComponentIdentifier = componentIdentifier
 	this.LastUpdateTimestamp = lastUpdateTimestamp
+	this.Silenced = silenced
+	this.SilencingRules = silencingRules
 	return &this
 }
 
@@ -206,6 +211,86 @@ func (o *ViewCheckState) SetLastUpdateTimestamp(v int64) {
 	o.LastUpdateTimestamp = v
 }
 
+// GetSilenced returns the Silenced field value
+func (o *ViewCheckState) GetSilenced() []SyncedSilencing {
+	if o == nil {
+		var ret []SyncedSilencing
+		return ret
+	}
+
+	return o.Silenced
+}
+
+// GetSilencedOk returns a tuple with the Silenced field value
+// and a boolean to check if the value has been set.
+func (o *ViewCheckState) GetSilencedOk() ([]SyncedSilencing, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Silenced, true
+}
+
+// SetSilenced sets field value
+func (o *ViewCheckState) SetSilenced(v []SyncedSilencing) {
+	o.Silenced = v
+}
+
+// GetSilencingRules returns the SilencingRules field value
+func (o *ViewCheckState) GetSilencingRules() []MonitorCheckStatusSilencingRule {
+	if o == nil {
+		var ret []MonitorCheckStatusSilencingRule
+		return ret
+	}
+
+	return o.SilencingRules
+}
+
+// GetSilencingRulesOk returns a tuple with the SilencingRules field value
+// and a boolean to check if the value has been set.
+func (o *ViewCheckState) GetSilencingRulesOk() ([]MonitorCheckStatusSilencingRule, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SilencingRules, true
+}
+
+// SetSilencingRules sets field value
+func (o *ViewCheckState) SetSilencingRules(v []MonitorCheckStatusSilencingRule) {
+	o.SilencingRules = v
+}
+
+// GetIdentifier returns the Identifier field value if set, zero value otherwise.
+func (o *ViewCheckState) GetIdentifier() string {
+	if o == nil || o.Identifier == nil {
+		var ret string
+		return ret
+	}
+	return *o.Identifier
+}
+
+// GetIdentifierOk returns a tuple with the Identifier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ViewCheckState) GetIdentifierOk() (*string, bool) {
+	if o == nil || o.Identifier == nil {
+		return nil, false
+	}
+	return o.Identifier, true
+}
+
+// HasIdentifier returns a boolean if a field has been set.
+func (o *ViewCheckState) HasIdentifier() bool {
+	if o != nil && o.Identifier != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentifier gets a reference to the given string and assigns it to the Identifier field.
+func (o *ViewCheckState) SetIdentifier(v string) {
+	o.Identifier = &v
+}
+
 func (o ViewCheckState) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -225,6 +310,15 @@ func (o ViewCheckState) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["lastUpdateTimestamp"] = o.LastUpdateTimestamp
+	}
+	if true {
+		toSerialize["silenced"] = o.Silenced
+	}
+	if true {
+		toSerialize["silencingRules"] = o.SilencingRules
+	}
+	if o.Identifier != nil {
+		toSerialize["identifier"] = o.Identifier
 	}
 	return json.Marshal(toSerialize)
 }

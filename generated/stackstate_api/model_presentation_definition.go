@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -23,6 +23,7 @@ type PresentationDefinition struct {
 	Summary           *PresentationSummary           `json:"summary,omitempty" yaml:"summary,omitempty"`
 	Filters           []ComponentPresentationFilter  `json:"filters,omitempty" yaml:"filters,omitempty"`
 	MetricPerspective *PresentationMetricPerspective `json:"metricPerspective,omitempty" yaml:"metricPerspective,omitempty"`
+	TracesPerspective *PresentationTracesPerspective `json:"tracesPerspective,omitempty" yaml:"tracesPerspective,omitempty"`
 	Topology          *TopologySettings              `json:"topology,omitempty" yaml:"topology,omitempty"`
 }
 
@@ -235,6 +236,38 @@ func (o *PresentationDefinition) SetMetricPerspective(v PresentationMetricPerspe
 	o.MetricPerspective = &v
 }
 
+// GetTracesPerspective returns the TracesPerspective field value if set, zero value otherwise.
+func (o *PresentationDefinition) GetTracesPerspective() PresentationTracesPerspective {
+	if o == nil || o.TracesPerspective == nil {
+		var ret PresentationTracesPerspective
+		return ret
+	}
+	return *o.TracesPerspective
+}
+
+// GetTracesPerspectiveOk returns a tuple with the TracesPerspective field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PresentationDefinition) GetTracesPerspectiveOk() (*PresentationTracesPerspective, bool) {
+	if o == nil || o.TracesPerspective == nil {
+		return nil, false
+	}
+	return o.TracesPerspective, true
+}
+
+// HasTracesPerspective returns a boolean if a field has been set.
+func (o *PresentationDefinition) HasTracesPerspective() bool {
+	if o != nil && o.TracesPerspective != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTracesPerspective gets a reference to the given PresentationTracesPerspective and assigns it to the TracesPerspective field.
+func (o *PresentationDefinition) SetTracesPerspective(v PresentationTracesPerspective) {
+	o.TracesPerspective = &v
+}
+
 // GetTopology returns the Topology field value if set, zero value otherwise.
 func (o *PresentationDefinition) GetTopology() TopologySettings {
 	if o == nil || o.Topology == nil {
@@ -286,6 +319,9 @@ func (o PresentationDefinition) MarshalJSON() ([]byte, error) {
 	}
 	if o.MetricPerspective != nil {
 		toSerialize["metricPerspective"] = o.MetricPerspective
+	}
+	if o.TracesPerspective != nil {
+		toSerialize["tracesPerspective"] = o.TracesPerspective
 	}
 	if o.Topology != nil {
 		toSerialize["topology"] = o.Topology

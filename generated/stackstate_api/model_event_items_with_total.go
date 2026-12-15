@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -19,6 +19,8 @@ import (
 type EventItemsWithTotal struct {
 	Items []TopologyEvent `json:"items" yaml:"items"`
 	Total int64           `json:"total" yaml:"total"`
+	// The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request.
+	ServedTopologyTime *int32 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
 }
 
 // NewEventItemsWithTotal instantiates a new EventItemsWithTotal object
@@ -88,6 +90,38 @@ func (o *EventItemsWithTotal) SetTotal(v int64) {
 	o.Total = v
 }
 
+// GetServedTopologyTime returns the ServedTopologyTime field value if set, zero value otherwise.
+func (o *EventItemsWithTotal) GetServedTopologyTime() int32 {
+	if o == nil || o.ServedTopologyTime == nil {
+		var ret int32
+		return ret
+	}
+	return *o.ServedTopologyTime
+}
+
+// GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventItemsWithTotal) GetServedTopologyTimeOk() (*int32, bool) {
+	if o == nil || o.ServedTopologyTime == nil {
+		return nil, false
+	}
+	return o.ServedTopologyTime, true
+}
+
+// HasServedTopologyTime returns a boolean if a field has been set.
+func (o *EventItemsWithTotal) HasServedTopologyTime() bool {
+	if o != nil && o.ServedTopologyTime != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetServedTopologyTime gets a reference to the given int32 and assigns it to the ServedTopologyTime field.
+func (o *EventItemsWithTotal) SetServedTopologyTime(v int32) {
+	o.ServedTopologyTime = &v
+}
+
 func (o EventItemsWithTotal) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -95,6 +129,9 @@ func (o EventItemsWithTotal) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["total"] = o.Total
+	}
+	if o.ServedTopologyTime != nil {
+		toSerialize["servedTopologyTime"] = o.ServedTopologyTime
 	}
 	return json.Marshal(toSerialize)
 }

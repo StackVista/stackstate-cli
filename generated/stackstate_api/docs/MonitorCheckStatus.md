@@ -13,17 +13,21 @@ Name | Type | Description | Notes
 **Metrics** | [**[]MonitorCheckStatusMetric**](MonitorCheckStatusMetric.md) |  | 
 **Component** | [**MonitorCheckStatusComponent**](MonitorCheckStatusComponent.md) |  | 
 **MonitorId** | [**MonitorReferenceId**](MonitorReferenceId.md) |  | 
+**CheckStateId** | **string** | The check state id within the monitor&#39;s output. | 
+**SubStream** | Pointer to **string** | The sub-stream identifier (present for ExternalMonitors only). | [optional] 
 **MonitorName** | **string** |  | 
 **MonitorDescription** | Pointer to **string** |  | [optional] 
 **TroubleshootingSteps** | Pointer to **string** |  | [optional] 
 **TopologyTime** | **int32** |  | 
 **Dummy** | **bool** |  | 
+**Silenced** | [**[]SyncedSilencing**](SyncedSilencing.md) |  | 
+**SilencingRules** | [**[]MonitorCheckStatusSilencingRule**](MonitorCheckStatusSilencingRule.md) |  | 
 
 ## Methods
 
 ### NewMonitorCheckStatus
 
-`func NewMonitorCheckStatus(id int64, identifier string, message string, health HealthStateValue, triggeredTimestamp int32, metrics []MonitorCheckStatusMetric, component MonitorCheckStatusComponent, monitorId MonitorReferenceId, monitorName string, topologyTime int32, dummy bool, ) *MonitorCheckStatus`
+`func NewMonitorCheckStatus(id int64, identifier string, message string, health HealthStateValue, triggeredTimestamp int32, metrics []MonitorCheckStatusMetric, component MonitorCheckStatusComponent, monitorId MonitorReferenceId, checkStateId string, monitorName string, topologyTime int32, dummy bool, silenced []SyncedSilencing, silencingRules []MonitorCheckStatusSilencingRule, ) *MonitorCheckStatus`
 
 NewMonitorCheckStatus instantiates a new MonitorCheckStatus object
 This constructor will assign default values to properties that have it defined,
@@ -223,6 +227,51 @@ and a boolean to check if the value has been set.
 SetMonitorId sets MonitorId field to given value.
 
 
+### GetCheckStateId
+
+`func (o *MonitorCheckStatus) GetCheckStateId() string`
+
+GetCheckStateId returns the CheckStateId field if non-nil, zero value otherwise.
+
+### GetCheckStateIdOk
+
+`func (o *MonitorCheckStatus) GetCheckStateIdOk() (*string, bool)`
+
+GetCheckStateIdOk returns a tuple with the CheckStateId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCheckStateId
+
+`func (o *MonitorCheckStatus) SetCheckStateId(v string)`
+
+SetCheckStateId sets CheckStateId field to given value.
+
+
+### GetSubStream
+
+`func (o *MonitorCheckStatus) GetSubStream() string`
+
+GetSubStream returns the SubStream field if non-nil, zero value otherwise.
+
+### GetSubStreamOk
+
+`func (o *MonitorCheckStatus) GetSubStreamOk() (*string, bool)`
+
+GetSubStreamOk returns a tuple with the SubStream field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubStream
+
+`func (o *MonitorCheckStatus) SetSubStream(v string)`
+
+SetSubStream sets SubStream field to given value.
+
+### HasSubStream
+
+`func (o *MonitorCheckStatus) HasSubStream() bool`
+
+HasSubStream returns a boolean if a field has been set.
+
 ### GetMonitorName
 
 `func (o *MonitorCheckStatus) GetMonitorName() string`
@@ -331,6 +380,46 @@ and a boolean to check if the value has been set.
 `func (o *MonitorCheckStatus) SetDummy(v bool)`
 
 SetDummy sets Dummy field to given value.
+
+
+### GetSilenced
+
+`func (o *MonitorCheckStatus) GetSilenced() []SyncedSilencing`
+
+GetSilenced returns the Silenced field if non-nil, zero value otherwise.
+
+### GetSilencedOk
+
+`func (o *MonitorCheckStatus) GetSilencedOk() (*[]SyncedSilencing, bool)`
+
+GetSilencedOk returns a tuple with the Silenced field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSilenced
+
+`func (o *MonitorCheckStatus) SetSilenced(v []SyncedSilencing)`
+
+SetSilenced sets Silenced field to given value.
+
+
+### GetSilencingRules
+
+`func (o *MonitorCheckStatus) GetSilencingRules() []MonitorCheckStatusSilencingRule`
+
+GetSilencingRules returns the SilencingRules field if non-nil, zero value otherwise.
+
+### GetSilencingRulesOk
+
+`func (o *MonitorCheckStatus) GetSilencingRulesOk() (*[]MonitorCheckStatusSilencingRule, bool)`
+
+GetSilencingRulesOk returns a tuple with the SilencingRules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSilencingRules
+
+`func (o *MonitorCheckStatus) SetSilencingRules(v []MonitorCheckStatusSilencingRule)`
+
+SetSilencingRules sets SilencingRules field to given value.
 
 
 

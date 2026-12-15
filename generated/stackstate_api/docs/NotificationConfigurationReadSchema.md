@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Identifier** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **NotifyHealthStates** | [**NotifyOnOptions**](NotifyOnOptions.md) |  | 
+**NotifyOnSilencing** | Pointer to **bool** |  | [optional] 
 **Monitors** | [**[]MonitorReferenceId**](MonitorReferenceId.md) |  | 
 **MonitorTags** | **[]string** |  | 
 **ComponentTypeNames** | **[]string** |  | 
@@ -126,6 +127,31 @@ and a boolean to check if the value has been set.
 
 SetNotifyHealthStates sets NotifyHealthStates field to given value.
 
+
+### GetNotifyOnSilencing
+
+`func (o *NotificationConfigurationReadSchema) GetNotifyOnSilencing() bool`
+
+GetNotifyOnSilencing returns the NotifyOnSilencing field if non-nil, zero value otherwise.
+
+### GetNotifyOnSilencingOk
+
+`func (o *NotificationConfigurationReadSchema) GetNotifyOnSilencingOk() (*bool, bool)`
+
+GetNotifyOnSilencingOk returns a tuple with the NotifyOnSilencing field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotifyOnSilencing
+
+`func (o *NotificationConfigurationReadSchema) SetNotifyOnSilencing(v bool)`
+
+SetNotifyOnSilencing sets NotifyOnSilencing field to given value.
+
+### HasNotifyOnSilencing
+
+`func (o *NotificationConfigurationReadSchema) HasNotifyOnSilencing() bool`
+
+HasNotifyOnSilencing returns a boolean if a field has been set.
 
 ### GetMonitors
 

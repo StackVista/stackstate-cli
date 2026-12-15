@@ -1,9 +1,9 @@
 /*
 StackState API
 
-This API documentation page describes the StackState server API. The StackState UI and CLI use the StackState server API to configure and query StackState.  You can use the API for similar purposes.  Each request sent to the StackState server API must be authenticated using one of the available authentication methods.   *Note that the StackState receiver API, used to send topology, telemetry and traces to StackState, is not described on this page and requires a different authentication method.*  For more information on StackState, refer to the [StackState documentation](https://docs.stackstate.com).
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  This page describes the SUSE Observability server API. Each request must be authenticated using one of the available authentication methods.
 
-API version: 5.2.0
+API version: 5.2.0-internal
 Contact: info@stackstate.com
 */
 
@@ -21,6 +21,7 @@ type NotificationConfigurationWriteSchema struct {
 	Identifier           *string                              `json:"identifier,omitempty" yaml:"identifier,omitempty"`
 	Description          *string                              `json:"description,omitempty" yaml:"description,omitempty"`
 	NotifyHealthStates   NotifyOnOptions                      `json:"notifyHealthStates" yaml:"notifyHealthStates"`
+	NotifyOnSilencing    *bool                                `json:"notifyOnSilencing,omitempty" yaml:"notifyOnSilencing,omitempty"`
 	Monitors             []MonitorReferenceId                 `json:"monitors" yaml:"monitors"`
 	MonitorTags          []string                             `json:"monitorTags" yaml:"monitorTags"`
 	ComponentTypeNames   []string                             `json:"componentTypeNames" yaml:"componentTypeNames"`
@@ -164,6 +165,38 @@ func (o *NotificationConfigurationWriteSchema) GetNotifyHealthStatesOk() (*Notif
 // SetNotifyHealthStates sets field value
 func (o *NotificationConfigurationWriteSchema) SetNotifyHealthStates(v NotifyOnOptions) {
 	o.NotifyHealthStates = v
+}
+
+// GetNotifyOnSilencing returns the NotifyOnSilencing field value if set, zero value otherwise.
+func (o *NotificationConfigurationWriteSchema) GetNotifyOnSilencing() bool {
+	if o == nil || o.NotifyOnSilencing == nil {
+		var ret bool
+		return ret
+	}
+	return *o.NotifyOnSilencing
+}
+
+// GetNotifyOnSilencingOk returns a tuple with the NotifyOnSilencing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NotificationConfigurationWriteSchema) GetNotifyOnSilencingOk() (*bool, bool) {
+	if o == nil || o.NotifyOnSilencing == nil {
+		return nil, false
+	}
+	return o.NotifyOnSilencing, true
+}
+
+// HasNotifyOnSilencing returns a boolean if a field has been set.
+func (o *NotificationConfigurationWriteSchema) HasNotifyOnSilencing() bool {
+	if o != nil && o.NotifyOnSilencing != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNotifyOnSilencing gets a reference to the given bool and assigns it to the NotifyOnSilencing field.
+func (o *NotificationConfigurationWriteSchema) SetNotifyOnSilencing(v bool) {
+	o.NotifyOnSilencing = &v
 }
 
 // GetMonitors returns the Monitors field value
@@ -323,6 +356,9 @@ func (o NotificationConfigurationWriteSchema) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["notifyHealthStates"] = o.NotifyHealthStates
+	}
+	if o.NotifyOnSilencing != nil {
+		toSerialize["notifyOnSilencing"] = o.NotifyOnSilencing
 	}
 	if true {
 		toSerialize["monitors"] = o.Monitors
