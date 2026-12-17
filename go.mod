@@ -18,7 +18,7 @@ require (
 	github.com/stretchr/testify v1.12.1
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/oauth2 v0.38.0
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 	k8s.io/kubectl v0.37.2
 	sigs.k8s.io/kustomize/kyaml v0.21.2
 )
