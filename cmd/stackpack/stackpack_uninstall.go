@@ -37,7 +37,7 @@ func RunStackpackUninstallCommand(args *UninstallArgs) di.CmdWithApiFn {
 		api *stackstate_api.APIClient,
 		serverInfo *stackstate_api.ServerInfo,
 	) common.CLIError {
-		result, resp, err := api.StackpackApi.ProvisionUninstall(cli.Context, args.Name, args.Id).Execute()
+		resp, err := api.StackpackApi.ProvisionUninstall(cli.Context, args.Name, args.Id).Execute()
 		if err != nil {
 			return common.NewResponseError(err, resp)
 		}
@@ -45,7 +45,6 @@ func RunStackpackUninstallCommand(args *UninstallArgs) di.CmdWithApiFn {
 		if cli.IsJson() {
 			cli.Printer.PrintJson(map[string]interface{}{
 				successKey: true,
-				"result":   result,
 			})
 		} else {
 			cli.Printer.Success(fmt.Sprintf("Successfully uninstalled StackPack: name=%s id=%d", args.Name, args.Id))

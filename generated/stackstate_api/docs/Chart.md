@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Calculation** | Pointer to [**ChartCalculation**](ChartCalculation.md) |  | [optional] 
 **Sparkline** | Pointer to **bool** |  | [optional] 
 **Sort** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to **string** | Display as a pie or donut chart. Defaults to pie when omitted. | [optional] 
+**DisplayType** | Pointer to **string** | Display as a pie or donut chart. Defaults to pie when omitted. | [optional] 
 
 ## Methods
 
@@ -280,30 +280,30 @@ SetSort sets Sort field to given value.
 
 HasSort returns a boolean if a field has been set.
 
-### GetType
+### GetDisplayType
 
-`func (o *Chart) GetType() string`
+`func (o *Chart) GetDisplayType() string`
 
-GetType returns the Type field if non-nil, zero value otherwise.
+GetDisplayType returns the DisplayType field if non-nil, zero value otherwise.
 
-### GetTypeOk
+### GetDisplayTypeOk
 
-`func (o *Chart) GetTypeOk() (*string, bool)`
+`func (o *Chart) GetDisplayTypeOk() (*string, bool)`
 
-GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+GetDisplayTypeOk returns a tuple with the DisplayType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetType
+### SetDisplayType
 
-`func (o *Chart) SetType(v string)`
+`func (o *Chart) SetDisplayType(v string)`
 
-SetType sets Type field to given value.
+SetDisplayType sets DisplayType field to given value.
 
-### HasType
+### HasDisplayType
 
-`func (o *Chart) HasType() bool`
+`func (o *Chart) HasDisplayType() bool`
 
-HasType returns a boolean if a field has been set.
+HasDisplayType returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

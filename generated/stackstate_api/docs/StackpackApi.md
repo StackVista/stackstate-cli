@@ -241,7 +241,7 @@ Name | Type | Description  | Notes
 
 ## ProvisionUninstall
 
-> string ProvisionUninstall(ctx, stackPackName, stackPackInstanceId).Unlocked(unlocked).Execute()
+> ProvisionUninstall(ctx, stackPackName, stackPackInstanceId).Unlocked(unlocked).Execute()
 
 Provision API
 
@@ -271,8 +271,6 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `StackpackApi.ProvisionUninstall``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `ProvisionUninstall`: string
-    fmt.Fprintf(os.Stdout, "Response from `StackpackApi.ProvisionUninstall`: %v\n", resp)
 }
 ```
 
@@ -298,7 +296,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**string**
+ (empty response body)
 
 ### Authorization
 
@@ -728,7 +726,7 @@ Name | Type | Description  | Notes
 
 ## UpgradeStackPack
 
-> string UpgradeStackPack(ctx, stackPackName).Unlocked(unlocked).Execute()
+> UpgradeStackPack(ctx, stackPackName).Unlocked(unlocked).Execute()
 
 Upgrade API
 
@@ -757,8 +755,6 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `StackpackApi.UpgradeStackPack``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `UpgradeStackPack`: string
-    fmt.Fprintf(os.Stdout, "Response from `StackpackApi.UpgradeStackPack`: %v\n", resp)
 }
 ```
 
@@ -782,7 +778,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**string**
+ (empty response body)
 
 ### Authorization
 

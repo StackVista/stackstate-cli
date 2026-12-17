@@ -159,6 +159,44 @@ func (src OtelQueryBadRequest) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src OtelQueryBadRequest) MarshalYAML() (interface{}, error) {
+	if src.OtelQueryBudgetExceeded != nil {
+		return src.OtelQueryBudgetExceeded, nil
+	}
+
+	if src.OtelQueryIncompatibleInput != nil {
+		return src.OtelQueryIncompatibleInput, nil
+	}
+
+	if src.OtelQueryInvalidQuery != nil {
+		return src.OtelQueryInvalidQuery, nil
+	}
+
+	if src.OtelQueryInvalidRequest != nil {
+		return src.OtelQueryInvalidRequest, nil
+	}
+
+	if src.OtelQueryUnsupported != nil {
+		return src.OtelQueryUnsupported, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *OtelQueryBadRequest) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *OtelQueryBadRequest) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

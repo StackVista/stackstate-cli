@@ -111,6 +111,32 @@ func (src PersesVariableTypes) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src PersesVariableTypes) MarshalYAML() (interface{}, error) {
+	if src.PersesListVariable != nil {
+		return src.PersesListVariable, nil
+	}
+
+	if src.PersesTextVariable != nil {
+		return src.PersesTextVariable, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *PersesVariableTypes) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *PersesVariableTypes) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

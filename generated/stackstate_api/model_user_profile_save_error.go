@@ -111,6 +111,36 @@ func (src UserProfileSaveError) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src UserProfileSaveError) MarshalYAML() (interface{}, error) {
+	if src.UserNameMismatchError != nil {
+		return src.UserNameMismatchError, nil
+	}
+
+	if src.UserNotFoundError != nil {
+		return src.UserNotFoundError, nil
+	}
+
+	if src.UserNotLoggedInError != nil {
+		return src.UserNotLoggedInError, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *UserProfileSaveError) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *UserProfileSaveError) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

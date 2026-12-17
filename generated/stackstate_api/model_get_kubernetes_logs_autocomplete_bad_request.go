@@ -63,6 +63,28 @@ func (src GetKubernetesLogsAutocompleteBadRequest) MarshalJSON() ([]byte, error)
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src GetKubernetesLogsAutocompleteBadRequest) MarshalYAML() (interface{}, error) {
+	if src.GetKubernetesLogsAutocompleteInvalidTimeRange != nil {
+		return src.GetKubernetesLogsAutocompleteInvalidTimeRange, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *GetKubernetesLogsAutocompleteBadRequest) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *GetKubernetesLogsAutocompleteBadRequest) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

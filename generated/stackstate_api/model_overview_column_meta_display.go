@@ -255,6 +255,60 @@ func (src OverviewColumnMetaDisplay) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src OverviewColumnMetaDisplay) MarshalYAML() (interface{}, error) {
+	if src.ComponentLinkMetaDisplay != nil {
+		return src.ComponentLinkMetaDisplay, nil
+	}
+
+	if src.DurationMetaDisplay != nil {
+		return src.DurationMetaDisplay, nil
+	}
+
+	if src.HealthMetaDisplay != nil {
+		return src.HealthMetaDisplay, nil
+	}
+
+	if src.LinkMetaDisplay != nil {
+		return src.LinkMetaDisplay, nil
+	}
+
+	if src.MetricMetaDisplay != nil {
+		return src.MetricMetaDisplay, nil
+	}
+
+	if src.MutedMetaDisplay != nil {
+		return src.MutedMetaDisplay, nil
+	}
+
+	if src.NumericMetaDisplay != nil {
+		return src.NumericMetaDisplay, nil
+	}
+
+	if src.ReadyStatusMetaDisplay != nil {
+		return src.ReadyStatusMetaDisplay, nil
+	}
+
+	if src.TextMetaDisplay != nil {
+		return src.TextMetaDisplay, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *OverviewColumnMetaDisplay) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *OverviewColumnMetaDisplay) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

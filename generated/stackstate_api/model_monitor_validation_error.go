@@ -87,6 +87,32 @@ func (src MonitorValidationError) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src MonitorValidationError) MarshalYAML() (interface{}, error) {
+	if src.InvalidMonitorIdentifierError != nil {
+		return src.InvalidMonitorIdentifierError, nil
+	}
+
+	if src.MonitorInvalidIntervalError != nil {
+		return src.MonitorInvalidIntervalError, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *MonitorValidationError) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *MonitorValidationError) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

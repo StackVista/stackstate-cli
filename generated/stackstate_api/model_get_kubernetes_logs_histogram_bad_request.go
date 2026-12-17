@@ -87,6 +87,32 @@ func (src GetKubernetesLogsHistogramBadRequest) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
+// MarshalYAML marshals the set member, so that YAML has the same shape as JSON
+func (src GetKubernetesLogsHistogramBadRequest) MarshalYAML() (interface{}, error) {
+	if src.GetKubernetesLogsHistogramInvalidQuery != nil {
+		return src.GetKubernetesLogsHistogramInvalidQuery, nil
+	}
+
+	if src.GetKubernetesLogsHistogramInvalidTimeRange != nil {
+		return src.GetKubernetesLogsHistogramInvalidTimeRange, nil
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// UnmarshalYAML decodes through JSON, so that YAML selects the member the same way as JSON
+func (dst *GetKubernetesLogsHistogramBadRequest) UnmarshalYAML(unmarshal func(interface{}) error) error {
+	var raw interface{}
+	if err := unmarshal(&raw); err != nil {
+		return err
+	}
+	data, err := json.Marshal(raw)
+	if err != nil {
+		return err
+	}
+	return dst.UnmarshalJSON(data)
+}
+
 func (obj *GetKubernetesLogsHistogramBadRequest) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil

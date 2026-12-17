@@ -29,7 +29,6 @@ func setupStackPackUpgradeCmd(t *testing.T) (*di.MockDeps, *cobra.Command) {
 			Version: stackPackCurrentVersion,
 		},
 	}
-	cli.MockClient.ApiMocks.StackpackApi.UpgradeStackPackResponse.Result = successfulResponseResult
 	return &cli, cmd
 }
 
@@ -130,7 +129,6 @@ func TestStackpackUpgradeWithWaitTimeout(t *testing.T) {
 	}
 
 	cli.MockClient.ApiMocks.StackpackApi.StackPackListResponse.Result = []stackstate_api.FullStackPack{provisioningStackPack}
-	cli.MockClient.ApiMocks.StackpackApi.UpgradeStackPackResponse.Result = successfulResponseResult
 
 	_, err := di.ExecuteCommandWithContext(&cli.Deps, cmd, "upgrade", "--name", stackPackName,
 		"--unlocked-strategy", strategyFlag, "--wait", "--timeout", "50ms")

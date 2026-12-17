@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **{{classname}}Interface** | **interface { {{#discriminator}}{{propertyGetter}}() {{propertyType}}{{/discriminator}} }** | An interface that can hold any of the proper implementing types |
 {{/vendorExtensions.x-is-one-of-interface}}
 {{^vendorExtensions.x-is-one-of-interface}}
-{{#vars}}**{{name}}** | {{^required}}Pointer to {{/required}}{{#isContainer}}{{#isArray}}{{#items}}{{^isPrimitiveType}}{{^isFile}}[{{/isFile}}{{/isPrimitiveType}}**[]{{dataType}}**{{^isPrimitiveType}}{{^isFile}}]({{dataType}}.md){{/isFile}}{{/isPrimitiveType}}{{/items}}{{/isArray}}{{#isMap}}{{#items}}{{^isPrimitiveType}}{{^isFile}}[{{/isFile}}{{/isPrimitiveType}}**map[string]{{dataType}}**{{^isPrimitiveType}}{{^isFile}}]({{^baseType}}{{dataType}}{{/baseType}}{{baseType}}.md){{/isFile}}{{/isPrimitiveType}}{{/items}}{{/isMap}}{{/isContainer}}{{^isContainer}}{{^isPrimitiveType}}{{^isFile}}{{^isDateTime}}[{{/isDateTime}}{{/isFile}}{{/isPrimitiveType}}**{{dataType}}**{{^isPrimitiveType}}{{^isFile}}{{^isDateTime}}]({{^baseType}}{{dataType}}{{/baseType}}{{baseType}}.md){{/isDateTime}}{{/isFile}}{{/isPrimitiveType}}{{/isContainer}} | {{description}} | {{^required}}[optional] {{/required}}{{#isReadOnly}}[readonly] {{/isReadOnly}}{{#defaultValue}}[default to {{{.}}}]{{/defaultValue}}
+{{#vars}}**{{>field_name}}** | {{^required}}Pointer to {{/required}}{{#isContainer}}{{#isArray}}{{#items}}{{^isPrimitiveType}}{{^isFile}}[{{/isFile}}{{/isPrimitiveType}}**[]{{dataType}}**{{^isPrimitiveType}}{{^isFile}}]({{dataType}}.md){{/isFile}}{{/isPrimitiveType}}{{/items}}{{/isArray}}{{#isMap}}{{#items}}{{^isPrimitiveType}}{{^isFile}}[{{/isFile}}{{/isPrimitiveType}}**map[string]{{dataType}}**{{^isPrimitiveType}}{{^isFile}}]({{^baseType}}{{dataType}}{{/baseType}}{{baseType}}.md){{/isFile}}{{/isPrimitiveType}}{{/items}}{{/isMap}}{{/isContainer}}{{^isContainer}}{{^isPrimitiveType}}{{^isFile}}{{^isDateTime}}[{{/isDateTime}}{{/isFile}}{{/isPrimitiveType}}**{{dataType}}**{{^isPrimitiveType}}{{^isFile}}{{^isDateTime}}]({{^baseType}}{{dataType}}{{/baseType}}{{baseType}}.md){{/isDateTime}}{{/isFile}}{{/isPrimitiveType}}{{/isContainer}} | {{description}} | {{^required}}[optional] {{/required}}{{#isReadOnly}}[readonly] {{/isReadOnly}}{{#defaultValue}}[default to {{{.}}}]{{/defaultValue}}
 {{/vars}}
 {{/vendorExtensions.x-is-one-of-interface}}
 
@@ -34,44 +34,44 @@ This constructor will only assign default values to properties that have it defi
 but it doesn't guarantee that properties required by API are set
 
 {{#vars}}
-### Get{{name}}
+### Get{{>field_name}}
 
-`func (o *{{classname}}) Get{{name}}() {{vendorExtensions.x-go-base-type}}`
+`func (o *{{classname}}) Get{{>field_name}}() {{vendorExtensions.x-go-base-type}}`
 
-Get{{name}} returns the {{name}} field if non-nil, zero value otherwise.
+Get{{>field_name}} returns the {{>field_name}} field if non-nil, zero value otherwise.
 
-### Get{{name}}Ok
+### Get{{>field_name}}Ok
 
-`func (o *{{classname}}) Get{{name}}Ok() (*{{vendorExtensions.x-go-base-type}}, bool)`
+`func (o *{{classname}}) Get{{>field_name}}Ok() (*{{vendorExtensions.x-go-base-type}}, bool)`
 
-Get{{name}}Ok returns a tuple with the {{name}} field if it's non-nil, zero value otherwise
+Get{{>field_name}}Ok returns a tuple with the {{>field_name}} field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### Set{{name}}
+### Set{{>field_name}}
 
-`func (o *{{classname}}) Set{{name}}(v {{vendorExtensions.x-go-base-type}})`
+`func (o *{{classname}}) Set{{>field_name}}(v {{vendorExtensions.x-go-base-type}})`
 
-Set{{name}} sets {{name}} field to given value.
+Set{{>field_name}} sets {{>field_name}} field to given value.
 
 {{^required}}
-### Has{{name}}
+### Has{{>field_name}}
 
-`func (o *{{classname}}) Has{{name}}() bool`
+`func (o *{{classname}}) Has{{>field_name}}() bool`
 
-Has{{name}} returns a boolean if a field has been set.
+Has{{>field_name}} returns a boolean if a field has been set.
 {{/required}}
 
 {{#isNullable}}
-### Set{{name}}Nil
+### Set{{>field_name}}Nil
 
-`func (o *{{classname}}) Set{{name}}Nil(b bool)`
+`func (o *{{classname}}) Set{{>field_name}}Nil(b bool)`
 
- Set{{name}}Nil sets the value for {{name}} to be an explicit nil
+ Set{{>field_name}}Nil sets the value for {{>field_name}} to be an explicit nil
 
-### Unset{{name}}
-`func (o *{{classname}}) Unset{{name}}()`
+### Unset{{>field_name}}
+`func (o *{{classname}}) Unset{{>field_name}}()`
 
-Unset{{name}} ensures that no value is present for {{name}}, not even an explicit nil
+Unset{{>field_name}} ensures that no value is present for {{>field_name}}, not even an explicit nil
 {{/isNullable}}
 {{/vars}}
 {{#vendorExtensions.x-implements}}
@@ -88,7 +88,7 @@ Convenience method to wrap this instance of {{classname}} in {{{.}}}
 ## Enum
 
 {{#allowableValues}}{{#enumVars}}
-* `{{name}}` (value: `{{{value}}}`)
+* `{{>field_name}}` (value: `{{{value}}}`)
 {{/enumVars}}{{/allowableValues}}
 {{/isEnum}}
 

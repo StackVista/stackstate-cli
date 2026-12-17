@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **AdditionalIdentifiers** | Pointer to **[]string** |  | [optional] 
 **Version** | Pointer to **string** | An expression that must produce a string. It must be one of these formats:   - A plain string, for example &#x60;\&quot;this is a plain string\&quot;&#x60;   - A cel expression that must return a string, for example: &#x60;resource.attributes[&#39;service.namespace&#39;]&#x60; | [optional] 
 **Tags** | Pointer to [**[]OtelTagMapping**](OtelTagMapping.md) |  | [optional] 
+**Properties** | Pointer to [**[]OtelPropertyMapping**](OtelPropertyMapping.md) | Key/value pairs stored as component properties. Unlike tags, properties are not indexed and cannot be used to search for components. Use them for derived values that are read by presentations and monitors, such as metric-like counts, selectors or per-component settings.  | [optional] 
 **Configuration** | Pointer to **string** | An expression that can produce any type.  Variables use it to store any type of value. For example, to store a boolean in a variable named  &#x60;inTestNamespace&#x60; assign it the expression &#x60;resource.attributes[&#39;service.namespace&#39;] &#x3D;&#x3D; &#39;test&#39;&#x60;. The variable can now be used directly in the conditions like this: &#x60;vars.inTestNamespace&#x60;. | [optional] 
 **Status** | Pointer to **string** | An expression that can produce any type.  Variables use it to store any type of value. For example, to store a boolean in a variable named  &#x60;inTestNamespace&#x60; assign it the expression &#x60;resource.attributes[&#39;service.namespace&#39;] &#x3D;&#x3D; &#39;test&#39;&#x60;. The variable can now be used directly in the conditions like this: &#x60;vars.inTestNamespace&#x60;. | [optional] 
 
@@ -103,6 +104,31 @@ SetTags sets Tags field to given value.
 `func (o *OtelComponentMappingFieldMapping) HasTags() bool`
 
 HasTags returns a boolean if a field has been set.
+
+### GetProperties
+
+`func (o *OtelComponentMappingFieldMapping) GetProperties() []OtelPropertyMapping`
+
+GetProperties returns the Properties field if non-nil, zero value otherwise.
+
+### GetPropertiesOk
+
+`func (o *OtelComponentMappingFieldMapping) GetPropertiesOk() (*[]OtelPropertyMapping, bool)`
+
+GetPropertiesOk returns a tuple with the Properties field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProperties
+
+`func (o *OtelComponentMappingFieldMapping) SetProperties(v []OtelPropertyMapping)`
+
+SetProperties sets Properties field to given value.
+
+### HasProperties
+
+`func (o *OtelComponentMappingFieldMapping) HasProperties() bool`
+
+HasProperties returns a boolean if a field has been set.
 
 ### GetConfiguration
 
