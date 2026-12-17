@@ -19,14 +19,14 @@ import (
 type OtelQueryEvaluationTime struct {
 	Type string `json:"_type" yaml:"_type"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	At int32 `json:"at" yaml:"at"`
+	At int64 `json:"at" yaml:"at"`
 }
 
 // NewOtelQueryEvaluationTime instantiates a new OtelQueryEvaluationTime object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOtelQueryEvaluationTime(type_ string, at int32) *OtelQueryEvaluationTime {
+func NewOtelQueryEvaluationTime(type_ string, at int64) *OtelQueryEvaluationTime {
 	this := OtelQueryEvaluationTime{}
 	this.Type = type_
 	this.At = at
@@ -66,9 +66,9 @@ func (o *OtelQueryEvaluationTime) SetType(v string) {
 }
 
 // GetAt returns the At field value
-func (o *OtelQueryEvaluationTime) GetAt() int32 {
+func (o *OtelQueryEvaluationTime) GetAt() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -77,7 +77,7 @@ func (o *OtelQueryEvaluationTime) GetAt() int32 {
 
 // GetAtOk returns a tuple with the At field value
 // and a boolean to check if the value has been set.
-func (o *OtelQueryEvaluationTime) GetAtOk() (*int32, bool) {
+func (o *OtelQueryEvaluationTime) GetAtOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -85,7 +85,7 @@ func (o *OtelQueryEvaluationTime) GetAtOk() (*int32, bool) {
 }
 
 // SetAt sets field value
-func (o *OtelQueryEvaluationTime) SetAt(v int32) {
+func (o *OtelQueryEvaluationTime) SetAt(v int64) {
 	o.At = v
 }
 

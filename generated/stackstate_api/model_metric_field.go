@@ -24,7 +24,7 @@ type MetricField struct {
 	// The frontend can use the query to refresh the metrics (at interval). Allows to keep the current behaviour of making individual calls for each row.
 	Query         string  `json:"query" yaml:"query"`
 	Unit          *string `json:"unit,omitempty" yaml:"unit,omitempty"`
-	DecimalPlaces *int32  `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
+	DecimalPlaces *int64  `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
 }
 
 // NewMetricField instantiates a new MetricField object
@@ -209,9 +209,9 @@ func (o *MetricField) SetUnit(v string) {
 }
 
 // GetDecimalPlaces returns the DecimalPlaces field value if set, zero value otherwise.
-func (o *MetricField) GetDecimalPlaces() int32 {
+func (o *MetricField) GetDecimalPlaces() int64 {
 	if o == nil || o.DecimalPlaces == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DecimalPlaces
@@ -219,7 +219,7 @@ func (o *MetricField) GetDecimalPlaces() int32 {
 
 // GetDecimalPlacesOk returns a tuple with the DecimalPlaces field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MetricField) GetDecimalPlacesOk() (*int32, bool) {
+func (o *MetricField) GetDecimalPlacesOk() (*int64, bool) {
 	if o == nil || o.DecimalPlaces == nil {
 		return nil, false
 	}
@@ -235,8 +235,8 @@ func (o *MetricField) HasDecimalPlaces() bool {
 	return false
 }
 
-// SetDecimalPlaces gets a reference to the given int32 and assigns it to the DecimalPlaces field.
-func (o *MetricField) SetDecimalPlaces(v int32) {
+// SetDecimalPlaces gets a reference to the given int64 and assigns it to the DecimalPlaces field.
+func (o *MetricField) SetDecimalPlaces(v int64) {
 	o.DecimalPlaces = &v
 }
 

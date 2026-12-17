@@ -21,7 +21,7 @@ type MonitorPatch struct {
 	Identifier      *string             `json:"identifier,omitempty" yaml:"identifier,omitempty"`
 	Description     *string             `json:"description,omitempty" yaml:"description,omitempty"`
 	RemediationHint *string             `json:"remediationHint,omitempty" yaml:"remediationHint,omitempty"`
-	IntervalSeconds *int32              `json:"intervalSeconds,omitempty" yaml:"intervalSeconds,omitempty"`
+	IntervalSeconds *int64              `json:"intervalSeconds,omitempty" yaml:"intervalSeconds,omitempty"`
 	Tags            []string            `json:"tags,omitempty" yaml:"tags,omitempty"`
 	Status          *MonitorStatusValue `json:"status,omitempty" yaml:"status,omitempty"`
 }
@@ -172,9 +172,9 @@ func (o *MonitorPatch) SetRemediationHint(v string) {
 }
 
 // GetIntervalSeconds returns the IntervalSeconds field value if set, zero value otherwise.
-func (o *MonitorPatch) GetIntervalSeconds() int32 {
+func (o *MonitorPatch) GetIntervalSeconds() int64 {
 	if o == nil || o.IntervalSeconds == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.IntervalSeconds
@@ -182,7 +182,7 @@ func (o *MonitorPatch) GetIntervalSeconds() int32 {
 
 // GetIntervalSecondsOk returns a tuple with the IntervalSeconds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorPatch) GetIntervalSecondsOk() (*int32, bool) {
+func (o *MonitorPatch) GetIntervalSecondsOk() (*int64, bool) {
 	if o == nil || o.IntervalSeconds == nil {
 		return nil, false
 	}
@@ -198,8 +198,8 @@ func (o *MonitorPatch) HasIntervalSeconds() bool {
 	return false
 }
 
-// SetIntervalSeconds gets a reference to the given int32 and assigns it to the IntervalSeconds field.
-func (o *MonitorPatch) SetIntervalSeconds(v int32) {
+// SetIntervalSeconds gets a reference to the given int64 and assigns it to the IntervalSeconds field.
+func (o *MonitorPatch) SetIntervalSeconds(v int64) {
 	o.IntervalSeconds = &v
 }
 

@@ -22,14 +22,14 @@ type MonitorCheckStatusRelatedFailuresCheckStatus struct {
 	Name               string                                    `json:"name" yaml:"name"`
 	Component          MonitorCheckStatusComponent               `json:"component" yaml:"component"`
 	Topology           MonitorCheckStatusRelatedFailuresTopology `json:"topology" yaml:"topology"`
-	TriggeredTimestamp int32                                     `json:"triggeredTimestamp" yaml:"triggeredTimestamp"`
+	TriggeredTimestamp int64                                     `json:"triggeredTimestamp" yaml:"triggeredTimestamp"`
 }
 
 // NewMonitorCheckStatusRelatedFailuresCheckStatus instantiates a new MonitorCheckStatusRelatedFailuresCheckStatus object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorCheckStatusRelatedFailuresCheckStatus(identifier string, health HealthStateValue, name string, component MonitorCheckStatusComponent, topology MonitorCheckStatusRelatedFailuresTopology, triggeredTimestamp int32) *MonitorCheckStatusRelatedFailuresCheckStatus {
+func NewMonitorCheckStatusRelatedFailuresCheckStatus(identifier string, health HealthStateValue, name string, component MonitorCheckStatusComponent, topology MonitorCheckStatusRelatedFailuresTopology, triggeredTimestamp int64) *MonitorCheckStatusRelatedFailuresCheckStatus {
 	this := MonitorCheckStatusRelatedFailuresCheckStatus{}
 	this.Identifier = identifier
 	this.Health = health
@@ -169,9 +169,9 @@ func (o *MonitorCheckStatusRelatedFailuresCheckStatus) SetTopology(v MonitorChec
 }
 
 // GetTriggeredTimestamp returns the TriggeredTimestamp field value
-func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestamp() int32 {
+func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestamp() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -180,7 +180,7 @@ func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestamp() i
 
 // GetTriggeredTimestampOk returns a tuple with the TriggeredTimestamp field value
 // and a boolean to check if the value has been set.
-func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestampOk() (*int32, bool) {
+func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestampOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -188,7 +188,7 @@ func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestampOk()
 }
 
 // SetTriggeredTimestamp sets field value
-func (o *MonitorCheckStatusRelatedFailuresCheckStatus) SetTriggeredTimestamp(v int32) {
+func (o *MonitorCheckStatusRelatedFailuresCheckStatus) SetTriggeredTimestamp(v int64) {
 	o.TriggeredTimestamp = v
 }
 

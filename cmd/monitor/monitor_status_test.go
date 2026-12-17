@@ -11,7 +11,7 @@ import (
 )
 
 var (
-	count            = int32(3)
+	count            = int64(3)
 	lastRunTimestamp = int64(1663079675007)
 	monitor          = sts.Monitor{
 		Id:              211684343791306,
@@ -25,8 +25,8 @@ var (
 		Status:          sts.MONITORSTATUSVALUE_ENABLED,
 		RuntimeStatus:   sts.MONITORRUNTIMESTATUSVALUE_ERROR,
 	}
-	healthStateCount         int32 = 10
-	unmappedHealthStateCount int32 = 1
+	healthStateCount         int64 = 10
+	unmappedHealthStateCount int64 = 1
 	monitorError                   = sts.MonitorError{
 		Error: "Error",
 		Count: 11,
@@ -113,7 +113,7 @@ func TestMonitorStatusPrintsToTable(t *testing.T) {
 	expectedTableCall := []printer.TableData{
 		{
 			Header: []string{"message", "occurrence count"},
-			Data:   [][]interface{}{{"Error", int32(11)}},
+			Data:   [][]interface{}{{"Error", int64(11)}},
 		},
 		{
 			Header: []string{"metric", "value between now and 0 seconds ago", "value between 0 and 0 seconds ago",
@@ -142,7 +142,7 @@ func TestMonitorStatusWithHealthStatesCountsPrintsToTable(t *testing.T) {
 	expectedTableCall := []printer.TableData{
 		{
 			Header: []string{"message", "occurrence count"},
-			Data:   [][]interface{}{{"Error", int32(11)}},
+			Data:   [][]interface{}{{"Error", int64(11)}},
 		},
 		{
 			Header: []string{"HealthState", "count"},

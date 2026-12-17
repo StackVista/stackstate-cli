@@ -7,14 +7,14 @@ Name | Type | Description | Notes
 **Type** | **string** |  | 
 **Message** | **string** |  | 
 **ProblemId** | **int64** |  | 
-**RequestTimeMs** | **int32** |  | 
-**AvailableSinceMs** | **int32** |  | 
+**RequestTimeMs** | **int64** |  | 
+**AvailableSinceMs** | **int64** |  | 
 
 ## Methods
 
 ### NewGetCausingEventsNotFound
 
-`func NewGetCausingEventsNotFound(type_ string, message string, problemId int64, requestTimeMs int32, availableSinceMs int32, ) *GetCausingEventsNotFound`
+`func NewGetCausingEventsNotFound(type_ string, message string, problemId int64, requestTimeMs int64, availableSinceMs int64, ) *GetCausingEventsNotFound`
 
 NewGetCausingEventsNotFound instantiates a new GetCausingEventsNotFound object
 This constructor will assign default values to properties that have it defined,
@@ -91,40 +91,40 @@ SetProblemId sets ProblemId field to given value.
 
 ### GetRequestTimeMs
 
-`func (o *GetCausingEventsNotFound) GetRequestTimeMs() int32`
+`func (o *GetCausingEventsNotFound) GetRequestTimeMs() int64`
 
 GetRequestTimeMs returns the RequestTimeMs field if non-nil, zero value otherwise.
 
 ### GetRequestTimeMsOk
 
-`func (o *GetCausingEventsNotFound) GetRequestTimeMsOk() (*int32, bool)`
+`func (o *GetCausingEventsNotFound) GetRequestTimeMsOk() (*int64, bool)`
 
 GetRequestTimeMsOk returns a tuple with the RequestTimeMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRequestTimeMs
 
-`func (o *GetCausingEventsNotFound) SetRequestTimeMs(v int32)`
+`func (o *GetCausingEventsNotFound) SetRequestTimeMs(v int64)`
 
 SetRequestTimeMs sets RequestTimeMs field to given value.
 
 
 ### GetAvailableSinceMs
 
-`func (o *GetCausingEventsNotFound) GetAvailableSinceMs() int32`
+`func (o *GetCausingEventsNotFound) GetAvailableSinceMs() int64`
 
 GetAvailableSinceMs returns the AvailableSinceMs field if non-nil, zero value otherwise.
 
 ### GetAvailableSinceMsOk
 
-`func (o *GetCausingEventsNotFound) GetAvailableSinceMsOk() (*int32, bool)`
+`func (o *GetCausingEventsNotFound) GetAvailableSinceMsOk() (*int64, bool)`
 
 GetAvailableSinceMsOk returns a tuple with the AvailableSinceMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAvailableSinceMs
 
-`func (o *GetCausingEventsNotFound) SetAvailableSinceMs(v int32)`
+`func (o *GetCausingEventsNotFound) SetAvailableSinceMs(v int64)`
 
 SetAvailableSinceMs sets AvailableSinceMs field to given value.
 

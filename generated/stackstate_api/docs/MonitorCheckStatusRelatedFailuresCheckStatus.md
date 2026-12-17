@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Component** | [**MonitorCheckStatusComponent**](MonitorCheckStatusComponent.md) |  | 
 **Topology** | [**MonitorCheckStatusRelatedFailuresTopology**](MonitorCheckStatusRelatedFailuresTopology.md) |  | 
-**TriggeredTimestamp** | **int32** |  | 
+**TriggeredTimestamp** | **int64** |  | 
 
 ## Methods
 
 ### NewMonitorCheckStatusRelatedFailuresCheckStatus
 
-`func NewMonitorCheckStatusRelatedFailuresCheckStatus(identifier string, health HealthStateValue, name string, component MonitorCheckStatusComponent, topology MonitorCheckStatusRelatedFailuresTopology, triggeredTimestamp int32, ) *MonitorCheckStatusRelatedFailuresCheckStatus`
+`func NewMonitorCheckStatusRelatedFailuresCheckStatus(identifier string, health HealthStateValue, name string, component MonitorCheckStatusComponent, topology MonitorCheckStatusRelatedFailuresTopology, triggeredTimestamp int64, ) *MonitorCheckStatusRelatedFailuresCheckStatus`
 
 NewMonitorCheckStatusRelatedFailuresCheckStatus instantiates a new MonitorCheckStatusRelatedFailuresCheckStatus object
 This constructor will assign default values to properties that have it defined,
@@ -132,20 +132,20 @@ SetTopology sets Topology field to given value.
 
 ### GetTriggeredTimestamp
 
-`func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestamp() int32`
+`func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestamp() int64`
 
 GetTriggeredTimestamp returns the TriggeredTimestamp field if non-nil, zero value otherwise.
 
 ### GetTriggeredTimestampOk
 
-`func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestampOk() (*int32, bool)`
+`func (o *MonitorCheckStatusRelatedFailuresCheckStatus) GetTriggeredTimestampOk() (*int64, bool)`
 
 GetTriggeredTimestampOk returns a tuple with the TriggeredTimestamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTriggeredTimestamp
 
-`func (o *MonitorCheckStatusRelatedFailuresCheckStatus) SetTriggeredTimestamp(v int32)`
+`func (o *MonitorCheckStatusRelatedFailuresCheckStatus) SetTriggeredTimestamp(v int64)`
 
 SetTriggeredTimestamp sets TriggeredTimestamp field to given value.
 

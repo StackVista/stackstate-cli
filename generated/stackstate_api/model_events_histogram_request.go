@@ -17,21 +17,21 @@ import (
 
 // EventsHistogramRequest struct for EventsHistogramRequest
 type EventsHistogramRequest struct {
-	TopologyTimestamp          *int32          `json:"topologyTimestamp,omitempty" yaml:"topologyTimestamp,omitempty"`
-	StartTimestampMs           int32           `json:"startTimestampMs" yaml:"startTimestampMs"`
-	EndTimestampMs             int32           `json:"endTimestampMs" yaml:"endTimestampMs"`
+	TopologyTimestamp          *int64          `json:"topologyTimestamp,omitempty" yaml:"topologyTimestamp,omitempty"`
+	StartTimestampMs           int64           `json:"startTimestampMs" yaml:"startTimestampMs"`
+	EndTimestampMs             int64           `json:"endTimestampMs" yaml:"endTimestampMs"`
 	TopologyQuery              string          `json:"topologyQuery" yaml:"topologyQuery"`
 	IncludeConnectedComponents *bool           `json:"includeConnectedComponents,omitempty" yaml:"includeConnectedComponents,omitempty"`
 	EventTypes                 []string        `json:"eventTypes,omitempty" yaml:"eventTypes,omitempty"`
 	EventCategories            []EventCategory `json:"eventCategories,omitempty" yaml:"eventCategories,omitempty"`
-	HistogramBucketCount       int32           `json:"histogramBucketCount" yaml:"histogramBucketCount"`
+	HistogramBucketCount       int64           `json:"histogramBucketCount" yaml:"histogramBucketCount"`
 }
 
 // NewEventsHistogramRequest instantiates a new EventsHistogramRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEventsHistogramRequest(startTimestampMs int32, endTimestampMs int32, topologyQuery string, histogramBucketCount int32) *EventsHistogramRequest {
+func NewEventsHistogramRequest(startTimestampMs int64, endTimestampMs int64, topologyQuery string, histogramBucketCount int64) *EventsHistogramRequest {
 	this := EventsHistogramRequest{}
 	this.StartTimestampMs = startTimestampMs
 	this.EndTimestampMs = endTimestampMs
@@ -49,9 +49,9 @@ func NewEventsHistogramRequestWithDefaults() *EventsHistogramRequest {
 }
 
 // GetTopologyTimestamp returns the TopologyTimestamp field value if set, zero value otherwise.
-func (o *EventsHistogramRequest) GetTopologyTimestamp() int32 {
+func (o *EventsHistogramRequest) GetTopologyTimestamp() int64 {
 	if o == nil || o.TopologyTimestamp == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.TopologyTimestamp
@@ -59,7 +59,7 @@ func (o *EventsHistogramRequest) GetTopologyTimestamp() int32 {
 
 // GetTopologyTimestampOk returns a tuple with the TopologyTimestamp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EventsHistogramRequest) GetTopologyTimestampOk() (*int32, bool) {
+func (o *EventsHistogramRequest) GetTopologyTimestampOk() (*int64, bool) {
 	if o == nil || o.TopologyTimestamp == nil {
 		return nil, false
 	}
@@ -75,15 +75,15 @@ func (o *EventsHistogramRequest) HasTopologyTimestamp() bool {
 	return false
 }
 
-// SetTopologyTimestamp gets a reference to the given int32 and assigns it to the TopologyTimestamp field.
-func (o *EventsHistogramRequest) SetTopologyTimestamp(v int32) {
+// SetTopologyTimestamp gets a reference to the given int64 and assigns it to the TopologyTimestamp field.
+func (o *EventsHistogramRequest) SetTopologyTimestamp(v int64) {
 	o.TopologyTimestamp = &v
 }
 
 // GetStartTimestampMs returns the StartTimestampMs field value
-func (o *EventsHistogramRequest) GetStartTimestampMs() int32 {
+func (o *EventsHistogramRequest) GetStartTimestampMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -92,7 +92,7 @@ func (o *EventsHistogramRequest) GetStartTimestampMs() int32 {
 
 // GetStartTimestampMsOk returns a tuple with the StartTimestampMs field value
 // and a boolean to check if the value has been set.
-func (o *EventsHistogramRequest) GetStartTimestampMsOk() (*int32, bool) {
+func (o *EventsHistogramRequest) GetStartTimestampMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -100,14 +100,14 @@ func (o *EventsHistogramRequest) GetStartTimestampMsOk() (*int32, bool) {
 }
 
 // SetStartTimestampMs sets field value
-func (o *EventsHistogramRequest) SetStartTimestampMs(v int32) {
+func (o *EventsHistogramRequest) SetStartTimestampMs(v int64) {
 	o.StartTimestampMs = v
 }
 
 // GetEndTimestampMs returns the EndTimestampMs field value
-func (o *EventsHistogramRequest) GetEndTimestampMs() int32 {
+func (o *EventsHistogramRequest) GetEndTimestampMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -116,7 +116,7 @@ func (o *EventsHistogramRequest) GetEndTimestampMs() int32 {
 
 // GetEndTimestampMsOk returns a tuple with the EndTimestampMs field value
 // and a boolean to check if the value has been set.
-func (o *EventsHistogramRequest) GetEndTimestampMsOk() (*int32, bool) {
+func (o *EventsHistogramRequest) GetEndTimestampMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,7 +124,7 @@ func (o *EventsHistogramRequest) GetEndTimestampMsOk() (*int32, bool) {
 }
 
 // SetEndTimestampMs sets field value
-func (o *EventsHistogramRequest) SetEndTimestampMs(v int32) {
+func (o *EventsHistogramRequest) SetEndTimestampMs(v int64) {
 	o.EndTimestampMs = v
 }
 
@@ -249,9 +249,9 @@ func (o *EventsHistogramRequest) SetEventCategories(v []EventCategory) {
 }
 
 // GetHistogramBucketCount returns the HistogramBucketCount field value
-func (o *EventsHistogramRequest) GetHistogramBucketCount() int32 {
+func (o *EventsHistogramRequest) GetHistogramBucketCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -260,7 +260,7 @@ func (o *EventsHistogramRequest) GetHistogramBucketCount() int32 {
 
 // GetHistogramBucketCountOk returns a tuple with the HistogramBucketCount field value
 // and a boolean to check if the value has been set.
-func (o *EventsHistogramRequest) GetHistogramBucketCountOk() (*int32, bool) {
+func (o *EventsHistogramRequest) GetHistogramBucketCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -268,7 +268,7 @@ func (o *EventsHistogramRequest) GetHistogramBucketCountOk() (*int32, bool) {
 }
 
 // SetHistogramBucketCount sets field value
-func (o *EventsHistogramRequest) SetHistogramBucketCount(v int32) {
+func (o *EventsHistogramRequest) SetHistogramBucketCount(v int64) {
 	o.HistogramBucketCount = v
 }
 

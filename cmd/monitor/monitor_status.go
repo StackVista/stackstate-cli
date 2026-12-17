@@ -159,7 +159,7 @@ func PrintErrors(cli *di.Deps,
 }
 
 func PrintTopologyMatchResultUnmatched(cli *di.Deps,
-	unmappedElementsCount int32,
+	unmappedElementsCount int64,
 	unmatchedCheckStates []stackstate_api.UnmatchedCheckState,
 	monitorStatus *stackstate_api.MonitorStatus) {
 	cli.Printer.PrintLn("")

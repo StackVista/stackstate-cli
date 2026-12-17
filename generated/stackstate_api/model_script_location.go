@@ -17,15 +17,15 @@ import (
 
 // ScriptLocation struct for ScriptLocation
 type ScriptLocation struct {
-	Line   int32 `json:"line" yaml:"line"`
-	Column int32 `json:"column" yaml:"column"`
+	Line   int64 `json:"line" yaml:"line"`
+	Column int64 `json:"column" yaml:"column"`
 }
 
 // NewScriptLocation instantiates a new ScriptLocation object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScriptLocation(line int32, column int32) *ScriptLocation {
+func NewScriptLocation(line int64, column int64) *ScriptLocation {
 	this := ScriptLocation{}
 	this.Line = line
 	this.Column = column
@@ -41,9 +41,9 @@ func NewScriptLocationWithDefaults() *ScriptLocation {
 }
 
 // GetLine returns the Line field value
-func (o *ScriptLocation) GetLine() int32 {
+func (o *ScriptLocation) GetLine() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -52,7 +52,7 @@ func (o *ScriptLocation) GetLine() int32 {
 
 // GetLineOk returns a tuple with the Line field value
 // and a boolean to check if the value has been set.
-func (o *ScriptLocation) GetLineOk() (*int32, bool) {
+func (o *ScriptLocation) GetLineOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -60,14 +60,14 @@ func (o *ScriptLocation) GetLineOk() (*int32, bool) {
 }
 
 // SetLine sets field value
-func (o *ScriptLocation) SetLine(v int32) {
+func (o *ScriptLocation) SetLine(v int64) {
 	o.Line = v
 }
 
 // GetColumn returns the Column field value
-func (o *ScriptLocation) GetColumn() int32 {
+func (o *ScriptLocation) GetColumn() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -76,7 +76,7 @@ func (o *ScriptLocation) GetColumn() int32 {
 
 // GetColumnOk returns a tuple with the Column field value
 // and a boolean to check if the value has been set.
-func (o *ScriptLocation) GetColumnOk() (*int32, bool) {
+func (o *ScriptLocation) GetColumnOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,7 +84,7 @@ func (o *ScriptLocation) GetColumnOk() (*int32, bool) {
 }
 
 // SetColumn sets field value
-func (o *ScriptLocation) SetColumn(v int32) {
+func (o *ScriptLocation) SetColumn(v int64) {
 	o.Column = v
 }
 

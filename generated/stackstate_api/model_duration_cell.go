@@ -18,15 +18,15 @@ import (
 // DurationCell struct for DurationCell
 type DurationCell struct {
 	Type      string        `json:"_type" yaml:"_type"`
-	StartDate int32         `json:"startDate" yaml:"startDate"`
-	EndDate   NullableInt32 `json:"endDate,omitempty" yaml:"endDate,omitempty"`
+	StartDate int64         `json:"startDate" yaml:"startDate"`
+	EndDate   NullableInt64 `json:"endDate,omitempty" yaml:"endDate,omitempty"`
 }
 
 // NewDurationCell instantiates a new DurationCell object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDurationCell(type_ string, startDate int32) *DurationCell {
+func NewDurationCell(type_ string, startDate int64) *DurationCell {
 	this := DurationCell{}
 	this.Type = type_
 	this.StartDate = startDate
@@ -66,9 +66,9 @@ func (o *DurationCell) SetType(v string) {
 }
 
 // GetStartDate returns the StartDate field value
-func (o *DurationCell) GetStartDate() int32 {
+func (o *DurationCell) GetStartDate() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -77,7 +77,7 @@ func (o *DurationCell) GetStartDate() int32 {
 
 // GetStartDateOk returns a tuple with the StartDate field value
 // and a boolean to check if the value has been set.
-func (o *DurationCell) GetStartDateOk() (*int32, bool) {
+func (o *DurationCell) GetStartDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -85,14 +85,14 @@ func (o *DurationCell) GetStartDateOk() (*int32, bool) {
 }
 
 // SetStartDate sets field value
-func (o *DurationCell) SetStartDate(v int32) {
+func (o *DurationCell) SetStartDate(v int64) {
 	o.StartDate = v
 }
 
 // GetEndDate returns the EndDate field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *DurationCell) GetEndDate() int32 {
+func (o *DurationCell) GetEndDate() int64 {
 	if o == nil || o.EndDate.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.EndDate.Get()
@@ -101,7 +101,7 @@ func (o *DurationCell) GetEndDate() int32 {
 // GetEndDateOk returns a tuple with the EndDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *DurationCell) GetEndDateOk() (*int32, bool) {
+func (o *DurationCell) GetEndDateOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -117,8 +117,8 @@ func (o *DurationCell) HasEndDate() bool {
 	return false
 }
 
-// SetEndDate gets a reference to the given NullableInt32 and assigns it to the EndDate field.
-func (o *DurationCell) SetEndDate(v int32) {
+// SetEndDate gets a reference to the given NullableInt64 and assigns it to the EndDate field.
+func (o *DurationCell) SetEndDate(v int64) {
 	o.EndDate.Set(&v)
 }
 

@@ -19,14 +19,14 @@ import (
 type StreamListItem struct {
 	Urn              string `json:"urn" yaml:"urn"`
 	ConsistencyModel string `json:"consistencyModel" yaml:"consistencyModel"`
-	SubStreams       int32  `json:"subStreams" yaml:"subStreams"`
+	SubStreams       int64  `json:"subStreams" yaml:"subStreams"`
 }
 
 // NewStreamListItem instantiates a new StreamListItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStreamListItem(urn string, consistencyModel string, subStreams int32) *StreamListItem {
+func NewStreamListItem(urn string, consistencyModel string, subStreams int64) *StreamListItem {
 	this := StreamListItem{}
 	this.Urn = urn
 	this.ConsistencyModel = consistencyModel
@@ -91,9 +91,9 @@ func (o *StreamListItem) SetConsistencyModel(v string) {
 }
 
 // GetSubStreams returns the SubStreams field value
-func (o *StreamListItem) GetSubStreams() int32 {
+func (o *StreamListItem) GetSubStreams() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *StreamListItem) GetSubStreams() int32 {
 
 // GetSubStreamsOk returns a tuple with the SubStreams field value
 // and a boolean to check if the value has been set.
-func (o *StreamListItem) GetSubStreamsOk() (*int32, bool) {
+func (o *StreamListItem) GetSubStreamsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *StreamListItem) GetSubStreamsOk() (*int32, bool) {
 }
 
 // SetSubStreams sets field value
-func (o *StreamListItem) SetSubStreams(v int32) {
+func (o *StreamListItem) SetSubStreams(v int64) {
 	o.SubStreams = v
 }
 

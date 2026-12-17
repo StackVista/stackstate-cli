@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Traces** | [**[]TraceQueryMatch**](TraceQueryMatch.md) | List of traces matching the query | 
-**PageSize** | **int32** | Maximum number of the traces in the result. | 
-**Page** | **int32** | The requested page. | 
+**PageSize** | **int64** | Maximum number of the traces in the result. | 
+**Page** | **int64** | The requested page. | 
 **MatchesTotal** | **int64** | The total number of matching traces. | 
 
 ## Methods
 
 ### NewTraceQueryResponse
 
-`func NewTraceQueryResponse(traces []TraceQueryMatch, pageSize int32, page int32, matchesTotal int64, ) *TraceQueryResponse`
+`func NewTraceQueryResponse(traces []TraceQueryMatch, pageSize int64, page int64, matchesTotal int64, ) *TraceQueryResponse`
 
 NewTraceQueryResponse instantiates a new TraceQueryResponse object
 This constructor will assign default values to properties that have it defined,
@@ -50,40 +50,40 @@ SetTraces sets Traces field to given value.
 
 ### GetPageSize
 
-`func (o *TraceQueryResponse) GetPageSize() int32`
+`func (o *TraceQueryResponse) GetPageSize() int64`
 
 GetPageSize returns the PageSize field if non-nil, zero value otherwise.
 
 ### GetPageSizeOk
 
-`func (o *TraceQueryResponse) GetPageSizeOk() (*int32, bool)`
+`func (o *TraceQueryResponse) GetPageSizeOk() (*int64, bool)`
 
 GetPageSizeOk returns a tuple with the PageSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageSize
 
-`func (o *TraceQueryResponse) SetPageSize(v int32)`
+`func (o *TraceQueryResponse) SetPageSize(v int64)`
 
 SetPageSize sets PageSize field to given value.
 
 
 ### GetPage
 
-`func (o *TraceQueryResponse) GetPage() int32`
+`func (o *TraceQueryResponse) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *TraceQueryResponse) GetPageOk() (*int32, bool)`
+`func (o *TraceQueryResponse) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *TraceQueryResponse) SetPage(v int32)`
+`func (o *TraceQueryResponse) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 

@@ -56,6 +56,7 @@ docs/AgentRegistrations.md
 docs/AgentRegistrationsApi.md
 docs/ApiToken.md
 docs/ApiTokenApi.md
+docs/ApiTokenMetadata.md
 docs/ApplicationDomain.md
 docs/Argument.md
 docs/ArgumentBooleanVal.md
@@ -283,7 +284,6 @@ docs/MessageLevel.md
 docs/Messages.md
 docs/MetricApi.md
 docs/MetricBucketValue.md
-docs/MetricBucketValue1.md
 docs/MetricCell.md
 docs/MetricField.md
 docs/MetricFieldAllOf.md
@@ -750,6 +750,7 @@ model_agent_lease.go
 model_agent_registration.go
 model_agent_registrations.go
 model_api_token.go
+model_api_token_metadata.go
 model_application_domain.go
 model_argument.go
 model_argument_boolean_val.go
@@ -966,7 +967,6 @@ model_message.go
 model_message_level.go
 model_messages.go
 model_metric_bucket_value.go
-model_metric_bucket_value_1.go
 model_metric_cell.go
 model_metric_field.go
 model_metric_field_all_of.go

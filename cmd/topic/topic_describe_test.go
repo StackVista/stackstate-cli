@@ -181,7 +181,7 @@ func TestTopicDescribeDefaults(t *testing.T) {
 
 	calls = *cli.MockClient.ApiMocks.TopicApi.DescribeCalls
 	assert.Len(t, calls, 2)
-	assert.Equal(t, int32(23), *calls[1].Ppartition)
+	assert.Equal(t, int64(23), *calls[1].Ppartition)
 }
 
 type InvalidArgs struct {
@@ -221,7 +221,7 @@ func TestTopicDescribeMoreThanAvailable(t *testing.T) {
 	assert.Len(t, calls, 1)
 	assert.Equal(t, "test", calls[0].Ptopic)
 	assert.Nil(t, calls[0].Poffset)
-	assert.Equal(t, int32(10), *calls[0].Plimit)
+	assert.Equal(t, int64(10), *calls[0].Plimit)
 
 	expectedJson := []map[string]interface{}{
 		{

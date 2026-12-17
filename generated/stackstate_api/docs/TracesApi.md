@@ -179,9 +179,9 @@ import (
 )
 
 func main() {
-    start := int32(1707117737) // int32 | Filter spans by start time >= value
-    end := int32(1707121359) // int32 | Filter spans by start time < value
-    bucketsCount := int32(56) // int32 | The number of histogram buckets.
+    start := int64(1707117737) // int64 | Filter spans by start time >= value
+    end := int64(1707121359) // int64 | Filter spans by start time < value
+    bucketsCount := int64(56) // int64 | The number of histogram buckets.
     traceFilter := *openapiclient.NewTraceFilter(*openapiclient.NewSpanFilter()) // TraceFilter | Filter for traces
 
     configuration := openapiclient.NewConfiguration()
@@ -207,9 +207,9 @@ Other parameters are passed through a pointer to a apiQueryDurationRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **start** | **int32** | Filter spans by start time &gt;&#x3D; value | 
- **end** | **int32** | Filter spans by start time &lt; value | 
- **bucketsCount** | **int32** | The number of histogram buckets. | 
+ **start** | **int64** | Filter spans by start time &gt;&#x3D; value | 
+ **end** | **int64** | Filter spans by start time &lt; value | 
+ **bucketsCount** | **int64** | The number of histogram buckets. | 
  **traceFilter** | [**TraceFilter**](TraceFilter.md) | Filter for traces | 
 
 ### Return type
@@ -251,11 +251,11 @@ import (
 )
 
 func main() {
-    start := int32(1707117737) // int32 | Filter spans by start time >= value
-    end := int32(1707121359) // int32 | Filter spans by start time < value
+    start := int64(1707117737) // int64 | Filter spans by start time >= value
+    end := int64(1707121359) // int64 | Filter spans by start time < value
     traceQuery := *openapiclient.NewTraceQuery(*openapiclient.NewSpanFilter()) // TraceQuery | Query for traces
-    pageSize := int32(30) // int32 | Number of spans in 1 page (optional) (default to 20)
-    page := int32(4) // int32 | Get the specified page (with pageSize # of spans), defaults to page 0 (optional) (default to 0)
+    pageSize := int64(30) // int64 | Number of spans in 1 page (optional) (default to 20)
+    page := int64(4) // int64 | Get the specified page (with pageSize # of spans), defaults to page 0 (optional) (default to 0)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -280,11 +280,11 @@ Other parameters are passed through a pointer to a apiQueryTracesRequest struct 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **start** | **int32** | Filter spans by start time &gt;&#x3D; value | 
- **end** | **int32** | Filter spans by start time &lt; value | 
+ **start** | **int64** | Filter spans by start time &gt;&#x3D; value | 
+ **end** | **int64** | Filter spans by start time &lt; value | 
  **traceQuery** | [**TraceQuery**](TraceQuery.md) | Query for traces | 
- **pageSize** | **int32** | Number of spans in 1 page | [default to 20]
- **page** | **int32** | Get the specified page (with pageSize # of spans), defaults to page 0 | [default to 0]
+ **pageSize** | **int64** | Number of spans in 1 page | [default to 20]
+ **page** | **int64** | Get the specified page (with pageSize # of spans), defaults to page 0 | [default to 0]
 
 ### Return type
 

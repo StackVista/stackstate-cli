@@ -22,7 +22,7 @@ type PresentationSummaryMetric struct {
 	Order           *float64 `json:"order,omitempty" yaml:"order,omitempty"`
 	Query           *string  `json:"query,omitempty" yaml:"query,omitempty"`
 	Unit            *string  `json:"unit,omitempty" yaml:"unit,omitempty"`
-	DecimalPlaces   *int32   `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
+	DecimalPlaces   *int64   `json:"decimalPlaces,omitempty" yaml:"decimalPlaces,omitempty"`
 	MetricId        *string  `json:"metricId,omitempty" yaml:"metricId,omitempty"`
 }
 
@@ -197,9 +197,9 @@ func (o *PresentationSummaryMetric) SetUnit(v string) {
 }
 
 // GetDecimalPlaces returns the DecimalPlaces field value if set, zero value otherwise.
-func (o *PresentationSummaryMetric) GetDecimalPlaces() int32 {
+func (o *PresentationSummaryMetric) GetDecimalPlaces() int64 {
 	if o == nil || o.DecimalPlaces == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DecimalPlaces
@@ -207,7 +207,7 @@ func (o *PresentationSummaryMetric) GetDecimalPlaces() int32 {
 
 // GetDecimalPlacesOk returns a tuple with the DecimalPlaces field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PresentationSummaryMetric) GetDecimalPlacesOk() (*int32, bool) {
+func (o *PresentationSummaryMetric) GetDecimalPlacesOk() (*int64, bool) {
 	if o == nil || o.DecimalPlaces == nil {
 		return nil, false
 	}
@@ -223,8 +223,8 @@ func (o *PresentationSummaryMetric) HasDecimalPlaces() bool {
 	return false
 }
 
-// SetDecimalPlaces gets a reference to the given int32 and assigns it to the DecimalPlaces field.
-func (o *PresentationSummaryMetric) SetDecimalPlaces(v int32) {
+// SetDecimalPlaces gets a reference to the given int64 and assigns it to the DecimalPlaces field.
+func (o *PresentationSummaryMetric) SetDecimalPlaces(v int64) {
 	o.DecimalPlaces = &v
 }
 

@@ -75,11 +75,11 @@ type ApiGetMonitorCheckStatusRequest struct {
 	ctx          context.Context
 	ApiService   MonitorCheckStatusApi
 	identifier   string
-	topologyTime *int32
+	topologyTime *int64
 }
 
 // A timestamp at which resources will be queried. If not given the resources are queried at current time.
-func (r ApiGetMonitorCheckStatusRequest) TopologyTime(topologyTime int32) ApiGetMonitorCheckStatusRequest {
+func (r ApiGetMonitorCheckStatusRequest) TopologyTime(topologyTime int64) ApiGetMonitorCheckStatusRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -260,18 +260,18 @@ type ApiGetMonitorCheckStatusHealthHistoryRequest struct {
 	ctx        context.Context
 	ApiService MonitorCheckStatusApi
 	identifier string
-	startTime  *int32
-	endTime    *int32
+	startTime  *int64
+	endTime    *int64
 }
 
 // The start time of a time range to query resources.
-func (r ApiGetMonitorCheckStatusHealthHistoryRequest) StartTime(startTime int32) ApiGetMonitorCheckStatusHealthHistoryRequest {
+func (r ApiGetMonitorCheckStatusHealthHistoryRequest) StartTime(startTime int64) ApiGetMonitorCheckStatusHealthHistoryRequest {
 	r.startTime = &startTime
 	return r
 }
 
 // The end time of a time range to query resources. If not given the endTime is set to current time.
-func (r ApiGetMonitorCheckStatusHealthHistoryRequest) EndTime(endTime int32) ApiGetMonitorCheckStatusHealthHistoryRequest {
+func (r ApiGetMonitorCheckStatusHealthHistoryRequest) EndTime(endTime int64) ApiGetMonitorCheckStatusHealthHistoryRequest {
 	r.endTime = &endTime
 	return r
 }
@@ -446,11 +446,11 @@ type ApiGetMonitorCheckStatusRelatedFailuresRequest struct {
 	ctx          context.Context
 	ApiService   MonitorCheckStatusApi
 	identifier   string
-	topologyTime *int32
+	topologyTime *int64
 }
 
 // A timestamp at which resources will be queried. If not given the resources are queried at current time.
-func (r ApiGetMonitorCheckStatusRelatedFailuresRequest) TopologyTime(topologyTime int32) ApiGetMonitorCheckStatusRelatedFailuresRequest {
+func (r ApiGetMonitorCheckStatusRelatedFailuresRequest) TopologyTime(topologyTime int64) ApiGetMonitorCheckStatusRelatedFailuresRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -659,7 +659,7 @@ type GetMonitorCheckStatusMockResponse struct {
 
 type GetMonitorCheckStatusCall struct {
 	Pidentifier   string
-	PtopologyTime *int32
+	PtopologyTime *int64
 }
 
 func (mock MonitorCheckStatusApiMock) GetMonitorCheckStatus(ctx context.Context, identifier string) ApiGetMonitorCheckStatusRequest {
@@ -687,8 +687,8 @@ type GetMonitorCheckStatusHealthHistoryMockResponse struct {
 
 type GetMonitorCheckStatusHealthHistoryCall struct {
 	Pidentifier string
-	PstartTime  *int32
-	PendTime    *int32
+	PstartTime  *int64
+	PendTime    *int64
 }
 
 func (mock MonitorCheckStatusApiMock) GetMonitorCheckStatusHealthHistory(ctx context.Context, identifier string) ApiGetMonitorCheckStatusHealthHistoryRequest {
@@ -717,7 +717,7 @@ type GetMonitorCheckStatusRelatedFailuresMockResponse struct {
 
 type GetMonitorCheckStatusRelatedFailuresCall struct {
 	Pidentifier   string
-	PtopologyTime *int32
+	PtopologyTime *int64
 }
 
 func (mock MonitorCheckStatusApiMock) GetMonitorCheckStatusRelatedFailures(ctx context.Context, identifier string) ApiGetMonitorCheckStatusRelatedFailuresRequest {

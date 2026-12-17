@@ -24,7 +24,7 @@ type Monitor struct {
 	FunctionId          int64                     `json:"functionId" yaml:"functionId"`
 	Arguments           []map[string]interface{}  `json:"arguments" yaml:"arguments"`
 	RemediationHint     *string                   `json:"remediationHint,omitempty" yaml:"remediationHint,omitempty"`
-	IntervalSeconds     int32                     `json:"intervalSeconds" yaml:"intervalSeconds"`
+	IntervalSeconds     int64                     `json:"intervalSeconds" yaml:"intervalSeconds"`
 	Tags                []string                  `json:"tags" yaml:"tags"`
 	Source              string                    `json:"source" yaml:"source"`
 	SourceDetails       *string                   `json:"sourceDetails,omitempty" yaml:"sourceDetails,omitempty"`
@@ -40,7 +40,7 @@ type Monitor struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitor(id int64, name string, functionId int64, arguments []map[string]interface{}, intervalSeconds int32, tags []string, source string, canEdit bool, canClone bool, status MonitorStatusValue, runtimeStatus MonitorRuntimeStatusValue, lastUpdateTimestamp int64) *Monitor {
+func NewMonitor(id int64, name string, functionId int64, arguments []map[string]interface{}, intervalSeconds int64, tags []string, source string, canEdit bool, canClone bool, status MonitorStatusValue, runtimeStatus MonitorRuntimeStatusValue, lastUpdateTimestamp int64) *Monitor {
 	this := Monitor{}
 	this.Id = id
 	this.Name = name
@@ -258,9 +258,9 @@ func (o *Monitor) SetRemediationHint(v string) {
 }
 
 // GetIntervalSeconds returns the IntervalSeconds field value
-func (o *Monitor) GetIntervalSeconds() int32 {
+func (o *Monitor) GetIntervalSeconds() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -269,7 +269,7 @@ func (o *Monitor) GetIntervalSeconds() int32 {
 
 // GetIntervalSecondsOk returns a tuple with the IntervalSeconds field value
 // and a boolean to check if the value has been set.
-func (o *Monitor) GetIntervalSecondsOk() (*int32, bool) {
+func (o *Monitor) GetIntervalSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -277,7 +277,7 @@ func (o *Monitor) GetIntervalSecondsOk() (*int32, bool) {
 }
 
 // SetIntervalSeconds sets field value
-func (o *Monitor) SetIntervalSeconds(v int32) {
+func (o *Monitor) SetIntervalSeconds(v int64) {
 	o.IntervalSeconds = v
 }
 

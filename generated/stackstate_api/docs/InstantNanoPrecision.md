@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Timestamp** | **int32** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
-**OffsetNanos** | **int32** | Offset in nanoseconds (relative to the timestamp). Especially useful when comparing start and/or end times of spans, for example when rendering a trace chart. | 
+**Timestamp** | **int64** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | 
+**OffsetNanos** | **int64** | Offset in nanoseconds (relative to the timestamp). Especially useful when comparing start and/or end times of spans, for example when rendering a trace chart. | 
 
 ## Methods
 
 ### NewInstantNanoPrecision
 
-`func NewInstantNanoPrecision(timestamp int32, offsetNanos int32, ) *InstantNanoPrecision`
+`func NewInstantNanoPrecision(timestamp int64, offsetNanos int64, ) *InstantNanoPrecision`
 
 NewInstantNanoPrecision instantiates a new InstantNanoPrecision object
 This constructor will assign default values to properties that have it defined,
@@ -28,40 +28,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetTimestamp
 
-`func (o *InstantNanoPrecision) GetTimestamp() int32`
+`func (o *InstantNanoPrecision) GetTimestamp() int64`
 
 GetTimestamp returns the Timestamp field if non-nil, zero value otherwise.
 
 ### GetTimestampOk
 
-`func (o *InstantNanoPrecision) GetTimestampOk() (*int32, bool)`
+`func (o *InstantNanoPrecision) GetTimestampOk() (*int64, bool)`
 
 GetTimestampOk returns a tuple with the Timestamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimestamp
 
-`func (o *InstantNanoPrecision) SetTimestamp(v int32)`
+`func (o *InstantNanoPrecision) SetTimestamp(v int64)`
 
 SetTimestamp sets Timestamp field to given value.
 
 
 ### GetOffsetNanos
 
-`func (o *InstantNanoPrecision) GetOffsetNanos() int32`
+`func (o *InstantNanoPrecision) GetOffsetNanos() int64`
 
 GetOffsetNanos returns the OffsetNanos field if non-nil, zero value otherwise.
 
 ### GetOffsetNanosOk
 
-`func (o *InstantNanoPrecision) GetOffsetNanosOk() (*int32, bool)`
+`func (o *InstantNanoPrecision) GetOffsetNanosOk() (*int64, bool)`
 
 GetOffsetNanosOk returns a tuple with the OffsetNanos field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOffsetNanos
 
-`func (o *InstantNanoPrecision) SetOffsetNanos(v int32)`
+`func (o *InstantNanoPrecision) SetOffsetNanos(v int64)`
 
 SetOffsetNanos sets OffsetNanos field to given value.
 

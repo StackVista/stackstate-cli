@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **Display** | [**OverviewColumnMetaDisplay**](OverviewColumnMetaDisplay.md) |  | 
 **Sortable** | **bool** |  | 
 **Searchable** | **bool** |  | 
-**Order** | **int32** |  | 
+**Order** | **int64** |  | 
 
 ## Methods
 
 ### NewOverviewColumnMeta
 
-`func NewOverviewColumnMeta(columnId string, title string, display OverviewColumnMetaDisplay, sortable bool, searchable bool, order int32, ) *OverviewColumnMeta`
+`func NewOverviewColumnMeta(columnId string, title string, display OverviewColumnMetaDisplay, sortable bool, searchable bool, order int64, ) *OverviewColumnMeta`
 
 NewOverviewColumnMeta instantiates a new OverviewColumnMeta object
 This constructor will assign default values to properties that have it defined,
@@ -132,20 +132,20 @@ SetSearchable sets Searchable field to given value.
 
 ### GetOrder
 
-`func (o *OverviewColumnMeta) GetOrder() int32`
+`func (o *OverviewColumnMeta) GetOrder() int64`
 
 GetOrder returns the Order field if non-nil, zero value otherwise.
 
 ### GetOrderOk
 
-`func (o *OverviewColumnMeta) GetOrderOk() (*int32, bool)`
+`func (o *OverviewColumnMeta) GetOrderOk() (*int64, bool)`
 
 GetOrderOk returns a tuple with the Order field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOrder
 
-`func (o *OverviewColumnMeta) SetOrder(v int32)`
+`func (o *OverviewColumnMeta) SetOrder(v int64)`
 
 SetOrder sets Order field to given value.
 

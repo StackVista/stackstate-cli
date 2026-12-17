@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Distance** | **int32** |  | 
+**Distance** | **int64** |  | 
 **Relation** | **string** |  | 
 
 ## Methods
 
 ### NewMonitorCheckStatusRelatedFailuresTopology
 
-`func NewMonitorCheckStatusRelatedFailuresTopology(distance int32, relation string, ) *MonitorCheckStatusRelatedFailuresTopology`
+`func NewMonitorCheckStatusRelatedFailuresTopology(distance int64, relation string, ) *MonitorCheckStatusRelatedFailuresTopology`
 
 NewMonitorCheckStatusRelatedFailuresTopology instantiates a new MonitorCheckStatusRelatedFailuresTopology object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDistance
 
-`func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistance() int32`
+`func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistance() int64`
 
 GetDistance returns the Distance field if non-nil, zero value otherwise.
 
 ### GetDistanceOk
 
-`func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistanceOk() (*int32, bool)`
+`func (o *MonitorCheckStatusRelatedFailuresTopology) GetDistanceOk() (*int64, bool)`
 
 GetDistanceOk returns a tuple with the Distance field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDistance
 
-`func (o *MonitorCheckStatusRelatedFailuresTopology) SetDistance(v int32)`
+`func (o *MonitorCheckStatusRelatedFailuresTopology) SetDistance(v int64)`
 
 SetDistance sets Distance field to given value.
 

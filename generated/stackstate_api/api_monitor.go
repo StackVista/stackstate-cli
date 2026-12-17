@@ -725,7 +725,7 @@ type ApiGetMonitorCheckStatesRequest struct {
 	ApiService     MonitorApi
 	monitorIdOrUrn string
 	healthState    *HealthStateValue
-	limit          *int32
+	limit          *int64
 	timestamp      *int64
 }
 
@@ -735,7 +735,7 @@ func (r ApiGetMonitorCheckStatesRequest) HealthState(healthState HealthStateValu
 	return r
 }
 
-func (r ApiGetMonitorCheckStatesRequest) Limit(limit int32) ApiGetMonitorCheckStatesRequest {
+func (r ApiGetMonitorCheckStatesRequest) Limit(limit int64) ApiGetMonitorCheckStatesRequest {
 	r.limit = &limit
 	return r
 }
@@ -1811,7 +1811,7 @@ type ApiPreviewMonitorCheckStatesRequest struct {
 	monitorIdOrUrn string
 	monitorPreview *MonitorPreview
 	healthState    *HealthStateValue
-	limit          *int32
+	limit          *int64
 }
 
 // Monitor overrides in order to run a preview
@@ -1826,7 +1826,7 @@ func (r ApiPreviewMonitorCheckStatesRequest) HealthState(healthState HealthState
 	return r
 }
 
-func (r ApiPreviewMonitorCheckStatesRequest) Limit(limit int32) ApiPreviewMonitorCheckStatesRequest {
+func (r ApiPreviewMonitorCheckStatesRequest) Limit(limit int64) ApiPreviewMonitorCheckStatesRequest {
 	r.limit = &limit
 	return r
 }
@@ -2564,7 +2564,7 @@ type ApiTestMonitorFunctionCheckStatesRequest struct {
 	monitorFunctionIdOrUrn string
 	monitorFunctionTest    *MonitorFunctionTest
 	healthState            *HealthStateValue
-	limit                  *int32
+	limit                  *int64
 }
 
 // Monitor function arguments to test
@@ -2579,7 +2579,7 @@ func (r ApiTestMonitorFunctionCheckStatesRequest) HealthState(healthState Health
 	return r
 }
 
-func (r ApiTestMonitorFunctionCheckStatesRequest) Limit(limit int32) ApiTestMonitorFunctionCheckStatesRequest {
+func (r ApiTestMonitorFunctionCheckStatesRequest) Limit(limit int64) ApiTestMonitorFunctionCheckStatesRequest {
 	r.limit = &limit
 	return r
 }
@@ -2914,7 +2914,7 @@ type GetMonitorCheckStatesMockResponse struct {
 type GetMonitorCheckStatesCall struct {
 	PmonitorIdOrUrn string
 	PhealthState    *HealthStateValue
-	Plimit          *int32
+	Plimit          *int64
 	Ptimestamp      *int64
 }
 
@@ -3078,7 +3078,7 @@ type PreviewMonitorCheckStatesCall struct {
 	PmonitorIdOrUrn string
 	PmonitorPreview *MonitorPreview
 	PhealthState    *HealthStateValue
-	Plimit          *int32
+	Plimit          *int64
 }
 
 func (mock MonitorApiMock) PreviewMonitorCheckStates(ctx context.Context, monitorIdOrUrn string) ApiPreviewMonitorCheckStatesRequest {
@@ -3193,7 +3193,7 @@ type TestMonitorFunctionCheckStatesCall struct {
 	PmonitorFunctionIdOrUrn string
 	PmonitorFunctionTest    *MonitorFunctionTest
 	PhealthState            *HealthStateValue
-	Plimit                  *int32
+	Plimit                  *int64
 }
 
 func (mock MonitorApiMock) TestMonitorFunctionCheckStates(ctx context.Context, monitorFunctionIdOrUrn string) ApiTestMonitorFunctionCheckStatesRequest {

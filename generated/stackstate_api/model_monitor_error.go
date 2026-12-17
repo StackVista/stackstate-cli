@@ -18,7 +18,7 @@ import (
 // MonitorError struct for MonitorError
 type MonitorError struct {
 	Error string       `json:"error" yaml:"error"`
-	Count int32        `json:"count" yaml:"count"`
+	Count int64        `json:"count" yaml:"count"`
 	Level MessageLevel `json:"level" yaml:"level"`
 }
 
@@ -26,7 +26,7 @@ type MonitorError struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorError(error_ string, count int32, level MessageLevel) *MonitorError {
+func NewMonitorError(error_ string, count int64, level MessageLevel) *MonitorError {
 	this := MonitorError{}
 	this.Error = error_
 	this.Count = count
@@ -67,9 +67,9 @@ func (o *MonitorError) SetError(v string) {
 }
 
 // GetCount returns the Count field value
-func (o *MonitorError) GetCount() int32 {
+func (o *MonitorError) GetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -78,7 +78,7 @@ func (o *MonitorError) GetCount() int32 {
 
 // GetCountOk returns a tuple with the Count field value
 // and a boolean to check if the value has been set.
-func (o *MonitorError) GetCountOk() (*int32, bool) {
+func (o *MonitorError) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -86,7 +86,7 @@ func (o *MonitorError) GetCountOk() (*int32, bool) {
 }
 
 // SetCount sets field value
-func (o *MonitorError) SetCount(v int32) {
+func (o *MonitorError) SetCount(v int64) {
 	o.Count = v
 }
 

@@ -22,14 +22,14 @@ type OverviewColumnMeta struct {
 	Display    OverviewColumnMetaDisplay `json:"display" yaml:"display"`
 	Sortable   bool                      `json:"sortable" yaml:"sortable"`
 	Searchable bool                      `json:"searchable" yaml:"searchable"`
-	Order      int32                     `json:"order" yaml:"order"`
+	Order      int64                     `json:"order" yaml:"order"`
 }
 
 // NewOverviewColumnMeta instantiates a new OverviewColumnMeta object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOverviewColumnMeta(columnId string, title string, display OverviewColumnMetaDisplay, sortable bool, searchable bool, order int32) *OverviewColumnMeta {
+func NewOverviewColumnMeta(columnId string, title string, display OverviewColumnMetaDisplay, sortable bool, searchable bool, order int64) *OverviewColumnMeta {
 	this := OverviewColumnMeta{}
 	this.ColumnId = columnId
 	this.Title = title
@@ -169,9 +169,9 @@ func (o *OverviewColumnMeta) SetSearchable(v bool) {
 }
 
 // GetOrder returns the Order field value
-func (o *OverviewColumnMeta) GetOrder() int32 {
+func (o *OverviewColumnMeta) GetOrder() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -180,7 +180,7 @@ func (o *OverviewColumnMeta) GetOrder() int32 {
 
 // GetOrderOk returns a tuple with the Order field value
 // and a boolean to check if the value has been set.
-func (o *OverviewColumnMeta) GetOrderOk() (*int32, bool) {
+func (o *OverviewColumnMeta) GetOrderOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -188,7 +188,7 @@ func (o *OverviewColumnMeta) GetOrderOk() (*int32, bool) {
 }
 
 // SetOrder sets field value
-func (o *OverviewColumnMeta) SetOrder(v int32) {
+func (o *OverviewColumnMeta) SetOrder(v int64) {
 	o.Order = v
 }
 

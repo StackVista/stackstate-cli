@@ -8,13 +8,13 @@ Name | Type | Description | Notes
 **LanguageVersion** | Pointer to **string** | The query language version. If omitted, version 1 is used. | [optional] [default to "1"]
 **Input** | [**OtelQueryInput**](OtelQueryInput.md) |  | 
 **Target** | [**OtelSampleTarget**](OtelSampleTarget.md) |  | 
-**MaxRecords** | **int32** | Maximum requested records; server count and byte limits also apply. | 
+**MaxRecords** | **int64** | Maximum requested records; server count and byte limits also apply. | 
 
 ## Methods
 
 ### NewOtelSamplesRequest
 
-`func NewOtelSamplesRequest(query string, input OtelQueryInput, target OtelSampleTarget, maxRecords int32, ) *OtelSamplesRequest`
+`func NewOtelSamplesRequest(query string, input OtelQueryInput, target OtelSampleTarget, maxRecords int64, ) *OtelSamplesRequest`
 
 NewOtelSamplesRequest instantiates a new OtelSamplesRequest object
 This constructor will assign default values to properties that have it defined,
@@ -116,20 +116,20 @@ SetTarget sets Target field to given value.
 
 ### GetMaxRecords
 
-`func (o *OtelSamplesRequest) GetMaxRecords() int32`
+`func (o *OtelSamplesRequest) GetMaxRecords() int64`
 
 GetMaxRecords returns the MaxRecords field if non-nil, zero value otherwise.
 
 ### GetMaxRecordsOk
 
-`func (o *OtelSamplesRequest) GetMaxRecordsOk() (*int32, bool)`
+`func (o *OtelSamplesRequest) GetMaxRecordsOk() (*int64, bool)`
 
 GetMaxRecordsOk returns a tuple with the MaxRecords field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxRecords
 
-`func (o *OtelSamplesRequest) SetMaxRecords(v int32)`
+`func (o *OtelSamplesRequest) SetMaxRecords(v int64)`
 
 SetMaxRecords sets MaxRecords field to given value.
 

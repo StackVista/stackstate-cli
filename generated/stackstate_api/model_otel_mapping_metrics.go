@@ -17,15 +17,15 @@ import (
 
 // OtelMappingMetrics struct for OtelMappingMetrics
 type OtelMappingMetrics struct {
-	BucketSizeSeconds int32                `json:"bucketSizeSeconds" yaml:"bucketSizeSeconds"`
-	LatencySeconds    []MetricBucketValue1 `json:"latencySeconds,omitempty" yaml:"latencySeconds,omitempty"`
+	BucketSizeSeconds int64               `json:"bucketSizeSeconds" yaml:"bucketSizeSeconds"`
+	LatencySeconds    []MetricBucketValue `json:"latencySeconds,omitempty" yaml:"latencySeconds,omitempty"`
 }
 
 // NewOtelMappingMetrics instantiates a new OtelMappingMetrics object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOtelMappingMetrics(bucketSizeSeconds int32) *OtelMappingMetrics {
+func NewOtelMappingMetrics(bucketSizeSeconds int64) *OtelMappingMetrics {
 	this := OtelMappingMetrics{}
 	this.BucketSizeSeconds = bucketSizeSeconds
 	return &this
@@ -40,9 +40,9 @@ func NewOtelMappingMetricsWithDefaults() *OtelMappingMetrics {
 }
 
 // GetBucketSizeSeconds returns the BucketSizeSeconds field value
-func (o *OtelMappingMetrics) GetBucketSizeSeconds() int32 {
+func (o *OtelMappingMetrics) GetBucketSizeSeconds() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -51,7 +51,7 @@ func (o *OtelMappingMetrics) GetBucketSizeSeconds() int32 {
 
 // GetBucketSizeSecondsOk returns a tuple with the BucketSizeSeconds field value
 // and a boolean to check if the value has been set.
-func (o *OtelMappingMetrics) GetBucketSizeSecondsOk() (*int32, bool) {
+func (o *OtelMappingMetrics) GetBucketSizeSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -59,14 +59,14 @@ func (o *OtelMappingMetrics) GetBucketSizeSecondsOk() (*int32, bool) {
 }
 
 // SetBucketSizeSeconds sets field value
-func (o *OtelMappingMetrics) SetBucketSizeSeconds(v int32) {
+func (o *OtelMappingMetrics) SetBucketSizeSeconds(v int64) {
 	o.BucketSizeSeconds = v
 }
 
 // GetLatencySeconds returns the LatencySeconds field value if set, zero value otherwise.
-func (o *OtelMappingMetrics) GetLatencySeconds() []MetricBucketValue1 {
+func (o *OtelMappingMetrics) GetLatencySeconds() []MetricBucketValue {
 	if o == nil || o.LatencySeconds == nil {
-		var ret []MetricBucketValue1
+		var ret []MetricBucketValue
 		return ret
 	}
 	return o.LatencySeconds
@@ -74,7 +74,7 @@ func (o *OtelMappingMetrics) GetLatencySeconds() []MetricBucketValue1 {
 
 // GetLatencySecondsOk returns a tuple with the LatencySeconds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OtelMappingMetrics) GetLatencySecondsOk() ([]MetricBucketValue1, bool) {
+func (o *OtelMappingMetrics) GetLatencySecondsOk() ([]MetricBucketValue, bool) {
 	if o == nil || o.LatencySeconds == nil {
 		return nil, false
 	}
@@ -90,8 +90,8 @@ func (o *OtelMappingMetrics) HasLatencySeconds() bool {
 	return false
 }
 
-// SetLatencySeconds gets a reference to the given []MetricBucketValue1 and assigns it to the LatencySeconds field.
-func (o *OtelMappingMetrics) SetLatencySeconds(v []MetricBucketValue1) {
+// SetLatencySeconds gets a reference to the given []MetricBucketValue and assigns it to the LatencySeconds field.
+func (o *OtelMappingMetrics) SetLatencySeconds(v []MetricBucketValue) {
 	o.LatencySeconds = v
 }
 

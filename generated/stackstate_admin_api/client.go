@@ -1,9 +1,9 @@
 /*
 StackState Admin API
 
-StackState's Admin API specification
+**Internal API: not supported and subject to change without notice.** The SUSE Observability UI and CLI use this API; it is not a contract for integrations. Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html) are supported.  StackState's Admin API specification.
 
-API version: 0.0.1
+API version: 0.0.1-internal
 Contact: info@stackstate.com
 */
 
@@ -42,7 +42,7 @@ var (
 	xmlCheck  = regexp.MustCompile(`(?i:(?:application|text)/xml)`)
 )
 
-// APIClient manages communication with the StackState Admin API API v0.0.1
+// APIClient manages communication with the StackState Admin API API v0.0.1-internal
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration

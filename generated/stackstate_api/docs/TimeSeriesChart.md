@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Unit** | Pointer to **string** |  | [optional] 
-**Decimals** | Pointer to **int32** |  | [optional] 
+**Decimals** | Pointer to **int64** |  | [optional] 
 **Min** | Pointer to **float64** |  | [optional] 
 **Max** | Pointer to **float64** |  | [optional] 
 **ConnectNulls** | Pointer to **bool** |  | [optional] 
@@ -78,20 +78,20 @@ HasUnit returns a boolean if a field has been set.
 
 ### GetDecimals
 
-`func (o *TimeSeriesChart) GetDecimals() int32`
+`func (o *TimeSeriesChart) GetDecimals() int64`
 
 GetDecimals returns the Decimals field if non-nil, zero value otherwise.
 
 ### GetDecimalsOk
 
-`func (o *TimeSeriesChart) GetDecimalsOk() (*int32, bool)`
+`func (o *TimeSeriesChart) GetDecimalsOk() (*int64, bool)`
 
 GetDecimalsOk returns a tuple with the Decimals field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimals
 
-`func (o *TimeSeriesChart) SetDecimals(v int32)`
+`func (o *TimeSeriesChart) SetDecimals(v int64)`
 
 SetDecimals sets Decimals field to given value.
 

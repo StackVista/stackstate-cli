@@ -21,7 +21,8 @@ type ApiToken struct {
 	LastUpdateTimestamp *int64  `json:"lastUpdateTimestamp,omitempty" yaml:"lastUpdateTimestamp,omitempty"`
 	Name                string  `json:"name" yaml:"name"`
 	Description         *string `json:"description,omitempty" yaml:"description,omitempty"`
-	Token               string  `json:"token" yaml:"token"`
+	// The token value. Returned only on generation.
+	Token string `json:"token" yaml:"token"`
 }
 
 // NewApiToken instantiates a new ApiToken object

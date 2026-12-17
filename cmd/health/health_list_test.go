@@ -36,7 +36,7 @@ func TestHealthListPrintToTable(t *testing.T) {
 	expectedTableCall := []printer.TableData{
 		{
 			Header:              []string{"Stream urn", "Stream consistency model", "Sub stream count"},
-			Data:                [][]interface{}{{"urn:health:self_monitoring:self_monitoring_scraper", "REPEAT_SNAPSHOTS", int32(1)}},
+			Data:                [][]interface{}{{"urn:health:self_monitoring:self_monitoring_scraper", "REPEAT_SNAPSHOTS", int64(1)}},
 			MissingTableDataMsg: printer.NotFoundMsg{Types: "health stream"},
 		},
 	}
@@ -52,7 +52,7 @@ func TestHealthListPrintToJson(t *testing.T) {
 			"streams": []map[string]interface{}{{
 				"stream_urn":               "urn:health:self_monitoring:self_monitoring_scraper",
 				"stream_consistency_model": "REPEAT_SNAPSHOTS",
-				"sub_stream_count":         int32(1),
+				"sub_stream_count":         int64(1),
 			}},
 		}},
 		*cli.MockPrinter.PrintJsonCalls,
@@ -66,7 +66,7 @@ func TestHealthListUrnPrintToTable(t *testing.T) {
 	expectedTableCall := []printer.TableData{
 		{
 			Header:              []string{"Sub stream id", "Check state count"},
-			Data:                [][]interface{}{{"SUSE Observability Server", int32(36)}},
+			Data:                [][]interface{}{{"SUSE Observability Server", int64(36)}},
 			MissingTableDataMsg: printer.NotFoundMsg{Types: "health sub-stream"},
 		},
 	}
@@ -81,7 +81,7 @@ func TestHealthListUrnPrintToJson(t *testing.T) {
 		[]map[string]interface{}{{
 			"sub-stream": []map[string]interface{}{{
 				"sub_stream_id":     "SUSE Observability Server",
-				"check_state_count": int32(36),
+				"check_state_count": int64(36),
 			}},
 		}},
 		*cli.MockPrinter.PrintJsonCalls,

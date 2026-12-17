@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **Metadata** | [**OverviewMetadata**](OverviewMetadata.md) |  | 
 **Data** | [**[]OverviewRow**](OverviewRow.md) |  | 
 **Pagination** | [**PaginationResponse**](PaginationResponse.md) |  | 
-**ServedTopologyTime** | Pointer to **int32** | The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request. | [optional] 
+**ServedTopologyTime** | Pointer to **int64** | The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request. | [optional] 
 **UsedTimeoutSeconds** | **int64** | Timeout used for the overview request (seconds). | 
-**MaxSize** | **int32** | Maximum allowed topology size. | 
+**MaxSize** | **int64** | Maximum allowed topology size. | 
 **UnavailableAtEpochMs** | **int64** | Time when data became unavailable (epoch ms). | 
 **AvailableSinceEpochMs** | **int64** | Time when data became available again (epoch ms). | 
 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewOverviewPageResponse
 
-`func NewOverviewPageResponse(type_ string, metadata OverviewMetadata, data []OverviewRow, pagination PaginationResponse, usedTimeoutSeconds int64, maxSize int32, unavailableAtEpochMs int64, availableSinceEpochMs int64, ) *OverviewPageResponse`
+`func NewOverviewPageResponse(type_ string, metadata OverviewMetadata, data []OverviewRow, pagination PaginationResponse, usedTimeoutSeconds int64, maxSize int64, unavailableAtEpochMs int64, availableSinceEpochMs int64, ) *OverviewPageResponse`
 
 NewOverviewPageResponse instantiates a new OverviewPageResponse object
 This constructor will assign default values to properties that have it defined,
@@ -115,20 +115,20 @@ SetPagination sets Pagination field to given value.
 
 ### GetServedTopologyTime
 
-`func (o *OverviewPageResponse) GetServedTopologyTime() int32`
+`func (o *OverviewPageResponse) GetServedTopologyTime() int64`
 
 GetServedTopologyTime returns the ServedTopologyTime field if non-nil, zero value otherwise.
 
 ### GetServedTopologyTimeOk
 
-`func (o *OverviewPageResponse) GetServedTopologyTimeOk() (*int32, bool)`
+`func (o *OverviewPageResponse) GetServedTopologyTimeOk() (*int64, bool)`
 
 GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetServedTopologyTime
 
-`func (o *OverviewPageResponse) SetServedTopologyTime(v int32)`
+`func (o *OverviewPageResponse) SetServedTopologyTime(v int64)`
 
 SetServedTopologyTime sets ServedTopologyTime field to given value.
 
@@ -160,20 +160,20 @@ SetUsedTimeoutSeconds sets UsedTimeoutSeconds field to given value.
 
 ### GetMaxSize
 
-`func (o *OverviewPageResponse) GetMaxSize() int32`
+`func (o *OverviewPageResponse) GetMaxSize() int64`
 
 GetMaxSize returns the MaxSize field if non-nil, zero value otherwise.
 
 ### GetMaxSizeOk
 
-`func (o *OverviewPageResponse) GetMaxSizeOk() (*int32, bool)`
+`func (o *OverviewPageResponse) GetMaxSizeOk() (*int64, bool)`
 
 GetMaxSizeOk returns a tuple with the MaxSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxSize
 
-`func (o *OverviewPageResponse) SetMaxSize(v int32)`
+`func (o *OverviewPageResponse) SetMaxSize(v int64)`
 
 SetMaxSize sets MaxSize field to given value.
 

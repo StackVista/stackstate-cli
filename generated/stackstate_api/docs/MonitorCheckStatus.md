@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Message** | **string** |  | 
 **Reason** | Pointer to **string** |  | [optional] 
 **Health** | [**HealthStateValue**](HealthStateValue.md) |  | 
-**TriggeredTimestamp** | **int32** |  | 
+**TriggeredTimestamp** | **int64** |  | 
 **Metrics** | [**[]MonitorCheckStatusMetric**](MonitorCheckStatusMetric.md) |  | 
 **Component** | [**MonitorCheckStatusComponent**](MonitorCheckStatusComponent.md) |  | 
 **MonitorId** | [**MonitorReferenceId**](MonitorReferenceId.md) |  | 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **MonitorName** | **string** |  | 
 **MonitorDescription** | Pointer to **string** |  | [optional] 
 **TroubleshootingSteps** | Pointer to **string** |  | [optional] 
-**TopologyTime** | **int32** |  | 
+**TopologyTime** | **int64** |  | 
 **Dummy** | **bool** |  | 
 **Silenced** | [**[]SyncedSilencing**](SyncedSilencing.md) |  | 
 **SilencingRules** | [**[]MonitorCheckStatusSilencingRule**](MonitorCheckStatusSilencingRule.md) |  | 
@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewMonitorCheckStatus
 
-`func NewMonitorCheckStatus(id int64, identifier string, message string, health HealthStateValue, triggeredTimestamp int32, metrics []MonitorCheckStatusMetric, component MonitorCheckStatusComponent, monitorId MonitorReferenceId, checkStateId string, monitorName string, topologyTime int32, dummy bool, silenced []SyncedSilencing, silencingRules []MonitorCheckStatusSilencingRule, ) *MonitorCheckStatus`
+`func NewMonitorCheckStatus(id int64, identifier string, message string, health HealthStateValue, triggeredTimestamp int64, metrics []MonitorCheckStatusMetric, component MonitorCheckStatusComponent, monitorId MonitorReferenceId, checkStateId string, monitorName string, topologyTime int64, dummy bool, silenced []SyncedSilencing, silencingRules []MonitorCheckStatusSilencingRule, ) *MonitorCheckStatus`
 
 NewMonitorCheckStatus instantiates a new MonitorCheckStatus object
 This constructor will assign default values to properties that have it defined,
@@ -149,20 +149,20 @@ SetHealth sets Health field to given value.
 
 ### GetTriggeredTimestamp
 
-`func (o *MonitorCheckStatus) GetTriggeredTimestamp() int32`
+`func (o *MonitorCheckStatus) GetTriggeredTimestamp() int64`
 
 GetTriggeredTimestamp returns the TriggeredTimestamp field if non-nil, zero value otherwise.
 
 ### GetTriggeredTimestampOk
 
-`func (o *MonitorCheckStatus) GetTriggeredTimestampOk() (*int32, bool)`
+`func (o *MonitorCheckStatus) GetTriggeredTimestampOk() (*int64, bool)`
 
 GetTriggeredTimestampOk returns a tuple with the TriggeredTimestamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTriggeredTimestamp
 
-`func (o *MonitorCheckStatus) SetTriggeredTimestamp(v int32)`
+`func (o *MonitorCheckStatus) SetTriggeredTimestamp(v int64)`
 
 SetTriggeredTimestamp sets TriggeredTimestamp field to given value.
 
@@ -344,20 +344,20 @@ HasTroubleshootingSteps returns a boolean if a field has been set.
 
 ### GetTopologyTime
 
-`func (o *MonitorCheckStatus) GetTopologyTime() int32`
+`func (o *MonitorCheckStatus) GetTopologyTime() int64`
 
 GetTopologyTime returns the TopologyTime field if non-nil, zero value otherwise.
 
 ### GetTopologyTimeOk
 
-`func (o *MonitorCheckStatus) GetTopologyTimeOk() (*int32, bool)`
+`func (o *MonitorCheckStatus) GetTopologyTimeOk() (*int64, bool)`
 
 GetTopologyTimeOk returns a tuple with the TopologyTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTopologyTime
 
-`func (o *MonitorCheckStatus) SetTopologyTime(v int32)`
+`func (o *MonitorCheckStatus) SetTopologyTime(v int64)`
 
 SetTopologyTime sets TopologyTime field to given value.
 

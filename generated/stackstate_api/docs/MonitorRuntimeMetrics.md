@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**HealthStatesCount** | Pointer to **int32** | Representing the total count of the monitor results. | [optional] 
-**UnmappedHealthStatesCount** | Pointer to **int32** | Representing the total count of the monitor results that are not mapped to topology. | [optional] 
-**UnknownCount** | Pointer to **int32** | Representing the count of the monitor results that are UNKNOWN and are mapped to topology. | [optional] 
-**ClearCount** | Pointer to **int32** | Representing the count of the monitor results that are CLEAR and are mapped to topology. | [optional] 
-**DeviatingCount** | Pointer to **int32** | Representing the count of the monitor results that are DEVIATING and are mapped to topology. | [optional] 
-**CriticalCount** | Pointer to **int32** | Representing the count of the monitor results that are CRITICAL and are mapped to topology. | [optional] 
+**HealthStatesCount** | Pointer to **int64** | Representing the total count of the monitor results. | [optional] 
+**UnmappedHealthStatesCount** | Pointer to **int64** | Representing the total count of the monitor results that are not mapped to topology. | [optional] 
+**UnknownCount** | Pointer to **int64** | Representing the count of the monitor results that are UNKNOWN and are mapped to topology. | [optional] 
+**ClearCount** | Pointer to **int64** | Representing the count of the monitor results that are CLEAR and are mapped to topology. | [optional] 
+**DeviatingCount** | Pointer to **int64** | Representing the count of the monitor results that are DEVIATING and are mapped to topology. | [optional] 
+**CriticalCount** | Pointer to **int64** | Representing the count of the monitor results that are CRITICAL and are mapped to topology. | [optional] 
 **LastRunTimestamp** | Pointer to **int64** | Representing the epoch millis of the last monitor run. | [optional] 
 **LastSuccessfulRunTimestamp** | Pointer to **int64** | Representing the epoch millis of the last monitor successful run. | [optional] 
 **LastFailedRunTimestamp** | Pointer to **int64** | Representing the epoch millis of the last monitor failed run. | [optional] 
@@ -35,20 +35,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetHealthStatesCount
 
-`func (o *MonitorRuntimeMetrics) GetHealthStatesCount() int32`
+`func (o *MonitorRuntimeMetrics) GetHealthStatesCount() int64`
 
 GetHealthStatesCount returns the HealthStatesCount field if non-nil, zero value otherwise.
 
 ### GetHealthStatesCountOk
 
-`func (o *MonitorRuntimeMetrics) GetHealthStatesCountOk() (*int32, bool)`
+`func (o *MonitorRuntimeMetrics) GetHealthStatesCountOk() (*int64, bool)`
 
 GetHealthStatesCountOk returns a tuple with the HealthStatesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHealthStatesCount
 
-`func (o *MonitorRuntimeMetrics) SetHealthStatesCount(v int32)`
+`func (o *MonitorRuntimeMetrics) SetHealthStatesCount(v int64)`
 
 SetHealthStatesCount sets HealthStatesCount field to given value.
 
@@ -60,20 +60,20 @@ HasHealthStatesCount returns a boolean if a field has been set.
 
 ### GetUnmappedHealthStatesCount
 
-`func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCount() int32`
+`func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCount() int64`
 
 GetUnmappedHealthStatesCount returns the UnmappedHealthStatesCount field if non-nil, zero value otherwise.
 
 ### GetUnmappedHealthStatesCountOk
 
-`func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCountOk() (*int32, bool)`
+`func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCountOk() (*int64, bool)`
 
 GetUnmappedHealthStatesCountOk returns a tuple with the UnmappedHealthStatesCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUnmappedHealthStatesCount
 
-`func (o *MonitorRuntimeMetrics) SetUnmappedHealthStatesCount(v int32)`
+`func (o *MonitorRuntimeMetrics) SetUnmappedHealthStatesCount(v int64)`
 
 SetUnmappedHealthStatesCount sets UnmappedHealthStatesCount field to given value.
 
@@ -85,20 +85,20 @@ HasUnmappedHealthStatesCount returns a boolean if a field has been set.
 
 ### GetUnknownCount
 
-`func (o *MonitorRuntimeMetrics) GetUnknownCount() int32`
+`func (o *MonitorRuntimeMetrics) GetUnknownCount() int64`
 
 GetUnknownCount returns the UnknownCount field if non-nil, zero value otherwise.
 
 ### GetUnknownCountOk
 
-`func (o *MonitorRuntimeMetrics) GetUnknownCountOk() (*int32, bool)`
+`func (o *MonitorRuntimeMetrics) GetUnknownCountOk() (*int64, bool)`
 
 GetUnknownCountOk returns a tuple with the UnknownCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUnknownCount
 
-`func (o *MonitorRuntimeMetrics) SetUnknownCount(v int32)`
+`func (o *MonitorRuntimeMetrics) SetUnknownCount(v int64)`
 
 SetUnknownCount sets UnknownCount field to given value.
 
@@ -110,20 +110,20 @@ HasUnknownCount returns a boolean if a field has been set.
 
 ### GetClearCount
 
-`func (o *MonitorRuntimeMetrics) GetClearCount() int32`
+`func (o *MonitorRuntimeMetrics) GetClearCount() int64`
 
 GetClearCount returns the ClearCount field if non-nil, zero value otherwise.
 
 ### GetClearCountOk
 
-`func (o *MonitorRuntimeMetrics) GetClearCountOk() (*int32, bool)`
+`func (o *MonitorRuntimeMetrics) GetClearCountOk() (*int64, bool)`
 
 GetClearCountOk returns a tuple with the ClearCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetClearCount
 
-`func (o *MonitorRuntimeMetrics) SetClearCount(v int32)`
+`func (o *MonitorRuntimeMetrics) SetClearCount(v int64)`
 
 SetClearCount sets ClearCount field to given value.
 
@@ -135,20 +135,20 @@ HasClearCount returns a boolean if a field has been set.
 
 ### GetDeviatingCount
 
-`func (o *MonitorRuntimeMetrics) GetDeviatingCount() int32`
+`func (o *MonitorRuntimeMetrics) GetDeviatingCount() int64`
 
 GetDeviatingCount returns the DeviatingCount field if non-nil, zero value otherwise.
 
 ### GetDeviatingCountOk
 
-`func (o *MonitorRuntimeMetrics) GetDeviatingCountOk() (*int32, bool)`
+`func (o *MonitorRuntimeMetrics) GetDeviatingCountOk() (*int64, bool)`
 
 GetDeviatingCountOk returns a tuple with the DeviatingCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeviatingCount
 
-`func (o *MonitorRuntimeMetrics) SetDeviatingCount(v int32)`
+`func (o *MonitorRuntimeMetrics) SetDeviatingCount(v int64)`
 
 SetDeviatingCount sets DeviatingCount field to given value.
 
@@ -160,20 +160,20 @@ HasDeviatingCount returns a boolean if a field has been set.
 
 ### GetCriticalCount
 
-`func (o *MonitorRuntimeMetrics) GetCriticalCount() int32`
+`func (o *MonitorRuntimeMetrics) GetCriticalCount() int64`
 
 GetCriticalCount returns the CriticalCount field if non-nil, zero value otherwise.
 
 ### GetCriticalCountOk
 
-`func (o *MonitorRuntimeMetrics) GetCriticalCountOk() (*int32, bool)`
+`func (o *MonitorRuntimeMetrics) GetCriticalCountOk() (*int64, bool)`
 
 GetCriticalCountOk returns a tuple with the CriticalCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCriticalCount
 
-`func (o *MonitorRuntimeMetrics) SetCriticalCount(v int32)`
+`func (o *MonitorRuntimeMetrics) SetCriticalCount(v int64)`
 
 SetCriticalCount sets CriticalCount field to given value.
 

@@ -85,6 +85,7 @@ Class | Method | HTTP request | Description
 *AgentLeasesApi* | [**AgentCheckLease**](docs/AgentLeasesApi.md#agentchecklease) | **Post** /agents/{agentId}/checkLease | Check the lease of an agent.
 *AgentRegistrationsApi* | [**AllAgentRegistrations**](docs/AgentRegistrationsApi.md#allagentregistrations) | **Get** /agents | Overview of registered agents
 *ApiTokenApi* | [**GetCurrentUserApiTokens**](docs/ApiTokenApi.md#getcurrentuserapitokens) | **Get** /user/profile/tokens | Get current user&#39;s API tokens
+*ApiTokenApi* | [**RegenerateCurrentUserApiToken**](docs/ApiTokenApi.md#regeneratecurrentuserapitoken) | **Post** /user/profile/tokens | Regenerate the current user&#39;s personal API token
 *ComponentApi* | [**GetComponentBoundMetric**](docs/ComponentApi.md#getcomponentboundmetric) | **Post** /components/{componentIdOrIdentifier}/bindmetric | Get a bound metric for a component
 *ComponentApi* | [**GetComponentCheckStates**](docs/ComponentApi.md#getcomponentcheckstates) | **Get** /components/{componentIdOrIdentifier}/checkStates | Get a component checkstates
 *ComponentApi* | [**GetComponentHealthHistory**](docs/ComponentApi.md#getcomponenthealthhistory) | **Get** /components/{componentIdOrIdentifier}/healthHistory | Get a component health history
@@ -275,6 +276,7 @@ Class | Method | HTTP request | Description
  - [AgentRegistration](docs/AgentRegistration.md)
  - [AgentRegistrations](docs/AgentRegistrations.md)
  - [ApiToken](docs/ApiToken.md)
+ - [ApiTokenMetadata](docs/ApiTokenMetadata.md)
  - [ApplicationDomain](docs/ApplicationDomain.md)
  - [Argument](docs/Argument.md)
  - [ArgumentBooleanVal](docs/ArgumentBooleanVal.md)
@@ -491,7 +493,6 @@ Class | Method | HTTP request | Description
  - [MessageLevel](docs/MessageLevel.md)
  - [Messages](docs/Messages.md)
  - [MetricBucketValue](docs/MetricBucketValue.md)
- - [MetricBucketValue1](docs/MetricBucketValue1.md)
  - [MetricCell](docs/MetricCell.md)
  - [MetricField](docs/MetricField.md)
  - [MetricFieldAllOf](docs/MetricFieldAllOf.md)
@@ -934,6 +935,24 @@ Class | Method | HTTP request | Description
 - **Location**: HTTP header
 
 Note, each API key must be added to a map of `map[string]APIKey` where the key is: X-API-Token and passed in as the auth context for each request.
+
+
+### BrowserSession
+
+- **Type**: API key
+- **API key parameter name**: AkkaHttpPac4jSession
+- **Location**: 
+
+Note, each API key must be added to a map of `map[string]APIKey` where the key is: AkkaHttpPac4jSession and passed in as the auth context for each request.
+
+
+### CsrfToken
+
+- **Type**: API key
+- **API key parameter name**: X-Sts-Token
+- **Location**: HTTP header
+
+Note, each API key must be added to a map of `map[string]APIKey` where the key is: X-Sts-Token and passed in as the auth context for each request.
 
 
 ### ServiceBearer

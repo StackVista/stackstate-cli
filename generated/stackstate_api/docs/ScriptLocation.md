@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Line** | **int32** |  | 
-**Column** | **int32** |  | 
+**Line** | **int64** |  | 
+**Column** | **int64** |  | 
 
 ## Methods
 
 ### NewScriptLocation
 
-`func NewScriptLocation(line int32, column int32, ) *ScriptLocation`
+`func NewScriptLocation(line int64, column int64, ) *ScriptLocation`
 
 NewScriptLocation instantiates a new ScriptLocation object
 This constructor will assign default values to properties that have it defined,
@@ -28,40 +28,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetLine
 
-`func (o *ScriptLocation) GetLine() int32`
+`func (o *ScriptLocation) GetLine() int64`
 
 GetLine returns the Line field if non-nil, zero value otherwise.
 
 ### GetLineOk
 
-`func (o *ScriptLocation) GetLineOk() (*int32, bool)`
+`func (o *ScriptLocation) GetLineOk() (*int64, bool)`
 
 GetLineOk returns a tuple with the Line field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLine
 
-`func (o *ScriptLocation) SetLine(v int32)`
+`func (o *ScriptLocation) SetLine(v int64)`
 
 SetLine sets Line field to given value.
 
 
 ### GetColumn
 
-`func (o *ScriptLocation) GetColumn() int32`
+`func (o *ScriptLocation) GetColumn() int64`
 
 GetColumn returns the Column field if non-nil, zero value otherwise.
 
 ### GetColumnOk
 
-`func (o *ScriptLocation) GetColumnOk() (*int32, bool)`
+`func (o *ScriptLocation) GetColumnOk() (*int64, bool)`
 
 GetColumnOk returns a tuple with the Column field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetColumn
 
-`func (o *ScriptLocation) SetColumn(v int32)`
+`func (o *ScriptLocation) SetColumn(v int64)`
 
 SetColumn sets Column field to given value.
 

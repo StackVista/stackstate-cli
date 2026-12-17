@@ -20,7 +20,7 @@ type EventItemsWithTotal struct {
 	Items []TopologyEvent `json:"items" yaml:"items"`
 	Total int64           `json:"total" yaml:"total"`
 	// The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request.
-	ServedTopologyTime *int32 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
+	ServedTopologyTime *int64 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
 }
 
 // NewEventItemsWithTotal instantiates a new EventItemsWithTotal object
@@ -91,9 +91,9 @@ func (o *EventItemsWithTotal) SetTotal(v int64) {
 }
 
 // GetServedTopologyTime returns the ServedTopologyTime field value if set, zero value otherwise.
-func (o *EventItemsWithTotal) GetServedTopologyTime() int32 {
+func (o *EventItemsWithTotal) GetServedTopologyTime() int64 {
 	if o == nil || o.ServedTopologyTime == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ServedTopologyTime
@@ -101,7 +101,7 @@ func (o *EventItemsWithTotal) GetServedTopologyTime() int32 {
 
 // GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EventItemsWithTotal) GetServedTopologyTimeOk() (*int32, bool) {
+func (o *EventItemsWithTotal) GetServedTopologyTimeOk() (*int64, bool) {
 	if o == nil || o.ServedTopologyTime == nil {
 		return nil, false
 	}
@@ -117,8 +117,8 @@ func (o *EventItemsWithTotal) HasServedTopologyTime() bool {
 	return false
 }
 
-// SetServedTopologyTime gets a reference to the given int32 and assigns it to the ServedTopologyTime field.
-func (o *EventItemsWithTotal) SetServedTopologyTime(v int32) {
+// SetServedTopologyTime gets a reference to the given int64 and assigns it to the ServedTopologyTime field.
+func (o *EventItemsWithTotal) SetServedTopologyTime(v int64) {
 	o.ServedTopologyTime = &v
 }
 

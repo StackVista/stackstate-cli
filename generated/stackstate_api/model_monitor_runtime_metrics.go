@@ -18,17 +18,17 @@ import (
 // MonitorRuntimeMetrics struct for MonitorRuntimeMetrics
 type MonitorRuntimeMetrics struct {
 	// Representing the total count of the monitor results.
-	HealthStatesCount *int32 `json:"healthStatesCount,omitempty" yaml:"healthStatesCount,omitempty"`
+	HealthStatesCount *int64 `json:"healthStatesCount,omitempty" yaml:"healthStatesCount,omitempty"`
 	// Representing the total count of the monitor results that are not mapped to topology.
-	UnmappedHealthStatesCount *int32 `json:"unmappedHealthStatesCount,omitempty" yaml:"unmappedHealthStatesCount,omitempty"`
+	UnmappedHealthStatesCount *int64 `json:"unmappedHealthStatesCount,omitempty" yaml:"unmappedHealthStatesCount,omitempty"`
 	// Representing the count of the monitor results that are UNKNOWN and are mapped to topology.
-	UnknownCount *int32 `json:"unknownCount,omitempty" yaml:"unknownCount,omitempty"`
+	UnknownCount *int64 `json:"unknownCount,omitempty" yaml:"unknownCount,omitempty"`
 	// Representing the count of the monitor results that are CLEAR and are mapped to topology.
-	ClearCount *int32 `json:"clearCount,omitempty" yaml:"clearCount,omitempty"`
+	ClearCount *int64 `json:"clearCount,omitempty" yaml:"clearCount,omitempty"`
 	// Representing the count of the monitor results that are DEVIATING and are mapped to topology.
-	DeviatingCount *int32 `json:"deviatingCount,omitempty" yaml:"deviatingCount,omitempty"`
+	DeviatingCount *int64 `json:"deviatingCount,omitempty" yaml:"deviatingCount,omitempty"`
 	// Representing the count of the monitor results that are CRITICAL and are mapped to topology.
-	CriticalCount *int32 `json:"criticalCount,omitempty" yaml:"criticalCount,omitempty"`
+	CriticalCount *int64 `json:"criticalCount,omitempty" yaml:"criticalCount,omitempty"`
 	// Representing the epoch millis of the last monitor run.
 	LastRunTimestamp *int64 `json:"lastRunTimestamp,omitempty" yaml:"lastRunTimestamp,omitempty"`
 	// Representing the epoch millis of the last monitor successful run.
@@ -55,9 +55,9 @@ func NewMonitorRuntimeMetricsWithDefaults() *MonitorRuntimeMetrics {
 }
 
 // GetHealthStatesCount returns the HealthStatesCount field value if set, zero value otherwise.
-func (o *MonitorRuntimeMetrics) GetHealthStatesCount() int32 {
+func (o *MonitorRuntimeMetrics) GetHealthStatesCount() int64 {
 	if o == nil || o.HealthStatesCount == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.HealthStatesCount
@@ -65,7 +65,7 @@ func (o *MonitorRuntimeMetrics) GetHealthStatesCount() int32 {
 
 // GetHealthStatesCountOk returns a tuple with the HealthStatesCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorRuntimeMetrics) GetHealthStatesCountOk() (*int32, bool) {
+func (o *MonitorRuntimeMetrics) GetHealthStatesCountOk() (*int64, bool) {
 	if o == nil || o.HealthStatesCount == nil {
 		return nil, false
 	}
@@ -81,15 +81,15 @@ func (o *MonitorRuntimeMetrics) HasHealthStatesCount() bool {
 	return false
 }
 
-// SetHealthStatesCount gets a reference to the given int32 and assigns it to the HealthStatesCount field.
-func (o *MonitorRuntimeMetrics) SetHealthStatesCount(v int32) {
+// SetHealthStatesCount gets a reference to the given int64 and assigns it to the HealthStatesCount field.
+func (o *MonitorRuntimeMetrics) SetHealthStatesCount(v int64) {
 	o.HealthStatesCount = &v
 }
 
 // GetUnmappedHealthStatesCount returns the UnmappedHealthStatesCount field value if set, zero value otherwise.
-func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCount() int32 {
+func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCount() int64 {
 	if o == nil || o.UnmappedHealthStatesCount == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.UnmappedHealthStatesCount
@@ -97,7 +97,7 @@ func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCount() int32 {
 
 // GetUnmappedHealthStatesCountOk returns a tuple with the UnmappedHealthStatesCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCountOk() (*int32, bool) {
+func (o *MonitorRuntimeMetrics) GetUnmappedHealthStatesCountOk() (*int64, bool) {
 	if o == nil || o.UnmappedHealthStatesCount == nil {
 		return nil, false
 	}
@@ -113,15 +113,15 @@ func (o *MonitorRuntimeMetrics) HasUnmappedHealthStatesCount() bool {
 	return false
 }
 
-// SetUnmappedHealthStatesCount gets a reference to the given int32 and assigns it to the UnmappedHealthStatesCount field.
-func (o *MonitorRuntimeMetrics) SetUnmappedHealthStatesCount(v int32) {
+// SetUnmappedHealthStatesCount gets a reference to the given int64 and assigns it to the UnmappedHealthStatesCount field.
+func (o *MonitorRuntimeMetrics) SetUnmappedHealthStatesCount(v int64) {
 	o.UnmappedHealthStatesCount = &v
 }
 
 // GetUnknownCount returns the UnknownCount field value if set, zero value otherwise.
-func (o *MonitorRuntimeMetrics) GetUnknownCount() int32 {
+func (o *MonitorRuntimeMetrics) GetUnknownCount() int64 {
 	if o == nil || o.UnknownCount == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.UnknownCount
@@ -129,7 +129,7 @@ func (o *MonitorRuntimeMetrics) GetUnknownCount() int32 {
 
 // GetUnknownCountOk returns a tuple with the UnknownCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorRuntimeMetrics) GetUnknownCountOk() (*int32, bool) {
+func (o *MonitorRuntimeMetrics) GetUnknownCountOk() (*int64, bool) {
 	if o == nil || o.UnknownCount == nil {
 		return nil, false
 	}
@@ -145,15 +145,15 @@ func (o *MonitorRuntimeMetrics) HasUnknownCount() bool {
 	return false
 }
 
-// SetUnknownCount gets a reference to the given int32 and assigns it to the UnknownCount field.
-func (o *MonitorRuntimeMetrics) SetUnknownCount(v int32) {
+// SetUnknownCount gets a reference to the given int64 and assigns it to the UnknownCount field.
+func (o *MonitorRuntimeMetrics) SetUnknownCount(v int64) {
 	o.UnknownCount = &v
 }
 
 // GetClearCount returns the ClearCount field value if set, zero value otherwise.
-func (o *MonitorRuntimeMetrics) GetClearCount() int32 {
+func (o *MonitorRuntimeMetrics) GetClearCount() int64 {
 	if o == nil || o.ClearCount == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ClearCount
@@ -161,7 +161,7 @@ func (o *MonitorRuntimeMetrics) GetClearCount() int32 {
 
 // GetClearCountOk returns a tuple with the ClearCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorRuntimeMetrics) GetClearCountOk() (*int32, bool) {
+func (o *MonitorRuntimeMetrics) GetClearCountOk() (*int64, bool) {
 	if o == nil || o.ClearCount == nil {
 		return nil, false
 	}
@@ -177,15 +177,15 @@ func (o *MonitorRuntimeMetrics) HasClearCount() bool {
 	return false
 }
 
-// SetClearCount gets a reference to the given int32 and assigns it to the ClearCount field.
-func (o *MonitorRuntimeMetrics) SetClearCount(v int32) {
+// SetClearCount gets a reference to the given int64 and assigns it to the ClearCount field.
+func (o *MonitorRuntimeMetrics) SetClearCount(v int64) {
 	o.ClearCount = &v
 }
 
 // GetDeviatingCount returns the DeviatingCount field value if set, zero value otherwise.
-func (o *MonitorRuntimeMetrics) GetDeviatingCount() int32 {
+func (o *MonitorRuntimeMetrics) GetDeviatingCount() int64 {
 	if o == nil || o.DeviatingCount == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.DeviatingCount
@@ -193,7 +193,7 @@ func (o *MonitorRuntimeMetrics) GetDeviatingCount() int32 {
 
 // GetDeviatingCountOk returns a tuple with the DeviatingCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorRuntimeMetrics) GetDeviatingCountOk() (*int32, bool) {
+func (o *MonitorRuntimeMetrics) GetDeviatingCountOk() (*int64, bool) {
 	if o == nil || o.DeviatingCount == nil {
 		return nil, false
 	}
@@ -209,15 +209,15 @@ func (o *MonitorRuntimeMetrics) HasDeviatingCount() bool {
 	return false
 }
 
-// SetDeviatingCount gets a reference to the given int32 and assigns it to the DeviatingCount field.
-func (o *MonitorRuntimeMetrics) SetDeviatingCount(v int32) {
+// SetDeviatingCount gets a reference to the given int64 and assigns it to the DeviatingCount field.
+func (o *MonitorRuntimeMetrics) SetDeviatingCount(v int64) {
 	o.DeviatingCount = &v
 }
 
 // GetCriticalCount returns the CriticalCount field value if set, zero value otherwise.
-func (o *MonitorRuntimeMetrics) GetCriticalCount() int32 {
+func (o *MonitorRuntimeMetrics) GetCriticalCount() int64 {
 	if o == nil || o.CriticalCount == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.CriticalCount
@@ -225,7 +225,7 @@ func (o *MonitorRuntimeMetrics) GetCriticalCount() int32 {
 
 // GetCriticalCountOk returns a tuple with the CriticalCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MonitorRuntimeMetrics) GetCriticalCountOk() (*int32, bool) {
+func (o *MonitorRuntimeMetrics) GetCriticalCountOk() (*int64, bool) {
 	if o == nil || o.CriticalCount == nil {
 		return nil, false
 	}
@@ -241,8 +241,8 @@ func (o *MonitorRuntimeMetrics) HasCriticalCount() bool {
 	return false
 }
 
-// SetCriticalCount gets a reference to the given int32 and assigns it to the CriticalCount field.
-func (o *MonitorRuntimeMetrics) SetCriticalCount(v int32) {
+// SetCriticalCount gets a reference to the given int64 and assigns it to the CriticalCount field.
+func (o *MonitorRuntimeMetrics) SetCriticalCount(v int64) {
 	o.CriticalCount = &v
 }
 

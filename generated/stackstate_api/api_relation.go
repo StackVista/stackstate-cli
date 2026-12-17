@@ -45,11 +45,11 @@ type ApiGetFullRelationRequest struct {
 	ctx          context.Context
 	ApiService   RelationApi
 	relationId   int64
-	topologyTime *int32
+	topologyTime *int64
 }
 
 // A timestamp at which resources will be queried. If not given the resources are queried at current time.
-func (r ApiGetFullRelationRequest) TopologyTime(topologyTime int32) ApiGetFullRelationRequest {
+func (r ApiGetFullRelationRequest) TopologyTime(topologyTime int64) ApiGetFullRelationRequest {
 	r.topologyTime = &topologyTime
 	return r
 }
@@ -240,7 +240,7 @@ type GetFullRelationMockResponse struct {
 
 type GetFullRelationCall struct {
 	PrelationId   int64
-	PtopologyTime *int32
+	PtopologyTime *int64
 }
 
 func (mock RelationApiMock) GetFullRelation(ctx context.Context, relationId int64) ApiGetFullRelationRequest {

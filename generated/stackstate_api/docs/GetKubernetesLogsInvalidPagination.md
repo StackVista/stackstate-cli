@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**PageSize** | **int32** |  | 
-**Page** | **int32** |  | 
+**PageSize** | **int64** |  | 
+**Page** | **int64** |  | 
 
 ## Methods
 
 ### NewGetKubernetesLogsInvalidPagination
 
-`func NewGetKubernetesLogsInvalidPagination(type_ string, message string, pageSize int32, page int32, ) *GetKubernetesLogsInvalidPagination`
+`func NewGetKubernetesLogsInvalidPagination(type_ string, message string, pageSize int64, page int64, ) *GetKubernetesLogsInvalidPagination`
 
 NewGetKubernetesLogsInvalidPagination instantiates a new GetKubernetesLogsInvalidPagination object
 This constructor will assign default values to properties that have it defined,
@@ -70,40 +70,40 @@ SetMessage sets Message field to given value.
 
 ### GetPageSize
 
-`func (o *GetKubernetesLogsInvalidPagination) GetPageSize() int32`
+`func (o *GetKubernetesLogsInvalidPagination) GetPageSize() int64`
 
 GetPageSize returns the PageSize field if non-nil, zero value otherwise.
 
 ### GetPageSizeOk
 
-`func (o *GetKubernetesLogsInvalidPagination) GetPageSizeOk() (*int32, bool)`
+`func (o *GetKubernetesLogsInvalidPagination) GetPageSizeOk() (*int64, bool)`
 
 GetPageSizeOk returns a tuple with the PageSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageSize
 
-`func (o *GetKubernetesLogsInvalidPagination) SetPageSize(v int32)`
+`func (o *GetKubernetesLogsInvalidPagination) SetPageSize(v int64)`
 
 SetPageSize sets PageSize field to given value.
 
 
 ### GetPage
 
-`func (o *GetKubernetesLogsInvalidPagination) GetPage() int32`
+`func (o *GetKubernetesLogsInvalidPagination) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *GetKubernetesLogsInvalidPagination) GetPageOk() (*int32, bool)`
+`func (o *GetKubernetesLogsInvalidPagination) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *GetKubernetesLogsInvalidPagination) SetPage(v int32)`
+`func (o *GetKubernetesLogsInvalidPagination) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 

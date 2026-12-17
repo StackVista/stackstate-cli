@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Partition** | **int32** |  | 
+**Partition** | **int64** |  | 
 **ConsistencyModel** | **string** |  | 
 **RecoverMessage** | Pointer to **string** |  | [optional] 
 **GlobalErrors** | Pointer to [**[]HealthStreamError**](HealthStreamError.md) |  | [optional] 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewHealthStreamStatus
 
-`func NewHealthStreamStatus(partition int32, consistencyModel string, aggregateMetrics HealthStreamMetrics, ) *HealthStreamStatus`
+`func NewHealthStreamStatus(partition int64, consistencyModel string, aggregateMetrics HealthStreamMetrics, ) *HealthStreamStatus`
 
 NewHealthStreamStatus instantiates a new HealthStreamStatus object
 This constructor will assign default values to properties that have it defined,
@@ -32,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetPartition
 
-`func (o *HealthStreamStatus) GetPartition() int32`
+`func (o *HealthStreamStatus) GetPartition() int64`
 
 GetPartition returns the Partition field if non-nil, zero value otherwise.
 
 ### GetPartitionOk
 
-`func (o *HealthStreamStatus) GetPartitionOk() (*int32, bool)`
+`func (o *HealthStreamStatus) GetPartitionOk() (*int64, bool)`
 
 GetPartitionOk returns a tuple with the Partition field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPartition
 
-`func (o *HealthStreamStatus) SetPartition(v int32)`
+`func (o *HealthStreamStatus) SetPartition(v int64)`
 
 SetPartition sets Partition field to given value.
 

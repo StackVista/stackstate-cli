@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Unit** | Pointer to **string** |  | [optional] 
-**Decimals** | Pointer to **int32** |  | [optional] 
+**Decimals** | Pointer to **int64** |  | [optional] 
 **Calculation** | Pointer to [**ChartCalculation**](ChartCalculation.md) |  | [optional] 
 **Sort** | Pointer to **string** |  | [optional] 
 **DisplayType** | Pointer to **string** | Display as a pie or donut chart. Defaults to pie when omitted. | [optional] 
@@ -77,20 +77,20 @@ HasUnit returns a boolean if a field has been set.
 
 ### GetDecimals
 
-`func (o *PieChart) GetDecimals() int32`
+`func (o *PieChart) GetDecimals() int64`
 
 GetDecimals returns the Decimals field if non-nil, zero value otherwise.
 
 ### GetDecimalsOk
 
-`func (o *PieChart) GetDecimalsOk() (*int32, bool)`
+`func (o *PieChart) GetDecimalsOk() (*int64, bool)`
 
 GetDecimalsOk returns a tuple with the Decimals field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimals
 
-`func (o *PieChart) SetDecimals(v int32)`
+`func (o *PieChart) SetDecimals(v int64)`
 
 SetDecimals sets Decimals field to given value.
 

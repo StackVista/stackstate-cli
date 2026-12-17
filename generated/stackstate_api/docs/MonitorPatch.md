@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Identifier** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **RemediationHint** | Pointer to **string** |  | [optional] 
-**IntervalSeconds** | Pointer to **int32** |  | [optional] 
+**IntervalSeconds** | Pointer to **int64** |  | [optional] 
 **Tags** | Pointer to **[]string** |  | [optional] 
 **Status** | Pointer to [**MonitorStatusValue**](MonitorStatusValue.md) |  | [optional] 
 
@@ -133,20 +133,20 @@ HasRemediationHint returns a boolean if a field has been set.
 
 ### GetIntervalSeconds
 
-`func (o *MonitorPatch) GetIntervalSeconds() int32`
+`func (o *MonitorPatch) GetIntervalSeconds() int64`
 
 GetIntervalSeconds returns the IntervalSeconds field if non-nil, zero value otherwise.
 
 ### GetIntervalSecondsOk
 
-`func (o *MonitorPatch) GetIntervalSecondsOk() (*int32, bool)`
+`func (o *MonitorPatch) GetIntervalSecondsOk() (*int64, bool)`
 
 GetIntervalSecondsOk returns a tuple with the IntervalSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntervalSeconds
 
-`func (o *MonitorPatch) SetIntervalSeconds(v int32)`
+`func (o *MonitorPatch) SetIntervalSeconds(v int64)`
 
 SetIntervalSeconds sets IntervalSeconds field to given value.
 

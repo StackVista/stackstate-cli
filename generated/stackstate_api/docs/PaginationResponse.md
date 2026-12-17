@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Total** | **int32** | Total number of items matching the ComponentPresentation before applying column filters or search.  | 
-**Filtered** | Pointer to **NullableInt32** | Total number of items after filters/search are applied, but before pagination.  | [optional] 
+**Total** | **int64** | Total number of items matching the ComponentPresentation before applying column filters or search.  | 
+**Filtered** | Pointer to **NullableInt64** | Total number of items after filters/search are applied, but before pagination.  | [optional] 
 **ElementName** | **string** |  | 
 **ElementNamePlural** | **string** |  | 
 **StartCursor** | Pointer to **NullableString** |  | [optional] 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewPaginationResponse
 
-`func NewPaginationResponse(total int32, elementName string, elementNamePlural string, ) *PaginationResponse`
+`func NewPaginationResponse(total int64, elementName string, elementNamePlural string, ) *PaginationResponse`
 
 NewPaginationResponse instantiates a new PaginationResponse object
 This constructor will assign default values to properties that have it defined,
@@ -32,40 +32,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetTotal
 
-`func (o *PaginationResponse) GetTotal() int32`
+`func (o *PaginationResponse) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *PaginationResponse) GetTotalOk() (*int32, bool)`
+`func (o *PaginationResponse) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *PaginationResponse) SetTotal(v int32)`
+`func (o *PaginationResponse) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 
 
 ### GetFiltered
 
-`func (o *PaginationResponse) GetFiltered() int32`
+`func (o *PaginationResponse) GetFiltered() int64`
 
 GetFiltered returns the Filtered field if non-nil, zero value otherwise.
 
 ### GetFilteredOk
 
-`func (o *PaginationResponse) GetFilteredOk() (*int32, bool)`
+`func (o *PaginationResponse) GetFilteredOk() (*int64, bool)`
 
 GetFilteredOk returns a tuple with the Filtered field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFiltered
 
-`func (o *PaginationResponse) SetFiltered(v int32)`
+`func (o *PaginationResponse) SetFiltered(v int64)`
 
 SetFiltered sets Filtered field to given value.
 

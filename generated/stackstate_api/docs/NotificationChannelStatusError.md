@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Category** | **string** |  | 
-**Count** | **int32** |  | 
+**Count** | **int64** |  | 
 **Message** | **string** |  | 
-**FirstSeenMs** | **int32** |  | 
+**FirstSeenMs** | **int64** |  | 
 
 ## Methods
 
 ### NewNotificationChannelStatusError
 
-`func NewNotificationChannelStatusError(category string, count int32, message string, firstSeenMs int32, ) *NotificationChannelStatusError`
+`func NewNotificationChannelStatusError(category string, count int64, message string, firstSeenMs int64, ) *NotificationChannelStatusError`
 
 NewNotificationChannelStatusError instantiates a new NotificationChannelStatusError object
 This constructor will assign default values to properties that have it defined,
@@ -50,20 +50,20 @@ SetCategory sets Category field to given value.
 
 ### GetCount
 
-`func (o *NotificationChannelStatusError) GetCount() int32`
+`func (o *NotificationChannelStatusError) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *NotificationChannelStatusError) GetCountOk() (*int32, bool)`
+`func (o *NotificationChannelStatusError) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *NotificationChannelStatusError) SetCount(v int32)`
+`func (o *NotificationChannelStatusError) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 
@@ -90,20 +90,20 @@ SetMessage sets Message field to given value.
 
 ### GetFirstSeenMs
 
-`func (o *NotificationChannelStatusError) GetFirstSeenMs() int32`
+`func (o *NotificationChannelStatusError) GetFirstSeenMs() int64`
 
 GetFirstSeenMs returns the FirstSeenMs field if non-nil, zero value otherwise.
 
 ### GetFirstSeenMsOk
 
-`func (o *NotificationChannelStatusError) GetFirstSeenMsOk() (*int32, bool)`
+`func (o *NotificationChannelStatusError) GetFirstSeenMsOk() (*int64, bool)`
 
 GetFirstSeenMsOk returns a tuple with the FirstSeenMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFirstSeenMs
 
-`func (o *NotificationChannelStatusError) SetFirstSeenMs(v int32)`
+`func (o *NotificationChannelStatusError) SetFirstSeenMs(v int64)`
 
 SetFirstSeenMs sets FirstSeenMs field to given value.
 

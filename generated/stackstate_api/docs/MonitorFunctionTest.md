@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Arguments** | [**[]Argument**](Argument.md) |  | 
-**IntervalSeconds** | **int32** |  | 
+**IntervalSeconds** | **int64** |  | 
 
 ## Methods
 
 ### NewMonitorFunctionTest
 
-`func NewMonitorFunctionTest(arguments []Argument, intervalSeconds int32, ) *MonitorFunctionTest`
+`func NewMonitorFunctionTest(arguments []Argument, intervalSeconds int64, ) *MonitorFunctionTest`
 
 NewMonitorFunctionTest instantiates a new MonitorFunctionTest object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetArguments sets Arguments field to given value.
 
 ### GetIntervalSeconds
 
-`func (o *MonitorFunctionTest) GetIntervalSeconds() int32`
+`func (o *MonitorFunctionTest) GetIntervalSeconds() int64`
 
 GetIntervalSeconds returns the IntervalSeconds field if non-nil, zero value otherwise.
 
 ### GetIntervalSecondsOk
 
-`func (o *MonitorFunctionTest) GetIntervalSecondsOk() (*int32, bool)`
+`func (o *MonitorFunctionTest) GetIntervalSecondsOk() (*int64, bool)`
 
 GetIntervalSecondsOk returns a tuple with the IntervalSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntervalSeconds
 
-`func (o *MonitorFunctionTest) SetIntervalSeconds(v int32)`
+`func (o *MonitorFunctionTest) SetIntervalSeconds(v int64)`
 
 SetIntervalSeconds sets IntervalSeconds field to given value.
 

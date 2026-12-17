@@ -20,9 +20,9 @@ type GetKubernetesLogsResult struct {
 	// List of log records ordered by timestamps in ascending order.
 	Logs []KubernetesLogRecord `json:"logs" yaml:"logs"`
 	// Maximum number of the log lines in the result.
-	PageSize int32 `json:"pageSize" yaml:"pageSize"`
+	PageSize int64 `json:"pageSize" yaml:"pageSize"`
 	// The requested logs page.
-	Page int32 `json:"page" yaml:"page"`
+	Page int64 `json:"page" yaml:"page"`
 	// The total amount of matching logs for the requested search criteria.
 	MatchesTotal int64 `json:"matchesTotal" yaml:"matchesTotal"`
 }
@@ -31,7 +31,7 @@ type GetKubernetesLogsResult struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetKubernetesLogsResult(logs []KubernetesLogRecord, pageSize int32, page int32, matchesTotal int64) *GetKubernetesLogsResult {
+func NewGetKubernetesLogsResult(logs []KubernetesLogRecord, pageSize int64, page int64, matchesTotal int64) *GetKubernetesLogsResult {
 	this := GetKubernetesLogsResult{}
 	this.Logs = logs
 	this.PageSize = pageSize
@@ -73,9 +73,9 @@ func (o *GetKubernetesLogsResult) SetLogs(v []KubernetesLogRecord) {
 }
 
 // GetPageSize returns the PageSize field value
-func (o *GetKubernetesLogsResult) GetPageSize() int32 {
+func (o *GetKubernetesLogsResult) GetPageSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *GetKubernetesLogsResult) GetPageSize() int32 {
 
 // GetPageSizeOk returns a tuple with the PageSize field value
 // and a boolean to check if the value has been set.
-func (o *GetKubernetesLogsResult) GetPageSizeOk() (*int32, bool) {
+func (o *GetKubernetesLogsResult) GetPageSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,14 +92,14 @@ func (o *GetKubernetesLogsResult) GetPageSizeOk() (*int32, bool) {
 }
 
 // SetPageSize sets field value
-func (o *GetKubernetesLogsResult) SetPageSize(v int32) {
+func (o *GetKubernetesLogsResult) SetPageSize(v int64) {
 	o.PageSize = v
 }
 
 // GetPage returns the Page field value
-func (o *GetKubernetesLogsResult) GetPage() int32 {
+func (o *GetKubernetesLogsResult) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *GetKubernetesLogsResult) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *GetKubernetesLogsResult) GetPageOk() (*int32, bool) {
+func (o *GetKubernetesLogsResult) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *GetKubernetesLogsResult) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *GetKubernetesLogsResult) SetPage(v int32) {
+func (o *GetKubernetesLogsResult) SetPage(v int64) {
 	o.Page = v
 }
 

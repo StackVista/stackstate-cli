@@ -20,9 +20,9 @@ type TraceQueryResponse struct {
 	// List of traces matching the query
 	Traces []TraceQueryMatch `json:"traces" yaml:"traces"`
 	// Maximum number of the traces in the result.
-	PageSize int32 `json:"pageSize" yaml:"pageSize"`
+	PageSize int64 `json:"pageSize" yaml:"pageSize"`
 	// The requested page.
-	Page int32 `json:"page" yaml:"page"`
+	Page int64 `json:"page" yaml:"page"`
 	// The total number of matching traces.
 	MatchesTotal int64 `json:"matchesTotal" yaml:"matchesTotal"`
 }
@@ -31,7 +31,7 @@ type TraceQueryResponse struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTraceQueryResponse(traces []TraceQueryMatch, pageSize int32, page int32, matchesTotal int64) *TraceQueryResponse {
+func NewTraceQueryResponse(traces []TraceQueryMatch, pageSize int64, page int64, matchesTotal int64) *TraceQueryResponse {
 	this := TraceQueryResponse{}
 	this.Traces = traces
 	this.PageSize = pageSize
@@ -73,9 +73,9 @@ func (o *TraceQueryResponse) SetTraces(v []TraceQueryMatch) {
 }
 
 // GetPageSize returns the PageSize field value
-func (o *TraceQueryResponse) GetPageSize() int32 {
+func (o *TraceQueryResponse) GetPageSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *TraceQueryResponse) GetPageSize() int32 {
 
 // GetPageSizeOk returns a tuple with the PageSize field value
 // and a boolean to check if the value has been set.
-func (o *TraceQueryResponse) GetPageSizeOk() (*int32, bool) {
+func (o *TraceQueryResponse) GetPageSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,14 +92,14 @@ func (o *TraceQueryResponse) GetPageSizeOk() (*int32, bool) {
 }
 
 // SetPageSize sets field value
-func (o *TraceQueryResponse) SetPageSize(v int32) {
+func (o *TraceQueryResponse) SetPageSize(v int64) {
 	o.PageSize = v
 }
 
 // GetPage returns the Page field value
-func (o *TraceQueryResponse) GetPage() int32 {
+func (o *TraceQueryResponse) GetPage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *TraceQueryResponse) GetPage() int32 {
 
 // GetPageOk returns a tuple with the Page field value
 // and a boolean to check if the value has been set.
-func (o *TraceQueryResponse) GetPageOk() (*int32, bool) {
+func (o *TraceQueryResponse) GetPageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *TraceQueryResponse) GetPageOk() (*int32, bool) {
 }
 
 // SetPage sets field value
-func (o *TraceQueryResponse) SetPage(v int32) {
+func (o *TraceQueryResponse) SetPage(v int64) {
 	o.Page = v
 }
 

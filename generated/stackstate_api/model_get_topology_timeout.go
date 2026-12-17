@@ -19,14 +19,14 @@ import (
 type GetTopologyTimeout struct {
 	Type           string `json:"_type" yaml:"_type"`
 	Message        string `json:"message" yaml:"message"`
-	TimeoutSeconds int32  `json:"timeoutSeconds" yaml:"timeoutSeconds"`
+	TimeoutSeconds int64  `json:"timeoutSeconds" yaml:"timeoutSeconds"`
 }
 
 // NewGetTopologyTimeout instantiates a new GetTopologyTimeout object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTopologyTimeout(type_ string, message string, timeoutSeconds int32) *GetTopologyTimeout {
+func NewGetTopologyTimeout(type_ string, message string, timeoutSeconds int64) *GetTopologyTimeout {
 	this := GetTopologyTimeout{}
 	this.Type = type_
 	this.Message = message
@@ -91,9 +91,9 @@ func (o *GetTopologyTimeout) SetMessage(v string) {
 }
 
 // GetTimeoutSeconds returns the TimeoutSeconds field value
-func (o *GetTopologyTimeout) GetTimeoutSeconds() int32 {
+func (o *GetTopologyTimeout) GetTimeoutSeconds() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *GetTopologyTimeout) GetTimeoutSeconds() int32 {
 
 // GetTimeoutSecondsOk returns a tuple with the TimeoutSeconds field value
 // and a boolean to check if the value has been set.
-func (o *GetTopologyTimeout) GetTimeoutSecondsOk() (*int32, bool) {
+func (o *GetTopologyTimeout) GetTimeoutSecondsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *GetTopologyTimeout) GetTimeoutSecondsOk() (*int32, bool) {
 }
 
 // SetTimeoutSeconds sets field value
-func (o *GetTopologyTimeout) SetTimeoutSeconds(v int32) {
+func (o *GetTopologyTimeout) SetTimeoutSeconds(v int64) {
 	o.TimeoutSeconds = v
 }
 

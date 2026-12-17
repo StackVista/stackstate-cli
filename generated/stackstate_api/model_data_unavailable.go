@@ -19,15 +19,15 @@ import (
 type DataUnavailable struct {
 	Type             string `json:"_type" yaml:"_type"`
 	Message          string `json:"message" yaml:"message"`
-	RequestTimeMs    int32  `json:"requestTimeMs" yaml:"requestTimeMs"`
-	AvailableSinceMs int32  `json:"availableSinceMs" yaml:"availableSinceMs"`
+	RequestTimeMs    int64  `json:"requestTimeMs" yaml:"requestTimeMs"`
+	AvailableSinceMs int64  `json:"availableSinceMs" yaml:"availableSinceMs"`
 }
 
 // NewDataUnavailable instantiates a new DataUnavailable object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDataUnavailable(type_ string, message string, requestTimeMs int32, availableSinceMs int32) *DataUnavailable {
+func NewDataUnavailable(type_ string, message string, requestTimeMs int64, availableSinceMs int64) *DataUnavailable {
 	this := DataUnavailable{}
 	this.Type = type_
 	this.Message = message
@@ -93,9 +93,9 @@ func (o *DataUnavailable) SetMessage(v string) {
 }
 
 // GetRequestTimeMs returns the RequestTimeMs field value
-func (o *DataUnavailable) GetRequestTimeMs() int32 {
+func (o *DataUnavailable) GetRequestTimeMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -104,7 +104,7 @@ func (o *DataUnavailable) GetRequestTimeMs() int32 {
 
 // GetRequestTimeMsOk returns a tuple with the RequestTimeMs field value
 // and a boolean to check if the value has been set.
-func (o *DataUnavailable) GetRequestTimeMsOk() (*int32, bool) {
+func (o *DataUnavailable) GetRequestTimeMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -112,14 +112,14 @@ func (o *DataUnavailable) GetRequestTimeMsOk() (*int32, bool) {
 }
 
 // SetRequestTimeMs sets field value
-func (o *DataUnavailable) SetRequestTimeMs(v int32) {
+func (o *DataUnavailable) SetRequestTimeMs(v int64) {
 	o.RequestTimeMs = v
 }
 
 // GetAvailableSinceMs returns the AvailableSinceMs field value
-func (o *DataUnavailable) GetAvailableSinceMs() int32 {
+func (o *DataUnavailable) GetAvailableSinceMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -128,7 +128,7 @@ func (o *DataUnavailable) GetAvailableSinceMs() int32 {
 
 // GetAvailableSinceMsOk returns a tuple with the AvailableSinceMs field value
 // and a boolean to check if the value has been set.
-func (o *DataUnavailable) GetAvailableSinceMsOk() (*int32, bool) {
+func (o *DataUnavailable) GetAvailableSinceMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -136,7 +136,7 @@ func (o *DataUnavailable) GetAvailableSinceMsOk() (*int32, bool) {
 }
 
 // SetAvailableSinceMs sets field value
-func (o *DataUnavailable) SetAvailableSinceMs(v int32) {
+func (o *DataUnavailable) SetAvailableSinceMs(v int64) {
 	o.AvailableSinceMs = v
 }
 

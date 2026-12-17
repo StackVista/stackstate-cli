@@ -115,19 +115,19 @@ type ApiGetEventRequest struct {
 	ctx                 context.Context
 	ApiService          EventApi
 	eventId             string
-	startTimestampMs    *int32
-	endTimestampMs      *int32
+	startTimestampMs    *int64
+	endTimestampMs      *int64
 	xStsTimeMode        *string
 	xStsClientTime      *int64
-	playHeadTimestampMs *int32
+	playHeadTimestampMs *int64
 }
 
-func (r ApiGetEventRequest) StartTimestampMs(startTimestampMs int32) ApiGetEventRequest {
+func (r ApiGetEventRequest) StartTimestampMs(startTimestampMs int64) ApiGetEventRequest {
 	r.startTimestampMs = &startTimestampMs
 	return r
 }
 
-func (r ApiGetEventRequest) EndTimestampMs(endTimestampMs int32) ApiGetEventRequest {
+func (r ApiGetEventRequest) EndTimestampMs(endTimestampMs int64) ApiGetEventRequest {
 	r.endTimestampMs = &endTimestampMs
 	return r
 }
@@ -144,7 +144,7 @@ func (r ApiGetEventRequest) XStsClientTime(xStsClientTime int64) ApiGetEventRequ
 	return r
 }
 
-func (r ApiGetEventRequest) PlayHeadTimestampMs(playHeadTimestampMs int32) ApiGetEventRequest {
+func (r ApiGetEventRequest) PlayHeadTimestampMs(playHeadTimestampMs int64) ApiGetEventRequest {
 	r.playHeadTimestampMs = &playHeadTimestampMs
 	return r
 }
@@ -338,14 +338,14 @@ func (a *EventApiService) GetEventExecute(r ApiGetEventRequest) (*TopologyEvent,
 type ApiGetEventSourcesRequest struct {
 	ctx                        context.Context
 	ApiService                 EventApi
-	startTimestampMs           *int32
-	endTimestampMs             *int32
+	startTimestampMs           *int64
+	endTimestampMs             *int64
 	topologyQuery              *string
-	limit                      *int32
+	limit                      *int64
 	xStsTimeMode               *string
 	xStsClientTime             *int64
 	includeConnectedComponents *bool
-	playHeadTimestampMs        *int32
+	playHeadTimestampMs        *int64
 	eventTypes                 *[]string
 	eventCategories            *[]EventCategory
 	eventSources               *[]string
@@ -353,12 +353,12 @@ type ApiGetEventSourcesRequest struct {
 	match                      *string
 }
 
-func (r ApiGetEventSourcesRequest) StartTimestampMs(startTimestampMs int32) ApiGetEventSourcesRequest {
+func (r ApiGetEventSourcesRequest) StartTimestampMs(startTimestampMs int64) ApiGetEventSourcesRequest {
 	r.startTimestampMs = &startTimestampMs
 	return r
 }
 
-func (r ApiGetEventSourcesRequest) EndTimestampMs(endTimestampMs int32) ApiGetEventSourcesRequest {
+func (r ApiGetEventSourcesRequest) EndTimestampMs(endTimestampMs int64) ApiGetEventSourcesRequest {
 	r.endTimestampMs = &endTimestampMs
 	return r
 }
@@ -368,7 +368,7 @@ func (r ApiGetEventSourcesRequest) TopologyQuery(topologyQuery string) ApiGetEve
 	return r
 }
 
-func (r ApiGetEventSourcesRequest) Limit(limit int32) ApiGetEventSourcesRequest {
+func (r ApiGetEventSourcesRequest) Limit(limit int64) ApiGetEventSourcesRequest {
 	r.limit = &limit
 	return r
 }
@@ -390,7 +390,7 @@ func (r ApiGetEventSourcesRequest) IncludeConnectedComponents(includeConnectedCo
 	return r
 }
 
-func (r ApiGetEventSourcesRequest) PlayHeadTimestampMs(playHeadTimestampMs int32) ApiGetEventSourcesRequest {
+func (r ApiGetEventSourcesRequest) PlayHeadTimestampMs(playHeadTimestampMs int64) ApiGetEventSourcesRequest {
 	r.playHeadTimestampMs = &playHeadTimestampMs
 	return r
 }
@@ -623,14 +623,14 @@ func (a *EventApiService) GetEventSourcesExecute(r ApiGetEventSourcesRequest) (*
 type ApiGetEventTagsRequest struct {
 	ctx                        context.Context
 	ApiService                 EventApi
-	startTimestampMs           *int32
-	endTimestampMs             *int32
+	startTimestampMs           *int64
+	endTimestampMs             *int64
 	topologyQuery              *string
-	limit                      *int32
+	limit                      *int64
 	xStsTimeMode               *string
 	xStsClientTime             *int64
 	includeConnectedComponents *bool
-	playHeadTimestampMs        *int32
+	playHeadTimestampMs        *int64
 	eventTypes                 *[]string
 	eventCategories            *[]EventCategory
 	eventSources               *[]string
@@ -638,12 +638,12 @@ type ApiGetEventTagsRequest struct {
 	match                      *string
 }
 
-func (r ApiGetEventTagsRequest) StartTimestampMs(startTimestampMs int32) ApiGetEventTagsRequest {
+func (r ApiGetEventTagsRequest) StartTimestampMs(startTimestampMs int64) ApiGetEventTagsRequest {
 	r.startTimestampMs = &startTimestampMs
 	return r
 }
 
-func (r ApiGetEventTagsRequest) EndTimestampMs(endTimestampMs int32) ApiGetEventTagsRequest {
+func (r ApiGetEventTagsRequest) EndTimestampMs(endTimestampMs int64) ApiGetEventTagsRequest {
 	r.endTimestampMs = &endTimestampMs
 	return r
 }
@@ -653,7 +653,7 @@ func (r ApiGetEventTagsRequest) TopologyQuery(topologyQuery string) ApiGetEventT
 	return r
 }
 
-func (r ApiGetEventTagsRequest) Limit(limit int32) ApiGetEventTagsRequest {
+func (r ApiGetEventTagsRequest) Limit(limit int64) ApiGetEventTagsRequest {
 	r.limit = &limit
 	return r
 }
@@ -675,7 +675,7 @@ func (r ApiGetEventTagsRequest) IncludeConnectedComponents(includeConnectedCompo
 	return r
 }
 
-func (r ApiGetEventTagsRequest) PlayHeadTimestampMs(playHeadTimestampMs int32) ApiGetEventTagsRequest {
+func (r ApiGetEventTagsRequest) PlayHeadTimestampMs(playHeadTimestampMs int64) ApiGetEventTagsRequest {
 	r.playHeadTimestampMs = &playHeadTimestampMs
 	return r
 }
@@ -908,14 +908,14 @@ func (a *EventApiService) GetEventTagsExecute(r ApiGetEventTagsRequest) (*String
 type ApiGetEventTypesRequest struct {
 	ctx                        context.Context
 	ApiService                 EventApi
-	startTimestampMs           *int32
-	endTimestampMs             *int32
+	startTimestampMs           *int64
+	endTimestampMs             *int64
 	topologyQuery              *string
-	limit                      *int32
+	limit                      *int64
 	xStsTimeMode               *string
 	xStsClientTime             *int64
 	includeConnectedComponents *bool
-	playHeadTimestampMs        *int32
+	playHeadTimestampMs        *int64
 	eventTypes                 *[]string
 	eventCategories            *[]EventCategory
 	eventSources               *[]string
@@ -923,12 +923,12 @@ type ApiGetEventTypesRequest struct {
 	match                      *string
 }
 
-func (r ApiGetEventTypesRequest) StartTimestampMs(startTimestampMs int32) ApiGetEventTypesRequest {
+func (r ApiGetEventTypesRequest) StartTimestampMs(startTimestampMs int64) ApiGetEventTypesRequest {
 	r.startTimestampMs = &startTimestampMs
 	return r
 }
 
-func (r ApiGetEventTypesRequest) EndTimestampMs(endTimestampMs int32) ApiGetEventTypesRequest {
+func (r ApiGetEventTypesRequest) EndTimestampMs(endTimestampMs int64) ApiGetEventTypesRequest {
 	r.endTimestampMs = &endTimestampMs
 	return r
 }
@@ -938,7 +938,7 @@ func (r ApiGetEventTypesRequest) TopologyQuery(topologyQuery string) ApiGetEvent
 	return r
 }
 
-func (r ApiGetEventTypesRequest) Limit(limit int32) ApiGetEventTypesRequest {
+func (r ApiGetEventTypesRequest) Limit(limit int64) ApiGetEventTypesRequest {
 	r.limit = &limit
 	return r
 }
@@ -960,7 +960,7 @@ func (r ApiGetEventTypesRequest) IncludeConnectedComponents(includeConnectedComp
 	return r
 }
 
-func (r ApiGetEventTypesRequest) PlayHeadTimestampMs(playHeadTimestampMs int32) ApiGetEventTypesRequest {
+func (r ApiGetEventTypesRequest) PlayHeadTimestampMs(playHeadTimestampMs int64) ApiGetEventTypesRequest {
 	r.playHeadTimestampMs = &playHeadTimestampMs
 	return r
 }
@@ -1618,11 +1618,11 @@ type GetEventMockResponse struct {
 
 type GetEventCall struct {
 	PeventId             string
-	PstartTimestampMs    *int32
-	PendTimestampMs      *int32
+	PstartTimestampMs    *int64
+	PendTimestampMs      *int64
 	PxStsTimeMode        *string
 	PxStsClientTime      *int64
-	PplayHeadTimestampMs *int32
+	PplayHeadTimestampMs *int64
 }
 
 func (mock EventApiMock) GetEvent(ctx context.Context, eventId string) ApiGetEventRequest {
@@ -1653,14 +1653,14 @@ type GetEventSourcesMockResponse struct {
 }
 
 type GetEventSourcesCall struct {
-	PstartTimestampMs           *int32
-	PendTimestampMs             *int32
+	PstartTimestampMs           *int64
+	PendTimestampMs             *int64
 	PtopologyQuery              *string
-	Plimit                      *int32
+	Plimit                      *int64
 	PxStsTimeMode               *string
 	PxStsClientTime             *int64
 	PincludeConnectedComponents *bool
-	PplayHeadTimestampMs        *int32
+	PplayHeadTimestampMs        *int64
 	PeventTypes                 *[]string
 	PeventCategories            *[]EventCategory
 	PeventSources               *[]string
@@ -1702,14 +1702,14 @@ type GetEventTagsMockResponse struct {
 }
 
 type GetEventTagsCall struct {
-	PstartTimestampMs           *int32
-	PendTimestampMs             *int32
+	PstartTimestampMs           *int64
+	PendTimestampMs             *int64
 	PtopologyQuery              *string
-	Plimit                      *int32
+	Plimit                      *int64
 	PxStsTimeMode               *string
 	PxStsClientTime             *int64
 	PincludeConnectedComponents *bool
-	PplayHeadTimestampMs        *int32
+	PplayHeadTimestampMs        *int64
 	PeventTypes                 *[]string
 	PeventCategories            *[]EventCategory
 	PeventSources               *[]string
@@ -1751,14 +1751,14 @@ type GetEventTypesMockResponse struct {
 }
 
 type GetEventTypesCall struct {
-	PstartTimestampMs           *int32
-	PendTimestampMs             *int32
+	PstartTimestampMs           *int64
+	PendTimestampMs             *int64
 	PtopologyQuery              *string
-	Plimit                      *int32
+	Plimit                      *int64
 	PxStsTimeMode               *string
 	PxStsClientTime             *int64
 	PincludeConnectedComponents *bool
-	PplayHeadTimestampMs        *int32
+	PplayHeadTimestampMs        *int64
 	PeventTypes                 *[]string
 	PeventCategories            *[]EventCategory
 	PeventSources               *[]string

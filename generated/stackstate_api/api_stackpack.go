@@ -82,8 +82,7 @@ type StackpackApi interface {
 	ProvisionUninstall(ctx context.Context, stackPackName string, stackPackInstanceId int64) ApiProvisionUninstallRequest
 
 	// ProvisionUninstallExecute executes the request
-	//  @return string
-	ProvisionUninstallExecute(r ApiProvisionUninstallRequest) (string, *http.Response, error)
+	ProvisionUninstallExecute(r ApiProvisionUninstallRequest) (*http.Response, error)
 
 	/*
 		StackPackDeleteVersion Delete a StackPack version
@@ -192,8 +191,7 @@ type StackpackApi interface {
 	UpgradeStackPack(ctx context.Context, stackPackName string) ApiUpgradeStackPackRequest
 
 	// UpgradeStackPackExecute executes the request
-	//  @return string
-	UpgradeStackPackExecute(r ApiUpgradeStackPackRequest) (string, *http.Response, error)
+	UpgradeStackPackExecute(r ApiUpgradeStackPackRequest) (*http.Response, error)
 }
 
 // StackpackApiService StackpackApi service
@@ -721,7 +719,7 @@ func (r ApiProvisionUninstallRequest) Unlocked(unlocked string) ApiProvisionUnin
 	return r
 }
 
-func (r ApiProvisionUninstallRequest) Execute() (string, *http.Response, error) {
+func (r ApiProvisionUninstallRequest) Execute() (*http.Response, error) {
 	return r.ApiService.ProvisionUninstallExecute(r)
 }
 
@@ -745,19 +743,16 @@ func (a *StackpackApiService) ProvisionUninstall(ctx context.Context, stackPackN
 }
 
 // Execute executes the request
-//
-//	@return string
-func (a *StackpackApiService) ProvisionUninstallExecute(r ApiProvisionUninstallRequest) (string, *http.Response, error) {
+func (a *StackpackApiService) ProvisionUninstallExecute(r ApiProvisionUninstallRequest) (*http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue string
+		localVarHTTPMethod = http.MethodPost
+		localVarPostBody   interface{}
+		formFiles          []formFile
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackpackApiService.ProvisionUninstall")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/stackpack/{stackPackName}/deprovision/{stackPackInstanceId}"
@@ -832,19 +827,19 @@ func (a *StackpackApiService) ProvisionUninstallExecute(r ApiProvisionUninstallR
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -857,33 +852,24 @@ func (a *StackpackApiService) ProvisionUninstallExecute(r ApiProvisionUninstallR
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 			newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v GenericErrorsResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 			newErr.model = v
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 type ApiStackPackDeleteVersionRequest struct {
@@ -1991,7 +1977,7 @@ func (r ApiUpgradeStackPackRequest) Unlocked(unlocked string) ApiUpgradeStackPac
 	return r
 }
 
-func (r ApiUpgradeStackPackRequest) Execute() (string, *http.Response, error) {
+func (r ApiUpgradeStackPackRequest) Execute() (*http.Response, error) {
 	return r.ApiService.UpgradeStackPackExecute(r)
 }
 
@@ -2013,19 +1999,16 @@ func (a *StackpackApiService) UpgradeStackPack(ctx context.Context, stackPackNam
 }
 
 // Execute executes the request
-//
-//	@return string
-func (a *StackpackApiService) UpgradeStackPackExecute(r ApiUpgradeStackPackRequest) (string, *http.Response, error) {
+func (a *StackpackApiService) UpgradeStackPackExecute(r ApiUpgradeStackPackRequest) (*http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue string
+		localVarHTTPMethod = http.MethodPost
+		localVarPostBody   interface{}
+		formFiles          []formFile
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackpackApiService.UpgradeStackPack")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/stackpack/{stackPackName}/upgrade"
@@ -2035,7 +2018,7 @@ func (a *StackpackApiService) UpgradeStackPackExecute(r ApiUpgradeStackPackReque
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.unlocked == nil {
-		return localVarReturnValue, nil, reportError("unlocked is required and must be specified")
+		return nil, reportError("unlocked is required and must be specified")
 	}
 
 	localVarQueryParams.Add("unlocked", parameterToString(*r.unlocked, ""))
@@ -2100,19 +2083,19 @@ func (a *StackpackApiService) UpgradeStackPackExecute(r ApiUpgradeStackPackReque
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -2125,23 +2108,14 @@ func (a *StackpackApiService) UpgradeStackPackExecute(r ApiUpgradeStackPackReque
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 			newErr.model = v
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 // ---------------------------------------------
@@ -2290,7 +2264,6 @@ func (mock StackpackApiMock) ProvisionDetailsExecute(r ApiProvisionDetailsReques
 }
 
 type ProvisionUninstallMockResponse struct {
-	Result   string
 	Response *http.Response
 	Error    error
 }
@@ -2310,14 +2283,14 @@ func (mock StackpackApiMock) ProvisionUninstall(ctx context.Context, stackPackNa
 	}
 }
 
-func (mock StackpackApiMock) ProvisionUninstallExecute(r ApiProvisionUninstallRequest) (string, *http.Response, error) {
+func (mock StackpackApiMock) ProvisionUninstallExecute(r ApiProvisionUninstallRequest) (*http.Response, error) {
 	p := ProvisionUninstallCall{
 		PstackPackName:       r.stackPackName,
 		PstackPackInstanceId: r.stackPackInstanceId,
 		Punlocked:            r.unlocked,
 	}
 	*mock.ProvisionUninstallCalls = append(*mock.ProvisionUninstallCalls, p)
-	return mock.ProvisionUninstallResponse.Result, mock.ProvisionUninstallResponse.Response, mock.ProvisionUninstallResponse.Error
+	return mock.ProvisionUninstallResponse.Response, mock.ProvisionUninstallResponse.Error
 }
 
 type StackPackDeleteVersionMockResponse struct {
@@ -2481,7 +2454,6 @@ func (mock StackpackApiMock) StackPackValidateExecute(r ApiStackPackValidateRequ
 }
 
 type UpgradeStackPackMockResponse struct {
-	Result   string
 	Response *http.Response
 	Error    error
 }
@@ -2499,11 +2471,11 @@ func (mock StackpackApiMock) UpgradeStackPack(ctx context.Context, stackPackName
 	}
 }
 
-func (mock StackpackApiMock) UpgradeStackPackExecute(r ApiUpgradeStackPackRequest) (string, *http.Response, error) {
+func (mock StackpackApiMock) UpgradeStackPackExecute(r ApiUpgradeStackPackRequest) (*http.Response, error) {
 	p := UpgradeStackPackCall{
 		PstackPackName: r.stackPackName,
 		Punlocked:      r.unlocked,
 	}
 	*mock.UpgradeStackPackCalls = append(*mock.UpgradeStackPackCalls, p)
-	return mock.UpgradeStackPackResponse.Result, mock.UpgradeStackPackResponse.Response, mock.UpgradeStackPackResponse.Error
+	return mock.UpgradeStackPackResponse.Response, mock.UpgradeStackPackResponse.Error
 }

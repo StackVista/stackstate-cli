@@ -18,8 +18,8 @@ import (
 // MonitorCheckStatusHealthHistory struct for MonitorCheckStatusHealthHistory
 type MonitorCheckStatusHealthHistory struct {
 	Identifier string `json:"identifier" yaml:"identifier"`
-	StartTime  int32  `json:"startTime" yaml:"startTime"`
-	EndTime    int32  `json:"endTime" yaml:"endTime"`
+	StartTime  int64  `json:"startTime" yaml:"startTime"`
+	EndTime    int64  `json:"endTime" yaml:"endTime"`
 	// List of health state changes ordered from most recent to oldest.
 	HealthStateChanges []MonitorCheckStatusHealthChange `json:"healthStateChanges" yaml:"healthStateChanges"`
 	// List of mute intervals ordered from most recent to oldest.
@@ -30,7 +30,7 @@ type MonitorCheckStatusHealthHistory struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMonitorCheckStatusHealthHistory(identifier string, startTime int32, endTime int32, healthStateChanges []MonitorCheckStatusHealthChange, muteIntervals []MonitorCheckStatusMuteInterval) *MonitorCheckStatusHealthHistory {
+func NewMonitorCheckStatusHealthHistory(identifier string, startTime int64, endTime int64, healthStateChanges []MonitorCheckStatusHealthChange, muteIntervals []MonitorCheckStatusMuteInterval) *MonitorCheckStatusHealthHistory {
 	this := MonitorCheckStatusHealthHistory{}
 	this.Identifier = identifier
 	this.StartTime = startTime
@@ -73,9 +73,9 @@ func (o *MonitorCheckStatusHealthHistory) SetIdentifier(v string) {
 }
 
 // GetStartTime returns the StartTime field value
-func (o *MonitorCheckStatusHealthHistory) GetStartTime() int32 {
+func (o *MonitorCheckStatusHealthHistory) GetStartTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *MonitorCheckStatusHealthHistory) GetStartTime() int32 {
 
 // GetStartTimeOk returns a tuple with the StartTime field value
 // and a boolean to check if the value has been set.
-func (o *MonitorCheckStatusHealthHistory) GetStartTimeOk() (*int32, bool) {
+func (o *MonitorCheckStatusHealthHistory) GetStartTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,14 +92,14 @@ func (o *MonitorCheckStatusHealthHistory) GetStartTimeOk() (*int32, bool) {
 }
 
 // SetStartTime sets field value
-func (o *MonitorCheckStatusHealthHistory) SetStartTime(v int32) {
+func (o *MonitorCheckStatusHealthHistory) SetStartTime(v int64) {
 	o.StartTime = v
 }
 
 // GetEndTime returns the EndTime field value
-func (o *MonitorCheckStatusHealthHistory) GetEndTime() int32 {
+func (o *MonitorCheckStatusHealthHistory) GetEndTime() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *MonitorCheckStatusHealthHistory) GetEndTime() int32 {
 
 // GetEndTimeOk returns a tuple with the EndTime field value
 // and a boolean to check if the value has been set.
-func (o *MonitorCheckStatusHealthHistory) GetEndTimeOk() (*int32, bool) {
+func (o *MonitorCheckStatusHealthHistory) GetEndTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *MonitorCheckStatusHealthHistory) GetEndTimeOk() (*int32, bool) {
 }
 
 // SetEndTime sets field value
-func (o *MonitorCheckStatusHealthHistory) SetEndTime(v int32) {
+func (o *MonitorCheckStatusHealthHistory) SetEndTime(v int64) {
 	o.EndTime = v
 }
 

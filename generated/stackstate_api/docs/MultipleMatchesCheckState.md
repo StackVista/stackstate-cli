@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CheckStateId** | **string** |  | 
 **TopologyElementIdentifier** | **string** |  | 
-**MatchCount** | **int32** |  | 
+**MatchCount** | **int64** |  | 
 
 ## Methods
 
 ### NewMultipleMatchesCheckState
 
-`func NewMultipleMatchesCheckState(checkStateId string, topologyElementIdentifier string, matchCount int32, ) *MultipleMatchesCheckState`
+`func NewMultipleMatchesCheckState(checkStateId string, topologyElementIdentifier string, matchCount int64, ) *MultipleMatchesCheckState`
 
 NewMultipleMatchesCheckState instantiates a new MultipleMatchesCheckState object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetTopologyElementIdentifier sets TopologyElementIdentifier field to given value
 
 ### GetMatchCount
 
-`func (o *MultipleMatchesCheckState) GetMatchCount() int32`
+`func (o *MultipleMatchesCheckState) GetMatchCount() int64`
 
 GetMatchCount returns the MatchCount field if non-nil, zero value otherwise.
 
 ### GetMatchCountOk
 
-`func (o *MultipleMatchesCheckState) GetMatchCountOk() (*int32, bool)`
+`func (o *MultipleMatchesCheckState) GetMatchCountOk() (*int64, bool)`
 
 GetMatchCountOk returns a tuple with the MatchCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMatchCount
 
-`func (o *MultipleMatchesCheckState) SetMatchCount(v int32)`
+`func (o *MultipleMatchesCheckState) SetMatchCount(v int64)`
 
 SetMatchCount sets MatchCount field to given value.
 

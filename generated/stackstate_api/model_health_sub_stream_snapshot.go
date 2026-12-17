@@ -18,15 +18,15 @@ import (
 // HealthSubStreamSnapshot struct for HealthSubStreamSnapshot
 type HealthSubStreamSnapshot struct {
 	Type             string `json:"_type" yaml:"_type"`
-	ExpiryIntervalMs *int32 `json:"expiryIntervalMs,omitempty" yaml:"expiryIntervalMs,omitempty"`
-	RepeatIntervalMs int32  `json:"repeatIntervalMs" yaml:"repeatIntervalMs"`
+	ExpiryIntervalMs *int64 `json:"expiryIntervalMs,omitempty" yaml:"expiryIntervalMs,omitempty"`
+	RepeatIntervalMs int64  `json:"repeatIntervalMs" yaml:"repeatIntervalMs"`
 }
 
 // NewHealthSubStreamSnapshot instantiates a new HealthSubStreamSnapshot object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHealthSubStreamSnapshot(type_ string, repeatIntervalMs int32) *HealthSubStreamSnapshot {
+func NewHealthSubStreamSnapshot(type_ string, repeatIntervalMs int64) *HealthSubStreamSnapshot {
 	this := HealthSubStreamSnapshot{}
 	this.Type = type_
 	this.RepeatIntervalMs = repeatIntervalMs
@@ -66,9 +66,9 @@ func (o *HealthSubStreamSnapshot) SetType(v string) {
 }
 
 // GetExpiryIntervalMs returns the ExpiryIntervalMs field value if set, zero value otherwise.
-func (o *HealthSubStreamSnapshot) GetExpiryIntervalMs() int32 {
+func (o *HealthSubStreamSnapshot) GetExpiryIntervalMs() int64 {
 	if o == nil || o.ExpiryIntervalMs == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ExpiryIntervalMs
@@ -76,7 +76,7 @@ func (o *HealthSubStreamSnapshot) GetExpiryIntervalMs() int32 {
 
 // GetExpiryIntervalMsOk returns a tuple with the ExpiryIntervalMs field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *HealthSubStreamSnapshot) GetExpiryIntervalMsOk() (*int32, bool) {
+func (o *HealthSubStreamSnapshot) GetExpiryIntervalMsOk() (*int64, bool) {
 	if o == nil || o.ExpiryIntervalMs == nil {
 		return nil, false
 	}
@@ -92,15 +92,15 @@ func (o *HealthSubStreamSnapshot) HasExpiryIntervalMs() bool {
 	return false
 }
 
-// SetExpiryIntervalMs gets a reference to the given int32 and assigns it to the ExpiryIntervalMs field.
-func (o *HealthSubStreamSnapshot) SetExpiryIntervalMs(v int32) {
+// SetExpiryIntervalMs gets a reference to the given int64 and assigns it to the ExpiryIntervalMs field.
+func (o *HealthSubStreamSnapshot) SetExpiryIntervalMs(v int64) {
 	o.ExpiryIntervalMs = &v
 }
 
 // GetRepeatIntervalMs returns the RepeatIntervalMs field value
-func (o *HealthSubStreamSnapshot) GetRepeatIntervalMs() int32 {
+func (o *HealthSubStreamSnapshot) GetRepeatIntervalMs() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -109,7 +109,7 @@ func (o *HealthSubStreamSnapshot) GetRepeatIntervalMs() int32 {
 
 // GetRepeatIntervalMsOk returns a tuple with the RepeatIntervalMs field value
 // and a boolean to check if the value has been set.
-func (o *HealthSubStreamSnapshot) GetRepeatIntervalMsOk() (*int32, bool) {
+func (o *HealthSubStreamSnapshot) GetRepeatIntervalMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -117,7 +117,7 @@ func (o *HealthSubStreamSnapshot) GetRepeatIntervalMsOk() (*int32, bool) {
 }
 
 // SetRepeatIntervalMs sets field value
-func (o *HealthSubStreamSnapshot) SetRepeatIntervalMs(v int32) {
+func (o *HealthSubStreamSnapshot) SetRepeatIntervalMs(v int64) {
 	o.RepeatIntervalMs = v
 }
 

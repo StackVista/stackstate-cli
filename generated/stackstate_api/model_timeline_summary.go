@@ -22,7 +22,7 @@ type TimelineSummary struct {
 	MutedIntervals []MuteInterval                `json:"mutedIntervals" yaml:"mutedIntervals"`
 	FromTime       int64                         `json:"fromTime" yaml:"fromTime"`
 	// The time, in milliseconds since epoch, of the topology the response was computed from. In live mode this can be older than the time in the request.
-	ServedTopologyTime *int32 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
+	ServedTopologyTime *int64 `json:"servedTopologyTime,omitempty" yaml:"servedTopologyTime,omitempty"`
 }
 
 // NewTimelineSummary instantiates a new TimelineSummary object
@@ -143,9 +143,9 @@ func (o *TimelineSummary) SetFromTime(v int64) {
 }
 
 // GetServedTopologyTime returns the ServedTopologyTime field value if set, zero value otherwise.
-func (o *TimelineSummary) GetServedTopologyTime() int32 {
+func (o *TimelineSummary) GetServedTopologyTime() int64 {
 	if o == nil || o.ServedTopologyTime == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ServedTopologyTime
@@ -153,7 +153,7 @@ func (o *TimelineSummary) GetServedTopologyTime() int32 {
 
 // GetServedTopologyTimeOk returns a tuple with the ServedTopologyTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TimelineSummary) GetServedTopologyTimeOk() (*int32, bool) {
+func (o *TimelineSummary) GetServedTopologyTimeOk() (*int64, bool) {
 	if o == nil || o.ServedTopologyTime == nil {
 		return nil, false
 	}
@@ -169,8 +169,8 @@ func (o *TimelineSummary) HasServedTopologyTime() bool {
 	return false
 }
 
-// SetServedTopologyTime gets a reference to the given int32 and assigns it to the ServedTopologyTime field.
-func (o *TimelineSummary) SetServedTopologyTime(v int32) {
+// SetServedTopologyTime gets a reference to the given int64 and assigns it to the ServedTopologyTime field.
+func (o *TimelineSummary) SetServedTopologyTime(v int64) {
 	o.ServedTopologyTime = &v
 }
 

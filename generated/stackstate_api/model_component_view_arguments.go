@@ -20,7 +20,7 @@ type ComponentViewArguments struct {
 	Type                string `json:"_type" yaml:"_type"`
 	ComponentIdentifier string `json:"componentIdentifier" yaml:"componentIdentifier"`
 	// Date/time representation in milliseconds since epoch (1970-01-01 00:00:00)
-	QueryTime *int32 `json:"queryTime,omitempty" yaml:"queryTime,omitempty"`
+	QueryTime *int64 `json:"queryTime,omitempty" yaml:"queryTime,omitempty"`
 }
 
 // NewComponentViewArguments instantiates a new ComponentViewArguments object
@@ -91,9 +91,9 @@ func (o *ComponentViewArguments) SetComponentIdentifier(v string) {
 }
 
 // GetQueryTime returns the QueryTime field value if set, zero value otherwise.
-func (o *ComponentViewArguments) GetQueryTime() int32 {
+func (o *ComponentViewArguments) GetQueryTime() int64 {
 	if o == nil || o.QueryTime == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.QueryTime
@@ -101,7 +101,7 @@ func (o *ComponentViewArguments) GetQueryTime() int32 {
 
 // GetQueryTimeOk returns a tuple with the QueryTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ComponentViewArguments) GetQueryTimeOk() (*int32, bool) {
+func (o *ComponentViewArguments) GetQueryTimeOk() (*int64, bool) {
 	if o == nil || o.QueryTime == nil {
 		return nil, false
 	}
@@ -117,8 +117,8 @@ func (o *ComponentViewArguments) HasQueryTime() bool {
 	return false
 }
 
-// SetQueryTime gets a reference to the given int32 and assigns it to the QueryTime field.
-func (o *ComponentViewArguments) SetQueryTime(v int32) {
+// SetQueryTime gets a reference to the given int64 and assigns it to the QueryTime field.
+func (o *ComponentViewArguments) SetQueryTime(v int64) {
 	o.QueryTime = &v
 }
 

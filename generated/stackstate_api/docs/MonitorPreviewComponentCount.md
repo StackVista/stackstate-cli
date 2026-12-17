@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UniqueIdentifiers** | **int32** | The number of unique identifiers for the total health state count. Only available when there non-empty identifiers. | 
-**MatchingComponents** | **int32** | The number of components for the identifiers: matchingComponents &lt;&#x3D; uniqueIdentifiers. Only available when there non-empty identifiers. | 
+**UniqueIdentifiers** | **int64** | The number of unique identifiers for the total health state count. Only available when there non-empty identifiers. | 
+**MatchingComponents** | **int64** | The number of components for the identifiers: matchingComponents &lt;&#x3D; uniqueIdentifiers. Only available when there non-empty identifiers. | 
 
 ## Methods
 
 ### NewMonitorPreviewComponentCount
 
-`func NewMonitorPreviewComponentCount(uniqueIdentifiers int32, matchingComponents int32, ) *MonitorPreviewComponentCount`
+`func NewMonitorPreviewComponentCount(uniqueIdentifiers int64, matchingComponents int64, ) *MonitorPreviewComponentCount`
 
 NewMonitorPreviewComponentCount instantiates a new MonitorPreviewComponentCount object
 This constructor will assign default values to properties that have it defined,
@@ -28,40 +28,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetUniqueIdentifiers
 
-`func (o *MonitorPreviewComponentCount) GetUniqueIdentifiers() int32`
+`func (o *MonitorPreviewComponentCount) GetUniqueIdentifiers() int64`
 
 GetUniqueIdentifiers returns the UniqueIdentifiers field if non-nil, zero value otherwise.
 
 ### GetUniqueIdentifiersOk
 
-`func (o *MonitorPreviewComponentCount) GetUniqueIdentifiersOk() (*int32, bool)`
+`func (o *MonitorPreviewComponentCount) GetUniqueIdentifiersOk() (*int64, bool)`
 
 GetUniqueIdentifiersOk returns a tuple with the UniqueIdentifiers field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUniqueIdentifiers
 
-`func (o *MonitorPreviewComponentCount) SetUniqueIdentifiers(v int32)`
+`func (o *MonitorPreviewComponentCount) SetUniqueIdentifiers(v int64)`
 
 SetUniqueIdentifiers sets UniqueIdentifiers field to given value.
 
 
 ### GetMatchingComponents
 
-`func (o *MonitorPreviewComponentCount) GetMatchingComponents() int32`
+`func (o *MonitorPreviewComponentCount) GetMatchingComponents() int64`
 
 GetMatchingComponents returns the MatchingComponents field if non-nil, zero value otherwise.
 
 ### GetMatchingComponentsOk
 
-`func (o *MonitorPreviewComponentCount) GetMatchingComponentsOk() (*int32, bool)`
+`func (o *MonitorPreviewComponentCount) GetMatchingComponentsOk() (*int64, bool)`
 
 GetMatchingComponentsOk returns a tuple with the MatchingComponents field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMatchingComponents
 
-`func (o *MonitorPreviewComponentCount) SetMatchingComponents(v int32)`
+`func (o *MonitorPreviewComponentCount) SetMatchingComponents(v int64)`
 
 SetMatchingComponents sets MatchingComponents field to given value.
 

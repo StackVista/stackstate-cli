@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**RequestTimeMs** | **int32** |  | 
-**AvailableSinceMs** | **int32** |  | 
+**RequestTimeMs** | **int64** |  | 
+**AvailableSinceMs** | **int64** |  | 
 
 ## Methods
 
 ### NewDataUnavailable
 
-`func NewDataUnavailable(type_ string, message string, requestTimeMs int32, availableSinceMs int32, ) *DataUnavailable`
+`func NewDataUnavailable(type_ string, message string, requestTimeMs int64, availableSinceMs int64, ) *DataUnavailable`
 
 NewDataUnavailable instantiates a new DataUnavailable object
 This constructor will assign default values to properties that have it defined,
@@ -70,40 +70,40 @@ SetMessage sets Message field to given value.
 
 ### GetRequestTimeMs
 
-`func (o *DataUnavailable) GetRequestTimeMs() int32`
+`func (o *DataUnavailable) GetRequestTimeMs() int64`
 
 GetRequestTimeMs returns the RequestTimeMs field if non-nil, zero value otherwise.
 
 ### GetRequestTimeMsOk
 
-`func (o *DataUnavailable) GetRequestTimeMsOk() (*int32, bool)`
+`func (o *DataUnavailable) GetRequestTimeMsOk() (*int64, bool)`
 
 GetRequestTimeMsOk returns a tuple with the RequestTimeMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRequestTimeMs
 
-`func (o *DataUnavailable) SetRequestTimeMs(v int32)`
+`func (o *DataUnavailable) SetRequestTimeMs(v int64)`
 
 SetRequestTimeMs sets RequestTimeMs field to given value.
 
 
 ### GetAvailableSinceMs
 
-`func (o *DataUnavailable) GetAvailableSinceMs() int32`
+`func (o *DataUnavailable) GetAvailableSinceMs() int64`
 
 GetAvailableSinceMs returns the AvailableSinceMs field if non-nil, zero value otherwise.
 
 ### GetAvailableSinceMsOk
 
-`func (o *DataUnavailable) GetAvailableSinceMsOk() (*int32, bool)`
+`func (o *DataUnavailable) GetAvailableSinceMsOk() (*int64, bool)`
 
 GetAvailableSinceMsOk returns a tuple with the AvailableSinceMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAvailableSinceMs
 
-`func (o *DataUnavailable) SetAvailableSinceMs(v int32)`
+`func (o *DataUnavailable) SetAvailableSinceMs(v int64)`
 
 SetAvailableSinceMs sets AvailableSinceMs field to given value.
 

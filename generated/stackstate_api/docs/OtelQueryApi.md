@@ -31,7 +31,7 @@ import (
 )
 
 func main() {
-    otelQueryRequest := *openapiclient.NewOtelQueryRequest("Query_example", openapiclient.OtelQueryInput{OtelQueryEvaluationTime: openapiclient.NewOtelQueryEvaluationTime("Type_example", int32(123))}) // OtelQueryRequest | The query and how to evaluate it
+    otelQueryRequest := *openapiclient.NewOtelQueryRequest("Query_example", openapiclient.OtelQueryInput{OtelQueryEvaluationTime: openapiclient.NewOtelQueryEvaluationTime("Type_example", int64(123))}) // OtelQueryRequest | The query and how to evaluate it
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -97,7 +97,7 @@ import (
 )
 
 func main() {
-    otelQueryRequest := *openapiclient.NewOtelQueryRequest("Query_example", openapiclient.OtelQueryInput{OtelQueryEvaluationTime: openapiclient.NewOtelQueryEvaluationTime("Type_example", int32(123))}) // OtelQueryRequest | The query and how to evaluate it
+    otelQueryRequest := *openapiclient.NewOtelQueryRequest("Query_example", openapiclient.OtelQueryInput{OtelQueryEvaluationTime: openapiclient.NewOtelQueryEvaluationTime("Type_example", int64(123))}) // OtelQueryRequest | The query and how to evaluate it
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
@@ -163,7 +163,7 @@ import (
 )
 
 func main() {
-    otelSamplesRequest := *openapiclient.NewOtelSamplesRequest("Query_example", openapiclient.OtelQueryInput{OtelQueryEvaluationTime: openapiclient.NewOtelQueryEvaluationTime("Type_example", int32(123))}, *openapiclient.NewOtelSampleTarget("Measure_example", []openapiclient.OtelSampleGroupValue{*openapiclient.NewOtelSampleGroupValue("Field_example", openapiclient.OtelValue{OtelBoolValue: openapiclient.NewOtelBoolValue("Type_example", false)})}), int32(123)) // OtelSamplesRequest | 
+    otelSamplesRequest := *openapiclient.NewOtelSamplesRequest("Query_example", openapiclient.OtelQueryInput{OtelQueryEvaluationTime: openapiclient.NewOtelQueryEvaluationTime("Type_example", int64(123))}, *openapiclient.NewOtelSampleTarget("Measure_example", []openapiclient.OtelSampleGroupValue{*openapiclient.NewOtelSampleGroupValue("Field_example", openapiclient.OtelValue{OtelBoolValue: openapiclient.NewOtelBoolValue("Type_example", false)})}), int64(123)) // OtelSamplesRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)

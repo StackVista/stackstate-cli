@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **ComponentIdentifier** | **string** |  | 
-**QueryTime** | Pointer to **int32** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | [optional] 
+**QueryTime** | Pointer to **int64** | Date/time representation in milliseconds since epoch (1970-01-01 00:00:00) | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetComponentIdentifier sets ComponentIdentifier field to given value.
 
 ### GetQueryTime
 
-`func (o *ComponentViewArguments) GetQueryTime() int32`
+`func (o *ComponentViewArguments) GetQueryTime() int64`
 
 GetQueryTime returns the QueryTime field if non-nil, zero value otherwise.
 
 ### GetQueryTimeOk
 
-`func (o *ComponentViewArguments) GetQueryTimeOk() (*int32, bool)`
+`func (o *ComponentViewArguments) GetQueryTimeOk() (*int64, bool)`
 
 GetQueryTimeOk returns a tuple with the QueryTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQueryTime
 
-`func (o *ComponentViewArguments) SetQueryTime(v int32)`
+`func (o *ComponentViewArguments) SetQueryTime(v int64)`
 
 SetQueryTime sets QueryTime field to given value.
 

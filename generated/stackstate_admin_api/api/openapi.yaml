@@ -4,12 +4,15 @@ info:
     email: info@stackstate.com
     name: StackState
     url: https://stackstate.com
-  description: StackState's Admin API specification
+  description: "**Internal API: not supported and subject to change without notice.**\
+    \ The SUSE Observability UI and CLI use this API; it is not a contract for integrations.\
+    \ Only interfaces documented in the [SUSE Observability documentation](https://documentation.suse.com/cloudnative/suse-observability/latest/en/classic.html)\
+    \ are supported.\n\nStackState's Admin API specification.\n"
   license:
     name: Apache 2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
   title: StackState Admin API
-  version: 0.0.1
+  version: 0.0.1-internal
   x-logo:
     url: https://raw.githubusercontent.com/StackVista/stackstate-docs/master/resources/logo/StackState-Color-padding.png
     href: '#top'
@@ -49,6 +52,7 @@ paths:
       summary: Get retention window
       tags:
       - retention
+      x-stability: internal
     post:
       description: Set StackGraph retention window and optionally schedule data removal.
       operationId: setRetentionWindow
@@ -88,6 +92,7 @@ paths:
       summary: Set retention window
       tags:
       - retention
+      x-stability: internal
   /retention/currentEpoch:
     get:
       description: Get StackGraph retention epoch.
@@ -114,6 +119,7 @@ paths:
       summary: Get retention epoch
       tags:
       - retention
+      x-stability: internal
   /retention/removeExpiredData:
     post:
       description: Either schedule removal or immediately remove expired data from
@@ -148,6 +154,7 @@ paths:
       summary: Remove expired data from StackGraph
       tags:
       - retention
+      x-stability: internal
 components:
   responses:
     genericErrorsResponse:

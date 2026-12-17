@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Columns** | [**[]OverviewColumnMeta**](OverviewColumnMeta.md) |  | 
 **Sorting** | [**[]OverviewSorting**](OverviewSorting.md) | The effective sorting applied to the overview results.  | 
-**FixedColumns** | **int32** |  | 
+**FixedColumns** | **int64** |  | 
 
 ## Methods
 
 ### NewOverviewMetadata
 
-`func NewOverviewMetadata(columns []OverviewColumnMeta, sorting []OverviewSorting, fixedColumns int32, ) *OverviewMetadata`
+`func NewOverviewMetadata(columns []OverviewColumnMeta, sorting []OverviewSorting, fixedColumns int64, ) *OverviewMetadata`
 
 NewOverviewMetadata instantiates a new OverviewMetadata object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetSorting sets Sorting field to given value.
 
 ### GetFixedColumns
 
-`func (o *OverviewMetadata) GetFixedColumns() int32`
+`func (o *OverviewMetadata) GetFixedColumns() int64`
 
 GetFixedColumns returns the FixedColumns field if non-nil, zero value otherwise.
 
 ### GetFixedColumnsOk
 
-`func (o *OverviewMetadata) GetFixedColumnsOk() (*int32, bool)`
+`func (o *OverviewMetadata) GetFixedColumnsOk() (*int64, bool)`
 
 GetFixedColumnsOk returns a tuple with the FixedColumns field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFixedColumns
 
-`func (o *OverviewMetadata) SetFixedColumns(v int32)`
+`func (o *OverviewMetadata) SetFixedColumns(v int64)`
 
 SetFixedColumns sets FixedColumns field to given value.
 

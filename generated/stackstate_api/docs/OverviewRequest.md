@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Query** | Pointer to **string** | STQL query string to retrieve and project using the presentationOrViewUrn (helpful for related resources) | [optional] 
-**TopologyTime** | Pointer to **int32** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | [optional] 
+**TopologyTime** | Pointer to **int64** | A timestamp at which resources will be queried. If not given the resources are queried at current time. | [optional] 
 **Filters** | Pointer to [**OverviewFilters**](OverviewFilters.md) |  | [optional] 
 **Pagination** | Pointer to [**OverviewPaginationRequest**](OverviewPaginationRequest.md) |  | [optional] 
 **Sorting** | Pointer to [**[]OverviewSorting**](OverviewSorting.md) |  | [optional] 
@@ -56,20 +56,20 @@ HasQuery returns a boolean if a field has been set.
 
 ### GetTopologyTime
 
-`func (o *OverviewRequest) GetTopologyTime() int32`
+`func (o *OverviewRequest) GetTopologyTime() int64`
 
 GetTopologyTime returns the TopologyTime field if non-nil, zero value otherwise.
 
 ### GetTopologyTimeOk
 
-`func (o *OverviewRequest) GetTopologyTimeOk() (*int32, bool)`
+`func (o *OverviewRequest) GetTopologyTimeOk() (*int64, bool)`
 
 GetTopologyTimeOk returns a tuple with the TopologyTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTopologyTime
 
-`func (o *OverviewRequest) SetTopologyTime(v int32)`
+`func (o *OverviewRequest) SetTopologyTime(v int64)`
 
 SetTopologyTime sets TopologyTime field to given value.
 

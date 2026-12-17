@@ -478,12 +478,8 @@ paths:
           default: fail
           type: string
       responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: successfully uninstalled
+        "202":
+          description: StackPack uninstall accepted
         "400":
           content:
             application/json:
@@ -519,12 +515,8 @@ paths:
         schema:
           type: string
       responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: string
-          description: successful
+        "202":
+          description: StackPack upgrade accepted
         "500":
           content:
             application/json:
@@ -2946,7 +2938,8 @@ paths:
       x-stability: internal
   /user/profile/tokens:
     get:
-      description: Get all API token of the logged-in user.
+      description: Get personal API token metadata for the logged-in user. Token values
+        are never returned. Use the browser CLI page to generate a new token.
       operationId: getCurrentUserApiTokens
       responses:
         "200":
@@ -2954,9 +2947,9 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/ApiToken'
+                  $ref: '#/components/schemas/ApiTokenMetadata'
                 type: array
-          description: Api Token
+          description: Api Token metadata
         "400":
           content:
             application/json:
@@ -2970,6 +2963,46 @@ paths:
                 $ref: '#/components/schemas/GenericErrorsResponse'
           description: Error when handling the request on the server side.
       summary: Get current user's API tokens
+      tags:
+      - apiToken
+      x-stability: internal
+    post:
+      description: Create a personal CLI API token and invalidate all existing personal
+        API tokens for the current user in one transaction. Requires a user login
+        session and the session's CSRF token. Returns the token value once. Later
+        reads return metadata only. The response must not be cached.
+      operationId: regenerateCurrentUserApiToken
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiToken'
+          description: New personal API token. Copy the value before leaving the page.
+          headers:
+            Cache-Control:
+              description: The response uses no-store.
+              schema:
+                type: string
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserNotFoundError'
+          description: User profile not found.
+        "403":
+          description: "A user login session, CSRF token and token permission are\
+            \ required."
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericErrorsResponse'
+          description: Error when handling the request on the server side.
+      security:
+      - BrowserSession: []
+        CsrfToken: []
+      summary: Regenerate the current user's personal API token
       tags:
       - apiToken
       x-stability: internal
@@ -8230,9 +8263,9 @@ components:
         application/json:
           schema:
             items:
-              $ref: '#/components/schemas/ApiToken'
+              $ref: '#/components/schemas/ApiTokenMetadata'
             type: array
-      description: Api Token
+      description: Api Token metadata
     events:
       content:
         application/json:
@@ -11547,10 +11580,33 @@ components:
         description:
           type: string
         token:
+          description: The token value. Returned only on generation.
           type: string
       required:
       - name
       - token
+      type: object
+    ApiTokenMetadata:
+      example:
+        lastUpdateTimestamp: 6
+        name: name
+        description: description
+        id: 0
+      properties:
+        id:
+          format: int64
+          readOnly: true
+          type: integer
+        lastUpdateTimestamp:
+          format: int64
+          readOnly: true
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+      required:
+      - name
       type: object
     Role:
       example:
@@ -12269,22 +12325,27 @@ components:
           items:
             $ref: '#/components/schemas/MetricBucketValue'
           type: array
+          x-stability: internal
         messagePerSecond:
           items:
             $ref: '#/components/schemas/MetricBucketValue'
           type: array
+          x-stability: internal
         createsPerSecond:
           items:
             $ref: '#/components/schemas/MetricBucketValue'
           type: array
+          x-stability: internal
         updatesPerSecond:
           items:
             $ref: '#/components/schemas/MetricBucketValue'
           type: array
+          x-stability: internal
         deletesPerSecond:
           items:
             $ref: '#/components/schemas/MetricBucketValue'
           type: array
+          x-stability: internal
       required:
       - bucketSizeSeconds
       type: object
@@ -12292,6 +12353,7 @@ components:
       items:
         $ref: '#/components/schemas/MetricBucketValue'
       type: array
+      x-stability: internal
     MetricBucketValue:
       example:
         value: 5.637376656633329
@@ -12300,6 +12362,7 @@ components:
           format: double
           type: number
       type: object
+      x-stability: internal
     HealthSubStreamStatus:
       example:
         checkStateCount: 1
@@ -12692,6 +12755,7 @@ components:
           items:
             $ref: '#/components/schemas/MetricBucketValue'
           type: array
+          x-stability: internal
       required:
       - bucketSizeSeconds
       type: object
@@ -19543,8 +19607,8 @@ components:
           relationCount: 0
         metrics:
           latencySeconds:
-          - value: 5.962133916683182
-          - value: 5.962133916683182
+          - value: 5.637376656633329
+          - value: 5.637376656633329
           bucketSizeSeconds: 1
         errorDetails:
         - issueId: issueId
@@ -19617,33 +19681,19 @@ components:
     OtelMappingMetrics:
       example:
         latencySeconds:
-        - value: 5.962133916683182
-        - value: 5.962133916683182
+        - value: 5.637376656633329
+        - value: 5.637376656633329
         bucketSizeSeconds: 1
       properties:
         bucketSizeSeconds:
           type: integer
         latencySeconds:
           items:
-            $ref: '#/components/schemas/MetricBucketValue_1'
+            $ref: '#/components/schemas/MetricBucketValue'
           type: array
           x-stability: internal
       required:
       - bucketSizeSeconds
-      type: object
-      x-stability: internal
-    MetricBucketValues_1:
-      items:
-        $ref: '#/components/schemas/MetricBucketValue_1'
-      type: array
-      x-stability: internal
-    MetricBucketValue_1:
-      example:
-        value: 5.962133916683182
-      properties:
-        value:
-          format: double
-          type: number
       type: object
       x-stability: internal
     OtelRelationMappingOutput:
@@ -24496,14 +24546,23 @@ components:
           type: number
       type: object
   securitySchemes:
+    BrowserSession:
+      description: User login session established through the browser.
+      in: cookie
+      name: AkkaHttpPac4jSession
+      type: apiKey
+    CsrfToken:
+      description: CSRF token for the user login session.
+      in: header
+      name: X-Sts-Token
+      type: apiKey
     ApiToken:
-      description: |
-        Authenticate with your personal API token in the `X-API-Key` HTTP header.
-
-        To get your API token:
-         * Login to the StackState user-interface
-         * In the main-menu click on the `CLI` option
-         * Your API token is shown to you on this page.
+      description: "Authenticate with your personal API token in the `X-API-Token`\
+        \ HTTP header.\n\nTo get your API token:\n * Login to the StackState user-interface\n\
+        \ * In the main-menu click on the `CLI` option\n * Confirm and select `Generate\
+        \ API token`, or `Regenerate API token` if you already have one. This replaces\
+        \ any existing personal token.\n * Copy the token before closing the panel.\
+        \ It is shown only once.\n"
       in: header
       name: X-API-Token
       type: apiKey

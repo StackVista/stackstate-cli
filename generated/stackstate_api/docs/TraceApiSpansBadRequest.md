@@ -8,13 +8,13 @@ Name | Type | Description | Notes
 **Message** | **string** |  | 
 **From** | **int64** |  | 
 **To** | **int64** |  | 
-**PageSize** | **int32** |  | 
+**PageSize** | **int64** |  | 
 
 ## Methods
 
 ### NewTraceApiSpansBadRequest
 
-`func NewTraceApiSpansBadRequest(type_ string, message string, from int64, to int64, pageSize int32, ) *TraceApiSpansBadRequest`
+`func NewTraceApiSpansBadRequest(type_ string, message string, from int64, to int64, pageSize int64, ) *TraceApiSpansBadRequest`
 
 NewTraceApiSpansBadRequest instantiates a new TraceApiSpansBadRequest object
 This constructor will assign default values to properties that have it defined,
@@ -111,20 +111,20 @@ SetTo sets To field to given value.
 
 ### GetPageSize
 
-`func (o *TraceApiSpansBadRequest) GetPageSize() int32`
+`func (o *TraceApiSpansBadRequest) GetPageSize() int64`
 
 GetPageSize returns the PageSize field if non-nil, zero value otherwise.
 
 ### GetPageSizeOk
 
-`func (o *TraceApiSpansBadRequest) GetPageSizeOk() (*int32, bool)`
+`func (o *TraceApiSpansBadRequest) GetPageSizeOk() (*int64, bool)`
 
 GetPageSizeOk returns a tuple with the PageSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPageSize
 
-`func (o *TraceApiSpansBadRequest) SetPageSize(v int32)`
+`func (o *TraceApiSpansBadRequest) SetPageSize(v int64)`
 
 SetPageSize sets PageSize field to given value.
 

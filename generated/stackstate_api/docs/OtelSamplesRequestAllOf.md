@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Input** | [**OtelQueryInput**](OtelQueryInput.md) |  | 
 **Target** | [**OtelSampleTarget**](OtelSampleTarget.md) |  | 
-**MaxRecords** | **int32** | Maximum requested records; server count and byte limits also apply. | 
+**MaxRecords** | **int64** | Maximum requested records; server count and byte limits also apply. | 
 
 ## Methods
 
 ### NewOtelSamplesRequestAllOf
 
-`func NewOtelSamplesRequestAllOf(input OtelQueryInput, target OtelSampleTarget, maxRecords int32, ) *OtelSamplesRequestAllOf`
+`func NewOtelSamplesRequestAllOf(input OtelQueryInput, target OtelSampleTarget, maxRecords int64, ) *OtelSamplesRequestAllOf`
 
 NewOtelSamplesRequestAllOf instantiates a new OtelSamplesRequestAllOf object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetTarget sets Target field to given value.
 
 ### GetMaxRecords
 
-`func (o *OtelSamplesRequestAllOf) GetMaxRecords() int32`
+`func (o *OtelSamplesRequestAllOf) GetMaxRecords() int64`
 
 GetMaxRecords returns the MaxRecords field if non-nil, zero value otherwise.
 
 ### GetMaxRecordsOk
 
-`func (o *OtelSamplesRequestAllOf) GetMaxRecordsOk() (*int32, bool)`
+`func (o *OtelSamplesRequestAllOf) GetMaxRecordsOk() (*int64, bool)`
 
 GetMaxRecordsOk returns a tuple with the MaxRecords field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxRecords
 
-`func (o *OtelSamplesRequestAllOf) SetMaxRecords(v int32)`
+`func (o *OtelSamplesRequestAllOf) SetMaxRecords(v int64)`
 
 SetMaxRecords sets MaxRecords field to given value.
 

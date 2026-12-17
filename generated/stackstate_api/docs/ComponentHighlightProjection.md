@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Value** | **string** | Cel expression that returns a map&lt;string,dyn&gt; | 
 **Query** | **string** | Individual metric query that returns a timeseries for a specific cell. | 
 **Unit** | Pointer to **NullableString** |  | [optional] 
-**DecimalPlaces** | Pointer to **int32** |  | [optional] 
+**DecimalPlaces** | Pointer to **int64** |  | [optional] 
 **Sparkline** | Pointer to **bool** |  | [optional] 
 **MetricId** | Pointer to **string** |  | [optional] 
 **Name** | **string** | Cel expression that returns a string that represents the name of the component to link to | 
@@ -138,20 +138,20 @@ HasUnit returns a boolean if a field has been set.
 UnsetUnit ensures that no value is present for Unit, not even an explicit nil
 ### GetDecimalPlaces
 
-`func (o *ComponentHighlightProjection) GetDecimalPlaces() int32`
+`func (o *ComponentHighlightProjection) GetDecimalPlaces() int64`
 
 GetDecimalPlaces returns the DecimalPlaces field if non-nil, zero value otherwise.
 
 ### GetDecimalPlacesOk
 
-`func (o *ComponentHighlightProjection) GetDecimalPlacesOk() (*int32, bool)`
+`func (o *ComponentHighlightProjection) GetDecimalPlacesOk() (*int64, bool)`
 
 GetDecimalPlacesOk returns a tuple with the DecimalPlaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDecimalPlaces
 
-`func (o *ComponentHighlightProjection) SetDecimalPlaces(v int32)`
+`func (o *ComponentHighlightProjection) SetDecimalPlaces(v int64)`
 
 SetDecimalPlaces sets DecimalPlaces field to given value.
 

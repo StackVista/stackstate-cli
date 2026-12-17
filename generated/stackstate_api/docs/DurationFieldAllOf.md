@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**StartTime** | **int32** |  | 
-**EndTime** | Pointer to **NullableInt32** |  | [optional] 
+**StartTime** | **int64** |  | 
+**EndTime** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
 ### NewDurationFieldAllOf
 
-`func NewDurationFieldAllOf(type_ string, startTime int32, ) *DurationFieldAllOf`
+`func NewDurationFieldAllOf(type_ string, startTime int64, ) *DurationFieldAllOf`
 
 NewDurationFieldAllOf instantiates a new DurationFieldAllOf object
 This constructor will assign default values to properties that have it defined,
@@ -49,40 +49,40 @@ SetType sets Type field to given value.
 
 ### GetStartTime
 
-`func (o *DurationFieldAllOf) GetStartTime() int32`
+`func (o *DurationFieldAllOf) GetStartTime() int64`
 
 GetStartTime returns the StartTime field if non-nil, zero value otherwise.
 
 ### GetStartTimeOk
 
-`func (o *DurationFieldAllOf) GetStartTimeOk() (*int32, bool)`
+`func (o *DurationFieldAllOf) GetStartTimeOk() (*int64, bool)`
 
 GetStartTimeOk returns a tuple with the StartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartTime
 
-`func (o *DurationFieldAllOf) SetStartTime(v int32)`
+`func (o *DurationFieldAllOf) SetStartTime(v int64)`
 
 SetStartTime sets StartTime field to given value.
 
 
 ### GetEndTime
 
-`func (o *DurationFieldAllOf) GetEndTime() int32`
+`func (o *DurationFieldAllOf) GetEndTime() int64`
 
 GetEndTime returns the EndTime field if non-nil, zero value otherwise.
 
 ### GetEndTimeOk
 
-`func (o *DurationFieldAllOf) GetEndTimeOk() (*int32, bool)`
+`func (o *DurationFieldAllOf) GetEndTimeOk() (*int64, bool)`
 
 GetEndTimeOk returns a tuple with the EndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndTime
 
-`func (o *DurationFieldAllOf) SetEndTime(v int32)`
+`func (o *DurationFieldAllOf) SetEndTime(v int64)`
 
 SetEndTime sets EndTime field to given value.
 

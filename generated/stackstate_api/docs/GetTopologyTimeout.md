@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**TimeoutSeconds** | **int32** |  | 
+**TimeoutSeconds** | **int64** |  | 
 
 ## Methods
 
 ### NewGetTopologyTimeout
 
-`func NewGetTopologyTimeout(type_ string, message string, timeoutSeconds int32, ) *GetTopologyTimeout`
+`func NewGetTopologyTimeout(type_ string, message string, timeoutSeconds int64, ) *GetTopologyTimeout`
 
 NewGetTopologyTimeout instantiates a new GetTopologyTimeout object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetMessage sets Message field to given value.
 
 ### GetTimeoutSeconds
 
-`func (o *GetTopologyTimeout) GetTimeoutSeconds() int32`
+`func (o *GetTopologyTimeout) GetTimeoutSeconds() int64`
 
 GetTimeoutSeconds returns the TimeoutSeconds field if non-nil, zero value otherwise.
 
 ### GetTimeoutSecondsOk
 
-`func (o *GetTopologyTimeout) GetTimeoutSecondsOk() (*int32, bool)`
+`func (o *GetTopologyTimeout) GetTimeoutSecondsOk() (*int64, bool)`
 
 GetTimeoutSecondsOk returns a tuple with the TimeoutSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimeoutSeconds
 
-`func (o *GetTopologyTimeout) SetTimeoutSeconds(v int32)`
+`func (o *GetTopologyTimeout) SetTimeoutSeconds(v int64)`
 
 SetTimeoutSeconds sets TimeoutSeconds field to given value.
 

@@ -6,17 +6,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
 **Message** | **string** |  | 
-**Limit** | **int32** |  | 
-**LowerBound** | **int32** |  | 
+**Limit** | **int64** |  | 
+**LowerBound** | **int64** |  | 
 **UpperBound** | **string** |  | 
-**TopologyTimeMs** | **int32** |  | 
-**LowerBoundMs** | **int32** |  | 
+**TopologyTimeMs** | **int64** |  | 
+**LowerBoundMs** | **int64** |  | 
 
 ## Methods
 
 ### NewGetCausingEventsBadRequest
 
-`func NewGetCausingEventsBadRequest(type_ string, message string, limit int32, lowerBound int32, upperBound string, topologyTimeMs int32, lowerBoundMs int32, ) *GetCausingEventsBadRequest`
+`func NewGetCausingEventsBadRequest(type_ string, message string, limit int64, lowerBound int64, upperBound string, topologyTimeMs int64, lowerBoundMs int64, ) *GetCausingEventsBadRequest`
 
 NewGetCausingEventsBadRequest instantiates a new GetCausingEventsBadRequest object
 This constructor will assign default values to properties that have it defined,
@@ -73,40 +73,40 @@ SetMessage sets Message field to given value.
 
 ### GetLimit
 
-`func (o *GetCausingEventsBadRequest) GetLimit() int32`
+`func (o *GetCausingEventsBadRequest) GetLimit() int64`
 
 GetLimit returns the Limit field if non-nil, zero value otherwise.
 
 ### GetLimitOk
 
-`func (o *GetCausingEventsBadRequest) GetLimitOk() (*int32, bool)`
+`func (o *GetCausingEventsBadRequest) GetLimitOk() (*int64, bool)`
 
 GetLimitOk returns a tuple with the Limit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLimit
 
-`func (o *GetCausingEventsBadRequest) SetLimit(v int32)`
+`func (o *GetCausingEventsBadRequest) SetLimit(v int64)`
 
 SetLimit sets Limit field to given value.
 
 
 ### GetLowerBound
 
-`func (o *GetCausingEventsBadRequest) GetLowerBound() int32`
+`func (o *GetCausingEventsBadRequest) GetLowerBound() int64`
 
 GetLowerBound returns the LowerBound field if non-nil, zero value otherwise.
 
 ### GetLowerBoundOk
 
-`func (o *GetCausingEventsBadRequest) GetLowerBoundOk() (*int32, bool)`
+`func (o *GetCausingEventsBadRequest) GetLowerBoundOk() (*int64, bool)`
 
 GetLowerBoundOk returns a tuple with the LowerBound field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLowerBound
 
-`func (o *GetCausingEventsBadRequest) SetLowerBound(v int32)`
+`func (o *GetCausingEventsBadRequest) SetLowerBound(v int64)`
 
 SetLowerBound sets LowerBound field to given value.
 
@@ -133,40 +133,40 @@ SetUpperBound sets UpperBound field to given value.
 
 ### GetTopologyTimeMs
 
-`func (o *GetCausingEventsBadRequest) GetTopologyTimeMs() int32`
+`func (o *GetCausingEventsBadRequest) GetTopologyTimeMs() int64`
 
 GetTopologyTimeMs returns the TopologyTimeMs field if non-nil, zero value otherwise.
 
 ### GetTopologyTimeMsOk
 
-`func (o *GetCausingEventsBadRequest) GetTopologyTimeMsOk() (*int32, bool)`
+`func (o *GetCausingEventsBadRequest) GetTopologyTimeMsOk() (*int64, bool)`
 
 GetTopologyTimeMsOk returns a tuple with the TopologyTimeMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTopologyTimeMs
 
-`func (o *GetCausingEventsBadRequest) SetTopologyTimeMs(v int32)`
+`func (o *GetCausingEventsBadRequest) SetTopologyTimeMs(v int64)`
 
 SetTopologyTimeMs sets TopologyTimeMs field to given value.
 
 
 ### GetLowerBoundMs
 
-`func (o *GetCausingEventsBadRequest) GetLowerBoundMs() int32`
+`func (o *GetCausingEventsBadRequest) GetLowerBoundMs() int64`
 
 GetLowerBoundMs returns the LowerBoundMs field if non-nil, zero value otherwise.
 
 ### GetLowerBoundMsOk
 
-`func (o *GetCausingEventsBadRequest) GetLowerBoundMsOk() (*int32, bool)`
+`func (o *GetCausingEventsBadRequest) GetLowerBoundMsOk() (*int64, bool)`
 
 GetLowerBoundMsOk returns a tuple with the LowerBoundMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLowerBoundMs
 
-`func (o *GetCausingEventsBadRequest) SetLowerBoundMs(v int32)`
+`func (o *GetCausingEventsBadRequest) SetLowerBoundMs(v int64)`
 
 SetLowerBoundMs sets LowerBoundMs field to given value.
 

@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Type** | **string** |  | 
 **Message** | **string** |  | 
 **ProblemId** | **int64** |  | 
-**RequestTimeMs** | **int32** |  | 
+**RequestTimeMs** | **int64** |  | 
 
 ## Methods
 
 ### NewProblemNotFound
 
-`func NewProblemNotFound(type_ string, message string, problemId int64, requestTimeMs int32, ) *ProblemNotFound`
+`func NewProblemNotFound(type_ string, message string, problemId int64, requestTimeMs int64, ) *ProblemNotFound`
 
 NewProblemNotFound instantiates a new ProblemNotFound object
 This constructor will assign default values to properties that have it defined,
@@ -90,20 +90,20 @@ SetProblemId sets ProblemId field to given value.
 
 ### GetRequestTimeMs
 
-`func (o *ProblemNotFound) GetRequestTimeMs() int32`
+`func (o *ProblemNotFound) GetRequestTimeMs() int64`
 
 GetRequestTimeMs returns the RequestTimeMs field if non-nil, zero value otherwise.
 
 ### GetRequestTimeMsOk
 
-`func (o *ProblemNotFound) GetRequestTimeMsOk() (*int32, bool)`
+`func (o *ProblemNotFound) GetRequestTimeMsOk() (*int64, bool)`
 
 GetRequestTimeMsOk returns a tuple with the RequestTimeMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRequestTimeMs
 
-`func (o *ProblemNotFound) SetRequestTimeMs(v int32)`
+`func (o *ProblemNotFound) SetRequestTimeMs(v int64)`
 
 SetRequestTimeMs sets RequestTimeMs field to given value.
 
