@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/csv"
 	"fmt"
 	"os"
 	"runtime"
@@ -17,6 +18,7 @@ import (
 	"github.com/stackvista/stackstate-cli/internal/editor"
 
 	"github.com/stackvista/stackstate-cli/internal/printer"
+	"github.com/stackvista/stackstate-cli/internal/redact"
 	"github.com/stackvista/stackstate-cli/pkg/pflags"
 	"github.com/stackvista/stackstate-cli/pkg/term"
 	"github.com/stackvista/stackstate-cli/static_info"
@@ -132,7 +134,7 @@ func PreRunCommand(cli *di.Deps, cmd *cobra.Command) error {
 	}
 
 	log.Info().
-		Strs("args", os.Args).
+		Strs("args", redactTokenArgs(os.Args)).
 		Str("os", runtime.GOOS).
 		Str("version", cli.Version).
 		Str("commit", cli.Commit).
@@ -142,6 +144,101 @@ func PreRunCommand(cli *di.Deps, cmd *cobra.Command) error {
 	cli.Printer.SetUseColor(!cli.NoColor)
 
 	return nil
+}
+
+// secretFlags hold a secret as their whole value: tokens and the license key (`sts license update --key`).
+var secretFlags = map[string]struct{}{
+	"--" + common.APITokenFlag:     {},
+	"--" + common.ServiceTokenFlag: {},
+	"--" + common.K8sSATokenFlag:   {},
+	"--key":                        {},
+}
+
+// parameterFlags hold "name=value" pairs, e.g. `sts stackpack install -p api_key=...`; only sensitive values are masked.
+var parameterFlags = map[string]struct{}{"-p": {}, "--parameter": {}}
+
+const parameterShorthand = "p"
+
+// redactTokenArgs masks secrets passed on the command line, so they do not end up in the log.
+func redactTokenArgs(args []string) []string {
+	redacted := make([]string, len(args))
+	for i, arg := range args {
+		// Mask credentials in URLs (user:password@), e.g. in --url.
+		if name, value, ok := strings.Cut(arg, "="); ok && strings.HasPrefix(name, "-") {
+			redacted[i] = name + "=" + redact.URL(value)
+		} else {
+			redacted[i] = redact.URL(arg)
+		}
+	}
+	for i := 0; i < len(redacted); i++ {
+		arg := redacted[i]
+		if prefix, value, ok := parameterShorthandValue(arg); ok {
+			if value != "" {
+				redacted[i] = prefix + redactParameters(value)
+			} else if i+1 < len(redacted) {
+				redacted[i+1] = redactParameters(redacted[i+1])
+				i++
+			}
+			continue
+		}
+		name, value, hasValue := strings.Cut(arg, "=")
+		if _, ok := secretFlags[name]; ok {
+			if hasValue {
+				redacted[i] = name + "=" + redact.Value
+			} else if i+1 < len(redacted) {
+				redacted[i+1] = redact.Value
+				i++
+			}
+			continue
+		}
+		if _, ok := parameterFlags[name]; ok {
+			if hasValue {
+				redacted[i] = name + "=" + redactParameters(value)
+			} else if i+1 < len(redacted) {
+				redacted[i+1] = redactParameters(redacted[i+1])
+				i++
+			}
+		}
+	}
+	return redacted
+}
+
+// parameterShorthandValue recognises -p in a shorthand cluster such as "-p", "-vp", "-pname=x", "-vp=name=x".
+// Only the verbose count flag (-v) is expected before it in a cluster. It returns the part of the argument before
+// the value and the value itself, which is empty when the value is the next argument.
+func parameterShorthandValue(arg string) (prefix string, value string, ok bool) {
+	if !strings.HasPrefix(arg, "-") || strings.HasPrefix(arg, "--") {
+		return "", "", false
+	}
+	cluster := arg[1:]
+	rest := strings.TrimLeft(cluster, "v")
+	if !strings.HasPrefix(rest, parameterShorthand) {
+		return "", "", false
+	}
+	value = rest[len(parameterShorthand):]
+	prefix = arg[:len(arg)-len(value)]
+	if strings.HasPrefix(value, "=") {
+		prefix += "="
+		value = value[1:]
+	}
+	return prefix, value, true
+}
+
+// redactParameters masks the values of sensitive pairs in "a=1,b=2". The value is parsed as CSV, like pflag does
+// for string-to-string flags, so quoted values containing commas are masked completely.
+func redactParameters(pairs string) string {
+	fields, err := csv.NewReader(strings.NewReader(pairs)).Read()
+	if err != nil {
+		// pflag rejects the value as well; mask it completely, as it cannot be split safely.
+		return redact.Value
+	}
+	for i, pair := range fields {
+		name, _, hasValue := strings.Cut(pair, "=")
+		if hasValue && redact.IsSensitiveRequestName(name) {
+			fields[i] = name + "=" + redact.Value
+		}
+	}
+	return strings.Join(fields, ",")
 }
 
 // For commands that have sub-commands we can show a simpler usage template.

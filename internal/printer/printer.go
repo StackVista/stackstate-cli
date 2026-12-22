@@ -32,6 +32,8 @@ type Printer interface {
 	SetUseColor(useColor bool)
 	GetUseColor() bool
 	PrintWarn(msg string)
+	// PrintWarnStdErr prints a warning to stderr, so it never mixes with command output (also safe with JSON output).
+	PrintWarnStdErr(msg string)
 	Success(msg string)
 	Successf(msg string, args ...interface{})
 	Table(t TableData)
@@ -246,6 +248,10 @@ func (p *StdPrinter) Successf(msg string, args ...interface{}) {
 
 func (p *StdPrinter) PrintWarn(msg string) {
 	color.Fprintf(p.stdOut, "%s %s\n", p.sprintSymbol("warn"), util.UcFirst(msg))
+}
+
+func (p *StdPrinter) PrintWarnStdErr(msg string) {
+	color.Fprintf(p.stdErr, "%s %s\n", p.sprintSymbol("warn"), util.UcFirst(msg))
 }
 
 func (p *StdPrinter) Table(t TableData) {

@@ -10,6 +10,7 @@ import (
 
 	"github.com/mcuadros/go-defaults"
 	"github.com/stackvista/stackstate-cli/internal/common"
+	"github.com/stackvista/stackstate-cli/internal/redact"
 	"github.com/stackvista/stackstate-cli/internal/util"
 )
 
@@ -119,6 +120,36 @@ func (c *StsContext) Merge(fallback *StsContext) *StsContext {
 		newCtx.K8sSAToken = c.K8sSAToken
 	}
 	return newCtx
+}
+
+// Redacted returns a copy of the context with all tokens, and credentials in the URL, replaced, for use in output
+// and logs.
+func (c *StsContext) Redacted() *StsContext {
+	if c == nil {
+		return nil
+	}
+	redacted := *c
+	redacted.URL = redact.URL(c.URL)
+	redacted.APIToken = redactSecret(c.APIToken)
+	redacted.ServiceToken = redactSecret(c.ServiceToken)
+	redacted.K8sSAToken = redactSecret(c.K8sSAToken)
+	return &redacted
+}
+
+// RedactedContexts returns copies of all contexts with their tokens replaced.
+func (c *Config) RedactedContexts() []*NamedContext {
+	contexts := make([]*NamedContext, 0, len(c.Contexts))
+	for _, ctx := range c.Contexts {
+		contexts = append(contexts, &NamedContext{Name: ctx.Name, Context: ctx.Context.Redacted()})
+	}
+	return contexts
+}
+
+func redactSecret(secret string) string {
+	if secret == "" {
+		return ""
+	}
+	return redact.Value
 }
 
 func (c *StsContext) HasAuthenticationTokenSet() bool {

@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"fmt"
 	"net/http"
 	"strings"
@@ -14,14 +15,22 @@ var _ common.CLIError = (*ValidateContextError)(nil) // Compile time check for i
 type ReadConfError struct {
 	RootCause           error
 	IsMissingConfigFile bool
+	// Path is the config file that could not be read or parsed, if known.
+	Path string
 }
 
 func (p ReadConfError) Error() string {
-	if p.IsMissingConfigFile {
-		return fmt.Sprintf("could not load StackState CLI config\n%s\nYou do not have a config file. To create one try running `sts context save --help`", p.RootCause)
+	const createHint = "To create one try running `sts context save --help`"
+	switch {
+	case p.IsMissingConfigFile && errors.Is(p.RootCause, errEmptyConfigFile):
+		return fmt.Sprintf("could not load SUSE Observability CLI config\nThe config file %s holds no configuration. %s", p.Path, createHint)
+	case p.IsMissingConfigFile:
+		return fmt.Sprintf("could not load SUSE Observability CLI config\n%s\nYou do not have a config file. %s", p.RootCause, createHint)
+	case p.Path != "":
+		return fmt.Sprintf("could not load SUSE Observability CLI config\n%s\nFix or remove the config file %s", p.RootCause, p.Path)
+	default:
+		return fmt.Sprintf("could not load SUSE Observability CLI config\n%s", p.RootCause)
 	}
-
-	return fmt.Sprintf("could not load StackState CLI config\n%s", p.RootCause)
 }
 
 func (p ReadConfError) ExitCode() common.ExitCode {

@@ -10,7 +10,29 @@ import (
 	"github.com/stackvista/stackstate-cli/internal/config"
 	"github.com/stackvista/stackstate-cli/internal/di"
 	"github.com/stackvista/stackstate-cli/internal/printer"
+	"github.com/stackvista/stackstate-cli/internal/redact"
 )
+
+const (
+	RawFlag    = "raw"
+	RawFlagUse = "Include tokens in the JSON output instead of redacting them, so the output contains secrets (only with -o json)"
+)
+
+func addRawFlag(cmd *cobra.Command) {
+	cmd.Flags().Bool(RawFlag, false, RawFlagUse)
+}
+
+func isRaw(cmd *cobra.Command) bool {
+	raw, _ := cmd.Flags().GetBool(RawFlag)
+	return raw
+}
+
+// warnRawWithoutJson tells the user that --raw has no effect, as text output never includes tokens.
+func warnRawWithoutJson(cli *di.Deps, cmd *cobra.Command) {
+	if isRaw(cmd) && !cli.IsJson() {
+		cli.Printer.PrintWarnStdErr("--raw only has an effect with -o json")
+	}
+}
 
 func PrintConnectionSuccess(pr printer.Printer, apiUrl string, serverInfo *stackstate_api.ServerInfo) {
 	if serverInfo.PlatformVersion != nil {
@@ -45,7 +67,7 @@ func ValidateContext(cli *di.Deps, cmd *cobra.Command, cfg *config.StsContext) (
 	}
 
 	if !cli.IsJson() {
-		PrintConnectionSuccess(cli.Printer, cfg.URL, serverInfo)
+		PrintConnectionSuccess(cli.Printer, redact.URL(cfg.URL), serverInfo)
 	}
 
 	return serverInfo, nil
