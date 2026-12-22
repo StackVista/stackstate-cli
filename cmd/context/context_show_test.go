@@ -5,6 +5,7 @@ import (
 
 	"github.com/stackvista/stackstate-cli/internal/config"
 	"github.com/stackvista/stackstate-cli/internal/di"
+	"github.com/stackvista/stackstate-cli/internal/redact"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -23,7 +24,7 @@ func TestShowContextJSON(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, &config.StsContext{
 		URL:      "http://foo.com",
-		APIToken: "apiToken",
+		APIToken: redact.Value,
 		APIPath:  "/api",
 	}, calls[0]["current-context"])
 }

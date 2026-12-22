@@ -6,19 +6,20 @@ import (
 )
 
 type MockPrinter struct {
-	PrintJsonCalls    *[]map[string]interface{}
-	PrintErrJsonCalls *[]error
-	PrintStructCalls  *[]interface{}
-	PrintErrCalls     *[]error
-	StartSpinnerCalls *[]LoadingMsg
-	StopSpinnerCalls  *int
-	UseColor          bool
-	SuccessCalls      *[]string
-	PrintWarnCalls    *[]string
-	TableCalls        *[]TableData
-	PrintLnCalls      *[]string
-	HasNonJsonCalls   bool
-	DelegatePrinter   Printer
+	PrintJsonCalls       *[]map[string]interface{}
+	PrintErrJsonCalls    *[]error
+	PrintStructCalls     *[]interface{}
+	PrintErrCalls        *[]error
+	StartSpinnerCalls    *[]LoadingMsg
+	StopSpinnerCalls     *int
+	UseColor             bool
+	SuccessCalls         *[]string
+	PrintWarnCalls       *[]string
+	PrintWarnStdErrCalls *[]string
+	TableCalls           *[]TableData
+	PrintLnCalls         *[]string
+	HasNonJsonCalls      bool
+	DelegatePrinter      Printer
 }
 
 type PrintErrResponseCall struct {
@@ -34,19 +35,21 @@ func NewMockPrinter(pr Printer) MockPrinter {
 	startSpinnerCalls := make([]LoadingMsg, 0)
 	successCalls := make([]string, 0)
 	printWarnCalls := make([]string, 0)
+	printWarnStdErrCalls := make([]string, 0)
 	printTableCalls := make([]TableData, 0)
 	printLnCalls := make([]string, 0)
 	return MockPrinter{
-		PrintJsonCalls:    &printJsonCalls,
-		PrintErrJsonCalls: &printErrJsonCalls,
-		PrintStructCalls:  &printStructCalls,
-		PrintErrCalls:     &printErrCalls,
-		StartSpinnerCalls: &startSpinnerCalls,
-		SuccessCalls:      &successCalls,
-		PrintWarnCalls:    &printWarnCalls,
-		TableCalls:        &printTableCalls,
-		PrintLnCalls:      &printLnCalls,
-		DelegatePrinter:   pr,
+		PrintJsonCalls:       &printJsonCalls,
+		PrintErrJsonCalls:    &printErrJsonCalls,
+		PrintStructCalls:     &printStructCalls,
+		PrintErrCalls:        &printErrCalls,
+		StartSpinnerCalls:    &startSpinnerCalls,
+		SuccessCalls:         &successCalls,
+		PrintWarnCalls:       &printWarnCalls,
+		PrintWarnStdErrCalls: &printWarnStdErrCalls,
+		TableCalls:           &printTableCalls,
+		PrintLnCalls:         &printLnCalls,
+		DelegatePrinter:      pr,
 	}
 }
 
@@ -119,6 +122,14 @@ func (p *MockPrinter) PrintWarn(msg string) {
 	*p.PrintWarnCalls = append(*p.PrintWarnCalls, msg)
 	if p.DelegatePrinter != nil {
 		p.DelegatePrinter.PrintWarn(msg)
+	}
+}
+
+// PrintWarnStdErr does not set HasNonJsonCalls, as stderr output does not interfere with JSON output.
+func (p *MockPrinter) PrintWarnStdErr(msg string) {
+	*p.PrintWarnStdErrCalls = append(*p.PrintWarnStdErrCalls, msg)
+	if p.DelegatePrinter != nil {
+		p.DelegatePrinter.PrintWarnStdErr(msg)
 	}
 }
 

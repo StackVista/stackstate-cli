@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/stackvista/stackstate-cli/internal/redact"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -312,4 +313,37 @@ invalid-cert-data
 			}
 		})
 	}
+}
+
+func TestRedactedReplacesTokensWithoutChangingOriginal(t *testing.T) {
+	ctx := &StsContext{URL: "https://example.com", APIToken: "api", ServiceToken: "svc", K8sSAToken: "k8s", APIPath: "/api"}
+
+	redacted := ctx.Redacted()
+
+	assert.Equal(t, &StsContext{
+		URL: "https://example.com", APIToken: redact.Value, ServiceToken: redact.Value, K8sSAToken: redact.Value, APIPath: "/api",
+	}, redacted)
+	assert.Equal(t, "api", ctx.APIToken)
+	assert.Equal(t, "svc", ctx.ServiceToken)
+	assert.Equal(t, "k8s", ctx.K8sSAToken)
+}
+
+func TestRedactedKeepsEmptyTokensEmpty(t *testing.T) {
+	redacted := (&StsContext{URL: "https://example.com", ServiceToken: "svc"}).Redacted()
+
+	assert.Empty(t, redacted.APIToken)
+	assert.Equal(t, redact.Value, redacted.ServiceToken)
+	assert.Empty(t, redacted.K8sSAToken)
+}
+
+func TestRedactedNilContext(t *testing.T) {
+	var ctx *StsContext
+	assert.Nil(t, ctx.Redacted())
+}
+
+func TestRedactedMasksCredentialsInURL(t *testing.T) {
+	ctx := &StsContext{URL: "https://user:pass@example.com/sts", APIToken: "api"}
+
+	assert.Equal(t, "https://REDACTED@example.com/sts", ctx.Redacted().URL)
+	assert.Equal(t, "https://user:pass@example.com/sts", ctx.URL, "the original must not change")
 }

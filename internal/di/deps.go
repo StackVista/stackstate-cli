@@ -3,7 +3,9 @@ package di
 import (
 	"context"
 	"encoding/base64"
+	"fmt"
 	"os"
+	"strings"
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
@@ -44,12 +46,40 @@ func (cli *Deps) CmdRunE(runFn func(*Deps, *cobra.Command) common.CLIError) func
 
 func (cli *Deps) CmdRunEWithConfig(runFn func(*Deps, *cobra.Command, *config.Config) common.CLIError) func(*cobra.Command, []string) error {
 	return func(cmd *cobra.Command, args []string) error {
+		cli.restrictConfigPermissions(cmd)
+
 		cfg, err := config.ReadConfig(cli.ConfigPath)
 		if err != nil {
 			return err
 		}
 
 		return runFn(cli, cmd, cfg)
+	}
+}
+
+// restrictConfigPermissions repairs config files written by older CLI versions with a world-readable mode.
+// Warnings go to stderr so they never end up in captured command output or JSON. Paths that cannot be repaired
+// (owned by another user, read-only mounts such as Kubernetes Secrets) are only logged, so they do not print a
+// warning on every run.
+func (cli *Deps) restrictConfigPermissions(cmd *cobra.Command) {
+	logger := log.Ctx(cmd.Context())
+	result, err := config.RestrictConfigPermissions(cli.ConfigPath)
+	if err != nil {
+		logger.Warn().Err(err).Msg("Could not check permissions of the CLI configuration")
+	}
+	if len(result.Unfixable) > 0 {
+		logger.Warn().Strs("paths", result.Unfixable).Msg("CLI configuration is accessible by other users and cannot be restricted")
+	}
+	if len(result.Repaired) == 0 {
+		return
+	}
+	paths := strings.Join(result.Repaired, ", ")
+	if result.FileWasExposed {
+		cli.Printer.PrintWarnStdErr(fmt.Sprintf("The CLI configuration (%s) was accessible by other users and has been "+
+			"restricted to the current user. Consider rotating any tokens stored in it.", paths))
+	} else {
+		cli.Printer.PrintWarnStdErr(fmt.Sprintf("The CLI configuration (%s) was accessible by other users and has been "+
+			"restricted to the current user.", paths))
 	}
 }
 
@@ -69,7 +99,7 @@ func (cli *Deps) CmdRunEWithApi(runFn CmdWithApiFn) func(*cobra.Command, []strin
 			}
 		}
 
-		log.Debug().Interface("context", cli.CurrentContext).Msg("Using context")
+		log.Debug().Interface("context", cli.CurrentContext.Redacted()).Msg("Using context")
 
 		if cli.Client == nil {
 			err := cli.LoadClient(cmd, cli.CurrentContext)
@@ -93,6 +123,8 @@ func (cli *Deps) CmdRunEWithApi(runFn CmdWithApiFn) func(*cobra.Command, []strin
 }
 
 func (cli *Deps) LoadContext(cmd *cobra.Command) common.CLIError {
+	cli.restrictConfigPermissions(cmd)
+
 	currCtx, err := config.LoadCurrentContext(cmd.Context(), cmd, viper.GetViper(), cli.ConfigPath)
 	if err != nil {
 		return err
@@ -140,7 +172,7 @@ func (cli *Deps) CmdRunEWithAdminApi(runFn CmdWithAdminApiFn) func(*cobra.Comman
 			}
 		}
 
-		log.Debug().Interface("context", cli.CurrentContext).Msg("Using context")
+		log.Debug().Interface("context", cli.CurrentContext.Redacted()).Msg("Using context")
 
 		if cli.Client == nil {
 			err := cli.LoadClient(cmd, cli.CurrentContext)

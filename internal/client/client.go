@@ -13,6 +13,7 @@ import (
 	"github.com/stackvista/stackstate-cli/generated/stackstate_api"
 	"github.com/stackvista/stackstate-cli/internal/common"
 	"github.com/stackvista/stackstate-cli/internal/printer"
+	"github.com/stackvista/stackstate-cli/internal/redact"
 )
 
 type StackStateClient interface {
@@ -60,8 +61,9 @@ func NewStackStateClient(ctx context.Context,
 		client:      client,
 		adminClient: adminClient,
 		Context:     newCtx,
-		apiURL:      apiURL,
-		adminApiURL: adminApiURL,
+		// Only used in log lines and errors, so credentials in the URL (user:password@) are masked.
+		apiURL:      redact.URL(apiURL),
+		adminApiURL: redact.URL(adminApiURL),
 	}, newCtx, nil
 }
 
@@ -93,11 +95,18 @@ func NewApiClient(
 		Description: "",
 		Variables:   nil,
 	}
-	configuration.Debug = isVerbose
+	// The generated clients dump requests including credential headers; use a redacting transport instead.
+	configuration.Debug = false
+	if isVerbose {
+		configuration.HTTPClient = withRedactingDebugTransport(configuration.HTTPClient)
+	}
 
 	stopSpinner := func() {}
 	configuration.OnPreCallAPI = func(r *http.Request) {
-		stopSpinner = pr.StartSpinner(printer.AwaitingServer)
+		// The spinner would interleave with the request/response dumps written in verbose mode.
+		if !isVerbose {
+			stopSpinner = pr.StartSpinner(printer.AwaitingServer)
+		}
 	}
 	configuration.OnPostCallAPI = func(r *http.Request) {
 		stopSpinner()
@@ -154,11 +163,18 @@ func NewAdminApiClient(
 		Description: "",
 		Variables:   nil,
 	}
-	configuration.Debug = isVerbose
+	// The generated clients dump requests including credential headers; use a redacting transport instead.
+	configuration.Debug = false
+	if isVerbose {
+		configuration.HTTPClient = withRedactingDebugTransport(configuration.HTTPClient)
+	}
 
 	stopSpinner := func() {}
 	configuration.OnPreCallAPI = func(r *http.Request) {
-		stopSpinner = pr.StartSpinner(printer.AwaitingServer)
+		// The spinner would interleave with the request/response dumps written in verbose mode.
+		if !isVerbose {
+			stopSpinner = pr.StartSpinner(printer.AwaitingServer)
+		}
 	}
 	configuration.OnPostCallAPI = func(r *http.Request) {
 		stopSpinner()
